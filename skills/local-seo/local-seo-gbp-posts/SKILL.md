@@ -7,7 +7,7 @@ requires:
   - The Zernio Node SDK for CTA buttons (npm install @zernio/node), the CLI alone cannot set a call-to-action button
   - The client's Google Business Profile connected inside Zernio
   - (Optional, for the Instagram → GBP mode) the client's Instagram connected inside Zernio
-  - A client.md knowledge base for the client (from the local-seo-onboarding skill)
+  - A client.md knowledge base for the client (a short markdown file you write once per client)
 ---
 
 # Local SEO, Google Business Profile Posts

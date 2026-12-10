@@ -24,7 +24,7 @@ publishes the allowed ones, and maintains a local state file for idempotency + r
   zernio auth:check                # should return success
   ```
 - The client's Google Business Profile connected inside Zernio.
-- A `client.md` for the client (from the `local-seo-onboarding` skill) with `review_contact`,
+- A `client.md` for the client (a short markdown file you write once per client) with `review_contact`,
   `sensitive_niche`, and optionally `review_approval`.
 
 ## Install

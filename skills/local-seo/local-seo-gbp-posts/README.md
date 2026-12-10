@@ -31,7 +31,7 @@ and publishes the post with a Learn more CTA.
   npm install @zernio/node
   ```
 - The client's Google Business Profile connected in Zernio.
-- A `client.md` for the client (from `local-seo-onboarding`).
+- A `client.md` for the client (a short markdown file you write once per client).
 
 ## Why the SDK
 Google Business "Learn more / Book / Call" buttons are a platform-specific field

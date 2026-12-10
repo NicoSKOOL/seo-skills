@@ -52,7 +52,7 @@ npx skills add NicoSKOOL/seo-skills --skill local-seo-audit --skill local-seo-ci
   npm install @zernio/node
   ```
 - The client's Google Business Profile connected in Zernio.
-- A `client.md` (from `local-seo-onboarding`) with `gsc_property`, `ga4_property`, `domain`.
+- A `client.md` with `gsc_property`, `ga4_property`, `domain`.
 
 ## Note on a freshly connected GBP
 GBP performance has thin history for the first week or two after connecting a listing, so

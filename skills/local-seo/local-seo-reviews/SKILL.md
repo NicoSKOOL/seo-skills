@@ -5,7 +5,7 @@ version: 1.0.0
 requires:
   - The Zernio CLI, installed and authenticated (npm install -g @zernio/cli; zernio auth:check returns success)
   - The client's Google Business Profile connected inside Zernio
-  - A client.md knowledge base for the client (from the local-seo-onboarding skill)
+  - A client.md knowledge base for the client (a short markdown file you write once per client)
 ---
 
 # Local SEO, Google Business Profile Review Manager

@@ -23,9 +23,8 @@ can't answer.
 ## How it relates to the other skills
 ```
 local-seo-recon   →  (prospect / pre-call, PUBLIC data)
-   → local-seo-onboarding  →  (client signed, pre-fill knowledge base + Fathom call)
-      → local-seo-audit    →  (access granted, the paid deliverable)
-         → reviews / gbp-posts / report / workplan  →  (delivery + retention)
+   → local-seo-audit    →  (access granted, the paid deliverable)
+      → reviews / gbp-posts / report / workplan  →  (delivery + retention)
 ```
 
 ## Install

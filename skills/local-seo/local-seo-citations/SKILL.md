@@ -3,7 +3,7 @@ name: local-seo-citations
 description: Find the citation / business-directory listings (free AND paid) a local business should be on, using deep web research scoped to its exact niche + service area. Produces a prioritized, submission-ready citations list. The manual/Tier-1 half of the "Build Authority" push.
 version: 0.2.0
 requires:
-  - A populated client.md (niche/services/areas/location), from the onboarding skill
+  - A populated client.md (niche/services/areas/location)
   - The deep-research skill (fan-out web research + verification)
 ---
 

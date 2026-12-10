@@ -94,8 +94,8 @@ NAP, current rankings, GBP status, speed). Only ask the gaps. Fill `templates/qu
 (style verbatim); set each Part-1 `.trigger` chip to the finding that generated it.
 
 ## Handoff to onboarding
-When the prospect becomes a client, move `prospects/<slug>/` → `clients/<name>/` and run the
-`local-seo-onboarding` skill. It reads this recon's JSON to pre-fill `client.md`, then the Fathom call
+When the prospect becomes a client, move `prospects/<slug>/` → `clients/<name>/` and use this
+recon's JSON to pre-fill the client's `client.md` (services, areas, NAP, GBP), then the discovery call
 answers the `discovery_questions.md` above. The full `local-seo-audit` runs once access is granted.
 
 ## Notes

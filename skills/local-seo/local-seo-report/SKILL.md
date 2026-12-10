@@ -7,7 +7,7 @@ requires:
   - GSC + GA4 OAuth already set up (same credentials the audit skill uses)
   - The Zernio CLI authenticated, plus the Zernio Node SDK (npm install @zernio/node) for GBP performance
   - The client's Google Business Profile connected in Zernio
-  - A client.md for the client (from the local-seo-onboarding skill)
+  - A client.md for the client (a short markdown file you write once per client: domain, GSC and GA4 property)
   - Optional, the DataWise SEO connector (recommended) or the Windsor.ai connector for the Search Console read (see Step 0b)
 ---
 

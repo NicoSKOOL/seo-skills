@@ -26,7 +26,7 @@ business + location, and keeps the NAP consistent so the citations actually help
    with a "do these first" priority block.
 
 ## Requirements
-- A populated `client.md` (from the **local-seo-onboarding** skill).
+- A populated `client.md` (niche, services, areas and location, written once per client).
 - The **deep-research** skill installed.
 - Python 3 (standard library only, no pip install, no API keys).
 
