@@ -74,7 +74,7 @@ Run as part of "refresh ideas" or "push the ideas to the board".
 ## Job 3: write the approved shorts
 
 1. Read the board rows where `status == "approved"`.
-2. If the `shorts-script` skill (Shorts Machine pack, `npx skills add skillsforseo/skills --skill shorts-script`) is installed, read its sections 3 and 4 and follow them; do not edit that skill. Without it, write each script yourself: a statement hook with the keyword in the first line, one beat per point, word-for-word lines, `[CHECK]` lines for facts, and a `Comment "<KEYWORD>"` ending when the idea has a destination. Apply style.md on top: statement hooks, a 30 to 45 second cut for Reels and Shorts, plus a 90 to 120 second TikTok cut when the idea is a screen walk-through.
+2. If the `shorts-script` skill (Shorts Machine pack, `npx skills add NicoSKOOL/seo-skills --skill shorts-script`) is installed, read its sections 3 and 4 and follow them; do not edit that skill. Without it, write each script yourself: a statement hook with the keyword in the first line, one beat per point, word-for-word lines, `[CHECK]` lines for facts, and a `Comment "<KEYWORD>"` ending when the idea has a destination. Apply style.md on top: statement hooks, a 30 to 45 second cut for Reels and Shorts, plus a 90 to 120 second TikTok cut when the idea is a screen walk-through.
 3. Carry each idea's `checks` into `[CHECK]` lines. Re-verify anything time-sensitive against the source before writing.
 4. Save `<batches folder>/<today>-<slug>/scripts.md` and `batch.json`. Each short in batch.json gets an extra field `"idea_id"`.
 5. Update each idea row: `status: "scripted"`, `batch: "<folder name>"`.

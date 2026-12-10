@@ -7,7 +7,7 @@ description: Use when someone says "run this week", "run the autopilot", "what i
 
 One run, one site folder. The folder holds the facts about the site. This skill holds the order of work. Every site uses the same steps.
 
-**Needs the other SEO Autopilot skills installed next to it:** autopilot-setup, autopilot-analyst, autopilot-content and autopilot-links, plus cite-me from github.com/skillsforseo/skills (`npx skills add skillsforseo/skills --skill cite-me`) (the writer the Content role calls).
+**Needs the other SEO Autopilot skills installed next to it:** autopilot-setup, autopilot-analyst, autopilot-content and autopilot-links, plus cite-me from github.com/NicoSKOOL/seo-skills (`npx skills add NicoSKOOL/seo-skills --skill cite-me`) (the writer the Content role calls).
 
 **Scripts** live in this skill's `scripts/` folder. Call them with their full path and plain `python3`. `<site>` below means the site folder.
 

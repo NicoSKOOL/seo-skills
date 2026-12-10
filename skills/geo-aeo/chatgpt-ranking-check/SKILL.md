@@ -50,7 +50,7 @@ Fetch the raw HTML (no JavaScript) of each page. Then build the **plain-text vie
 
 ## B. Agent-friendly checks (site level)
 
-These overlap with the separate `agent-ready-audit` skill (not required; `npx skills add skillsforseo/skills --skill agent-ready-audit`). Run each one; mark it **Ran** (with the command or URL and status code) or **Inferred**.
+These overlap with the separate `agent-ready-audit` skill (not required; `npx skills add NicoSKOOL/seo-skills --skill agent-ready-audit`). Run each one; mark it **Ran** (with the command or URL and status code) or **Inferred**.
 
 | # | Check | How |
 |---|---|---|

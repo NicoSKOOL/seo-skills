@@ -130,7 +130,7 @@ class RoleSkillTest(unittest.TestCase):
             self.assertIn("Approved", (SKILLS / name / "SKILL.md").read_text(), name)
 
 
-@unittest.skipUnless(CITE.is_dir(), "cite-me is not installed (npx skills add skillsforseo/skills --skill cite-me)")
+@unittest.skipUnless(CITE.is_dir(), "cite-me is not installed (npx skills add NicoSKOOL/seo-skills --skill cite-me)")
 class WriterTest(unittest.TestCase):
     def test_kit_has_one_writer(self):
         text = (SKILLS / "cite-me" / "SKILL.md").read_text()

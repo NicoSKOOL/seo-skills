@@ -5,10 +5,10 @@ A weekly SEO routine that runs itself and asks before it touches anything live. 
 ## Install the pack
 
 ```sh
-npx skills add skillsforseo/skills --skill autopilot-content --skill autopilot-links --skill autopilot-analyst --skill autopilot-run-week --skill autopilot-setup --skill cite-me
+npx skills add NicoSKOOL/seo-skills --skill autopilot-content --skill autopilot-links --skill autopilot-analyst --skill autopilot-run-week --skill autopilot-setup --skill cite-me
 ```
 
-Install one skill on its own with `npx skills add skillsforseo/skills --skill <name>`. Each skill's README has the per-host steps.
+Install one skill on its own with `npx skills add NicoSKOOL/seo-skills --skill <name>`. Each skill's README has the per-host steps.
 
 ## Skills
 

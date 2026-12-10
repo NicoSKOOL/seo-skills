@@ -5,10 +5,10 @@ Seven skills that run local SEO for a service business, from the first sales cal
 ## Install the pack
 
 ```sh
-npx skills add skillsforseo/skills --skill local-seo-audit --skill local-seo-citations --skill local-seo-gbp-posts --skill local-seo-recon --skill local-seo-report --skill local-seo-reviews --skill local-seo-workplan
+npx skills add NicoSKOOL/seo-skills --skill local-seo-audit --skill local-seo-citations --skill local-seo-gbp-posts --skill local-seo-recon --skill local-seo-report --skill local-seo-reviews --skill local-seo-workplan
 ```
 
-Install one skill on its own with `npx skills add skillsforseo/skills --skill <name>`. Each skill's README has the per-host steps.
+Install one skill on its own with `npx skills add NicoSKOOL/seo-skills --skill <name>`. Each skill's README has the per-host steps.
 
 ## Skills
 

@@ -13,14 +13,14 @@ A free Claude skill from the [AI Ranking community](https://skool.com/ai-ranking
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill onpage-optimizer
+npx skills add NicoSKOOL/seo-skills --skill onpage-optimizer
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill onpage-optimizer -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill onpage-optimizer -a codex` |
-| claude.ai | Download [onpage-optimizer.zip](https://github.com/skillsforseo/skills/releases/latest/download/onpage-optimizer.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill onpage-optimizer -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill onpage-optimizer -a codex` |
+| claude.ai | Download [onpage-optimizer.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/onpage-optimizer.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `onpage-optimizer.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.
@@ -36,7 +36,7 @@ Add `-g` to install for your user instead of the current project. Update later w
 
 ## Where it fits
 
-Step 4 of the AI Ranking SEO loop: site-brief-builder, keyword-fanout-map, seo-content-writer, onpage-optimizer, internal-link-architect, ai-visibility-checker, ai-citation-finder, then back to keywords. Next: [internal-link-architect](https://github.com/skillsforseo/skills/tree/main/skills/on-page-seo/internal-link-architect).
+Step 4 of the AI Ranking SEO loop: site-brief-builder, keyword-fanout-map, seo-content-writer, onpage-optimizer, internal-link-architect, ai-visibility-checker, ai-citation-finder, then back to keywords. Next: [internal-link-architect](https://github.com/NicoSKOOL/seo-skills/tree/main/skills/on-page-seo/internal-link-architect).
 
 ## License
 

@@ -9,22 +9,22 @@ Directory page: https://skillsforseo.com/skills/technical-seo/setup-check/
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill setup-check
+npx skills add NicoSKOOL/seo-skills --skill setup-check
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill setup-check -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill setup-check -a codex` |
-| claude.ai | Download [setup-check.zip](https://github.com/skillsforseo/skills/releases/latest/download/setup-check.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill setup-check -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill setup-check -a codex` |
+| claude.ai | Download [setup-check.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/setup-check.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `setup-check.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.
 
-Part of the **99 Website** pack ([pack guide](https://github.com/skillsforseo/skills/blob/main/docs/packs/99-website-pack.md)). Install the whole pack:
+Part of the **99 Website** pack ([pack guide](https://github.com/NicoSKOOL/seo-skills/blob/main/docs/packs/99-website-pack.md)). Install the whole pack:
 
 ```sh
-npx skills add skillsforseo/skills --skill 99-website --skill astro-build --skill auto-fix --skill business-intake --skill deploy-and-connect --skill gbp-sync --skill keyword-sitemap --skill seo-foundation --skill setup-check --skill site-audit --skill site-design --skill site-images
+npx skills add NicoSKOOL/seo-skills --skill 99-website --skill astro-build --skill auto-fix --skill business-intake --skill deploy-and-connect --skill gbp-sync --skill keyword-sitemap --skill seo-foundation --skill setup-check --skill site-audit --skill site-design --skill site-images
 ```
 
 ## Requirements

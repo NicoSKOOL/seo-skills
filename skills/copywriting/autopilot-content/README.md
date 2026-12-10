@@ -9,34 +9,34 @@ A free Claude skill from the [AI Ranking community](https://skool.com/ai-ranking
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill autopilot-content
+npx skills add NicoSKOOL/seo-skills --skill autopilot-content
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill autopilot-content -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill autopilot-content -a codex` |
-| claude.ai | Download [autopilot-content.zip](https://github.com/skillsforseo/skills/releases/latest/download/autopilot-content.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill autopilot-content -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill autopilot-content -a codex` |
+| claude.ai | Download [autopilot-content.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/autopilot-content.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `autopilot-content.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.
 
-Part of the **SEO Autopilot** pack ([pack guide](https://github.com/skillsforseo/skills/blob/main/docs/packs/seo-autopilot.md)). Install the whole pack:
+Part of the **SEO Autopilot** pack ([pack guide](https://github.com/NicoSKOOL/seo-skills/blob/main/docs/packs/seo-autopilot.md)). Install the whole pack:
 
 ```sh
-npx skills add skillsforseo/skills --skill autopilot-content --skill autopilot-links --skill autopilot-analyst --skill autopilot-run-week --skill autopilot-setup --skill cite-me
+npx skills add NicoSKOOL/seo-skills --skill autopilot-content --skill autopilot-links --skill autopilot-analyst --skill autopilot-run-week --skill autopilot-setup --skill cite-me
 ```
 
 After installing:
 
-This skill is one of five that make up the SEO Autopilot. Install all five together, plus cite-me (`npx skills add skillsforseo/skills --skill cite-me`).
+This skill is one of five that make up the SEO Autopilot. Install all five together, plus cite-me (`npx skills add NicoSKOOL/seo-skills --skill cite-me`).
 
 ## Requirements
 
-- **Requires cite-me from github.com/skillsforseo/skills (`npx skills add skillsforseo/skills --skill cite-me`)** (the writer this role calls, in its autopilot mode).
+- **Requires cite-me from github.com/NicoSKOOL/seo-skills (`npx skills add NicoSKOOL/seo-skills --skill cite-me`)** (the writer this role calls, in its autopilot mode).
 - autopilot-run-week (it calls this skill and holds the site files).
 - Notion connector for approval and question cards.
-- Optional: revive-content (`npx skills add skillsforseo/skills --skill revive-content`) for refreshes.
+- Optional: revive-content (`npx skills add NicoSKOOL/seo-skills --skill revive-content`) for refreshes.
 
 ## Example prompt
 

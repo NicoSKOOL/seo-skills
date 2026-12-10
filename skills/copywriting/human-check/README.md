@@ -9,14 +9,14 @@ A free Claude skill from the [AI Ranking community](https://skool.com/ai-ranking
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill human-check
+npx skills add NicoSKOOL/seo-skills --skill human-check
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill human-check -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill human-check -a codex` |
-| claude.ai | Download [human-check.zip](https://github.com/skillsforseo/skills/releases/latest/download/human-check.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill human-check -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill human-check -a codex` |
+| claude.ai | Download [human-check.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/human-check.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `human-check.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.

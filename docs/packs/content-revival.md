@@ -5,10 +5,10 @@ Two skills that work as a pair. `revive-content` works out what to change on a s
 ## Install the pack
 
 ```sh
-npx skills add skillsforseo/skills --skill cite-me --skill revive-content
+npx skills add NicoSKOOL/seo-skills --skill cite-me --skill revive-content
 ```
 
-Install one skill on its own with `npx skills add skillsforseo/skills --skill <name>`. Each skill's README has the per-host steps.
+Install one skill on its own with `npx skills add NicoSKOOL/seo-skills --skill <name>`. Each skill's README has the per-host steps.
 
 ## Skills
 

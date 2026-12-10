@@ -28,14 +28,14 @@ On a 164-page site: 3,182 Jev decisions, 112 links proposed, $0.75 total.
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill jev-internal-links
+npx skills add NicoSKOOL/seo-skills --skill jev-internal-links
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill jev-internal-links -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill jev-internal-links -a codex` |
-| claude.ai | Download [jev-internal-links.zip](https://github.com/skillsforseo/skills/releases/latest/download/jev-internal-links.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill jev-internal-links -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill jev-internal-links -a codex` |
+| claude.ai | Download [jev-internal-links.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/jev-internal-links.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `jev-internal-links.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.

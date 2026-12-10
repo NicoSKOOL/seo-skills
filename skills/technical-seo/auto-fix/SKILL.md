@@ -29,6 +29,6 @@ If the only way to 99 is one of these, stop and tell Nico what the trade is.
 - After pass 3 with anything still under 99: stop, list what is left, and what each remaining fix would cost (the guardrail trade). Never loop forever.
 
 ## Improve the system (Nico's rule)
-If a fix belongs in every future site (a template or starter change), port it to `shared/99-website/templates/astro-starter/` in the skills repo (github.com/skillsforseo/skills) and log it in the design doc's test notes. That is how the next site starts at 99.
+If a fix belongs in every future site (a template or starter change), port it to `shared/99-website/templates/astro-starter/` in the skills repo (github.com/NicoSKOOL/seo-skills) and log it in the design doc's test notes. That is how the next site starts at 99.
 
 Update project-state row `auto-fix` with passes used and final scores.

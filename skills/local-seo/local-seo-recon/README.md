@@ -31,22 +31,22 @@ local-seo-recon   →  (prospect / pre-call, PUBLIC data)
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill local-seo-recon
+npx skills add NicoSKOOL/seo-skills --skill local-seo-recon
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill local-seo-recon -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill local-seo-recon -a codex` |
-| claude.ai | Download [local-seo-recon.zip](https://github.com/skillsforseo/skills/releases/latest/download/local-seo-recon.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill local-seo-recon -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill local-seo-recon -a codex` |
+| claude.ai | Download [local-seo-recon.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/local-seo-recon.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `local-seo-recon.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.
 
-Part of the **Local SEO Pack** pack ([pack guide](https://github.com/skillsforseo/skills/blob/main/docs/packs/local-seo-pack.md)). Install the whole pack:
+Part of the **Local SEO Pack** pack ([pack guide](https://github.com/NicoSKOOL/seo-skills/blob/main/docs/packs/local-seo-pack.md)). Install the whole pack:
 
 ```sh
-npx skills add skillsforseo/skills --skill local-seo-audit --skill local-seo-citations --skill local-seo-gbp-posts --skill local-seo-recon --skill local-seo-report --skill local-seo-reviews --skill local-seo-workplan
+npx skills add NicoSKOOL/seo-skills --skill local-seo-audit --skill local-seo-citations --skill local-seo-gbp-posts --skill local-seo-recon --skill local-seo-report --skill local-seo-reviews --skill local-seo-workplan
 ```
 
 ## What you need

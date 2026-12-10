@@ -13,14 +13,14 @@ A free Claude skill from the [AI Ranking community](https://skool.com/ai-ranking
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill seo-content-writer
+npx skills add NicoSKOOL/seo-skills --skill seo-content-writer
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill seo-content-writer -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill seo-content-writer -a codex` |
-| claude.ai | Download [seo-content-writer.zip](https://github.com/skillsforseo/skills/releases/latest/download/seo-content-writer.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill seo-content-writer -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill seo-content-writer -a codex` |
+| claude.ai | Download [seo-content-writer.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/seo-content-writer.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `seo-content-writer.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.
@@ -35,7 +35,7 @@ Add `-g` to install for your user instead of the current project. Update later w
 
 ## Where it fits
 
-Step 3 of the AI Ranking SEO loop: site-brief-builder, keyword-fanout-map, seo-content-writer, onpage-optimizer, internal-link-architect, ai-visibility-checker, ai-citation-finder, then back to keywords. Next: [onpage-optimizer](https://github.com/skillsforseo/skills/tree/main/skills/on-page-seo/onpage-optimizer).
+Step 3 of the AI Ranking SEO loop: site-brief-builder, keyword-fanout-map, seo-content-writer, onpage-optimizer, internal-link-architect, ai-visibility-checker, ai-citation-finder, then back to keywords. Next: [onpage-optimizer](https://github.com/NicoSKOOL/seo-skills/tree/main/skills/on-page-seo/onpage-optimizer).
 
 ## License
 

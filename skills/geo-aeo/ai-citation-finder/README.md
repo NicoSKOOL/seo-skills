@@ -27,14 +27,14 @@ An AI visibility tool tells you that you're not being named. This skill tells yo
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill ai-citation-finder
+npx skills add NicoSKOOL/seo-skills --skill ai-citation-finder
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill ai-citation-finder -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill ai-citation-finder -a codex` |
-| claude.ai | Download [ai-citation-finder.zip](https://github.com/skillsforseo/skills/releases/latest/download/ai-citation-finder.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill ai-citation-finder -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill ai-citation-finder -a codex` |
+| claude.ai | Download [ai-citation-finder.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/ai-citation-finder.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `ai-citation-finder.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.

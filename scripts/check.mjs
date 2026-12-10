@@ -66,7 +66,7 @@ for (const s of skillDirs) {
   if (!e) { err(`catalog.json: no entry for skills/${s.silo}/${s.name}`); continue; }
   if (e.silo !== s.silo) err(`catalog.json: ${s.name} silo is "${e.silo}" but the folder is in "${s.silo}"`);
   if (e.path !== `skills/${s.silo}/${s.name}`) err(`catalog.json: ${s.name} path is "${e.path}", expected skills/${s.silo}/${s.name}`);
-  if (e.installCommand !== `npx skills add skillsforseo/skills --skill ${s.name}`) err(`catalog.json: ${s.name} install command is wrong`);
+  if (e.installCommand !== `npx skills add NicoSKOOL/seo-skills --skill ${s.name}`) err(`catalog.json: ${s.name} install command is wrong`);
   if (!Array.isArray(e.dataTools) || !e.dataTools.length) err(`catalog.json: ${s.name} has no dataTools`);
   if (e.pack && !seen.has(`pack:${e.pack}`)) err(`catalog.json: ${s.name} names unknown pack "${e.pack}"`);
 }
@@ -74,7 +74,7 @@ for (const name of catSkills.keys()) if (!names.has(name)) err(`catalog.json: sk
 for (const p of entries.filter((e) => e.type === "pack")) {
   if (!fs.existsSync(path.join(ROOT, p.path || ""))) err(`catalog.json: pack ${p.name} doc ${p.path} is missing`);
   for (const m of p.skills || []) if (!catSkills.has(m)) err(`catalog.json: pack ${p.name} lists unknown skill "${m}"`);
-  const want = "npx skills add skillsforseo/skills " + (p.skills || []).map((m) => `--skill ${m}`).join(" ");
+  const want = "npx skills add NicoSKOOL/seo-skills " + (p.skills || []).map((m) => `--skill ${m}`).join(" ");
   if (p.installCommand !== want) err(`catalog.json: pack ${p.name} install command does not match its skills`);
 }
 for (const x of entries.filter((e) => e.type === "external")) {
@@ -89,7 +89,7 @@ for (const s of skillDirs) {
   if (!fs.existsSync(readme)) { err(`${rel(s.dir)}: no README.md`); }
   else {
     const t = fs.readFileSync(readme, "utf8");
-    if (!t.includes(`npx skills add skillsforseo/skills --skill ${s.name}`)) err(`${rel(readme)}: no install command for ${s.name}`);
+    if (!t.includes(`npx skills add NicoSKOOL/seo-skills --skill ${s.name}`)) err(`${rel(readme)}: no install command for ${s.name}`);
     for (const f of FOOTER) if (!t.includes(f)) err(`${rel(readme)}: footer is missing "${f}"`);
     if (!/^## License\s*\n+MIT/m.test(t)) err(`${rel(readme)}: needs a "## License" section that says MIT`);
     for (const u of t.match(/https?:\/\/app\.dataforseo\.com[^\s)>\]]*/g) || []) if (!u.includes("aff=182182")) err(`${rel(readme)}: DataForSEO link without the affiliate code (${u})`);

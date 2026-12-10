@@ -2,7 +2,7 @@
 
 The tests look for the five SEO Autopilot skills (and cite-me) in one folder:
 1. the folder named by the AUTOPILOT_SKILLS_DIR environment variable, if set;
-2. otherwise the skillsforseo/skills monorepo this file sits in (skills/<silo>/<name>/),
+2. otherwise the NicoSKOOL/seo-skills monorepo this file sits in (skills/<silo>/<name>/),
    linked into one temporary folder;
 3. otherwise `~/.claude/skills/` (where Claude Code installs skills).
 

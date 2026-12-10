@@ -13,14 +13,14 @@ A free Claude skill from the [AI Ranking community](https://skool.com/ai-ranking
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill internal-link-architect
+npx skills add NicoSKOOL/seo-skills --skill internal-link-architect
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill internal-link-architect -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill internal-link-architect -a codex` |
-| claude.ai | Download [internal-link-architect.zip](https://github.com/skillsforseo/skills/releases/latest/download/internal-link-architect.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill internal-link-architect -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill internal-link-architect -a codex` |
+| claude.ai | Download [internal-link-architect.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/internal-link-architect.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `internal-link-architect.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.
@@ -28,7 +28,7 @@ Add `-g` to install for your user instead of the current project. Update later w
 ## Data
 
 - **Needs:** the [DataForSEO](https://app.dataforseo.com/?aff=182182) connector for the page inventory.
-- For a whole-site pass, see [jev-internal-links](https://github.com/skillsforseo/skills/tree/main/skills/on-page-seo/jev-internal-links).
+- For a whole-site pass, see [jev-internal-links](https://github.com/NicoSKOOL/seo-skills/tree/main/skills/on-page-seo/jev-internal-links).
 
 ## Use
 
@@ -36,7 +36,7 @@ Add `-g` to install for your user instead of the current project. Update later w
 
 ## Where it fits
 
-Step 5 of the AI Ranking SEO loop: site-brief-builder, keyword-fanout-map, seo-content-writer, onpage-optimizer, internal-link-architect, ai-visibility-checker, ai-citation-finder, then back to keywords. Next: [ai-visibility-checker](https://github.com/skillsforseo/skills/tree/main/skills/geo-aeo/ai-visibility-checker).
+Step 5 of the AI Ranking SEO loop: site-brief-builder, keyword-fanout-map, seo-content-writer, onpage-optimizer, internal-link-architect, ai-visibility-checker, ai-citation-finder, then back to keywords. Next: [ai-visibility-checker](https://github.com/NicoSKOOL/seo-skills/tree/main/skills/geo-aeo/ai-visibility-checker).
 
 ## License
 

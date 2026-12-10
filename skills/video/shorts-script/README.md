@@ -9,22 +9,22 @@ Directory page: https://skillsforseo.com/skills/video/shorts-script/
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill shorts-script
+npx skills add NicoSKOOL/seo-skills --skill shorts-script
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill shorts-script -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill shorts-script -a codex` |
-| claude.ai | Download [shorts-script.zip](https://github.com/skillsforseo/skills/releases/latest/download/shorts-script.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill shorts-script -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill shorts-script -a codex` |
+| claude.ai | Download [shorts-script.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/shorts-script.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `shorts-script.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.
 
-Part of the **Shorts Machine** pack ([pack guide](https://github.com/skillsforseo/skills/blob/main/docs/packs/shorts-machine.md)). Install the whole pack:
+Part of the **Shorts Machine** pack ([pack guide](https://github.com/NicoSKOOL/seo-skills/blob/main/docs/packs/shorts-machine.md)). Install the whole pack:
 
 ```sh
-npx skills add skillsforseo/skills --skill shorts-edit --skill shorts-ideas --skill shorts-post --skill shorts-script --skill shorts-setup
+npx skills add NicoSKOOL/seo-skills --skill shorts-edit --skill shorts-ideas --skill shorts-post --skill shorts-script --skill shorts-setup
 ```
 
 ## Requirements

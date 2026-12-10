@@ -24,7 +24,7 @@ A dashboard like this, for any local service business:
 
 ### 1. Install
 
-`npx skills add skillsforseo/skills --skill keyword-language` (see Install below).
+`npx skills add NicoSKOOL/seo-skills --skill keyword-language` (see Install below).
 
 ### 2. DataForSEO (required)
 
@@ -148,14 +148,14 @@ Learned by hitting them:
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill keyword-language
+npx skills add NicoSKOOL/seo-skills --skill keyword-language
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill keyword-language -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill keyword-language -a codex` |
-| claude.ai | Download [keyword-language.zip](https://github.com/skillsforseo/skills/releases/latest/download/keyword-language.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill keyword-language -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill keyword-language -a codex` |
+| claude.ai | Download [keyword-language.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/keyword-language.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `keyword-language.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.

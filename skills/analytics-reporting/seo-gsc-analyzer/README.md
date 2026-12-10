@@ -9,14 +9,14 @@ A free Claude skill from the [AI Ranking community](https://skool.com/ai-ranking
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill seo-gsc-analyzer
+npx skills add NicoSKOOL/seo-skills --skill seo-gsc-analyzer
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill seo-gsc-analyzer -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill seo-gsc-analyzer -a codex` |
-| claude.ai | Download [seo-gsc-analyzer.zip](https://github.com/skillsforseo/skills/releases/latest/download/seo-gsc-analyzer.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill seo-gsc-analyzer -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill seo-gsc-analyzer -a codex` |
+| claude.ai | Download [seo-gsc-analyzer.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/seo-gsc-analyzer.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `seo-gsc-analyzer.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.

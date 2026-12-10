@@ -13,7 +13,7 @@ Turns ONE finished, sourced article into a recordable video kit: ONE long-form Y
 
 **Setup (optional):** if `config.md` exists in the working folder (copy `config.example.md` from this skill), read it for the channel's CTA links, brand colour for thumbnail variant A, and any brand constraints.
 
-**Input requirement:** a finished article, ideally a `cite-me` output (inline-sourced, capsule-structured; `cite-me` is a separate, optional skill in skillsforseo/skills). If the input has no sources, say so. You can still make the package but flag that its citation value is degraded.
+**Input requirement:** a finished article, ideally a `cite-me` output (inline-sourced, capsule-structured; `cite-me` is a separate, optional skill in NicoSKOOL/seo-skills). If the input has no sources, say so. You can still make the package but flag that its citation value is degraded.
 
 ## The Myth-Flip Guard (handle this FIRST, explicitly)
 

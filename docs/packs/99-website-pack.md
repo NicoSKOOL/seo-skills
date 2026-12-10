@@ -5,10 +5,10 @@ Twelve skills that build an SEO website scoring 99 on Lighthouse, on Astro and C
 ## Install the pack
 
 ```sh
-npx skills add skillsforseo/skills --skill 99-website --skill astro-build --skill auto-fix --skill business-intake --skill deploy-and-connect --skill gbp-sync --skill keyword-sitemap --skill seo-foundation --skill setup-check --skill site-audit --skill site-design --skill site-images
+npx skills add NicoSKOOL/seo-skills --skill 99-website --skill astro-build --skill auto-fix --skill business-intake --skill deploy-and-connect --skill gbp-sync --skill keyword-sitemap --skill seo-foundation --skill setup-check --skill site-audit --skill site-design --skill site-images
 ```
 
-Install one skill on its own with `npx skills add skillsforseo/skills --skill <name>`. Each skill's README has the per-host steps.
+Install one skill on its own with `npx skills add NicoSKOOL/seo-skills --skill <name>`. Each skill's README has the per-host steps.
 
 ## Skills
 

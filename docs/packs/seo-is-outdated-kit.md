@@ -5,10 +5,10 @@ Seven small skills, one for each SEO belief that no longer holds in AI search, p
 ## Install the pack
 
 ```sh
-npx skills add skillsforseo/skills --skill long-tail-content-plan --skill question-sorter --skill paragraph-capsule-check --skill schema-llms-check --skill ai-answer-test --skill entity-profile-check --skill revenue-scoreboard
+npx skills add NicoSKOOL/seo-skills --skill long-tail-content-plan --skill question-sorter --skill paragraph-capsule-check --skill schema-llms-check --skill ai-answer-test --skill entity-profile-check --skill revenue-scoreboard
 ```
 
-Install one skill on its own with `npx skills add skillsforseo/skills --skill <name>`. Each skill's README has the per-host steps.
+Install one skill on its own with `npx skills add NicoSKOOL/seo-skills --skill <name>`. Each skill's README has the per-host steps.
 
 ## Skills
 

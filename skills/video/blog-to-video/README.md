@@ -9,14 +9,14 @@ A free Claude skill from the [AI Ranking community](https://skool.com/ai-ranking
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill blog-to-video
+npx skills add NicoSKOOL/seo-skills --skill blog-to-video
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill blog-to-video -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill blog-to-video -a codex` |
-| claude.ai | Download [blog-to-video.zip](https://github.com/skillsforseo/skills/releases/latest/download/blog-to-video.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill blog-to-video -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill blog-to-video -a codex` |
+| claude.ai | Download [blog-to-video.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/blog-to-video.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `blog-to-video.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.
@@ -27,7 +27,7 @@ Optional: copy `config.example.md` to `config.md` in your working folder to set 
 
 ## Requirements
 - No API keys or data tools required. Works from the article text alone.
-- Optional companion skills (installed separately): `cite-me` (in skillsforseo/skills) to produce a sourced article first; a frontend design skill to render the slide deck as HTML; an image-generation skill such as `nano-banana-pro` or `gpt-image-2` to render the thumbnail.
+- Optional companion skills (installed separately): `cite-me` (in NicoSKOOL/seo-skills) to produce a sourced article first; a frontend design skill to render the slide deck as HTML; an image-generation skill such as `nano-banana-pro` or `gpt-image-2` to render the thumbnail.
 
 ## Example prompt
 ```

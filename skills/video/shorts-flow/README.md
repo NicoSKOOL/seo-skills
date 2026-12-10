@@ -9,14 +9,14 @@ A free Claude skill from the [AI Ranking community](https://skool.com/ai-ranking
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill shorts-flow
+npx skills add NicoSKOOL/seo-skills --skill shorts-flow
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill shorts-flow -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill shorts-flow -a codex` |
-| claude.ai | Download [shorts-flow.zip](https://github.com/skillsforseo/skills/releases/latest/download/shorts-flow.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill shorts-flow -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill shorts-flow -a codex` |
+| claude.ai | Download [shorts-flow.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/shorts-flow.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `shorts-flow.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.
@@ -28,7 +28,7 @@ After installing:
 ## Requirements
 - Zernio account with the Zernio MCP connected and the four social accounts linked; Zernio CLI for batch uploads; env var `ZERNIO_API_KEY`
 - Tella with the Tella MCP (recording and export; optional if you record elsewhere)
-- An edit skill: `shorts-glass-build`, `tella-short-edit` (both in skillsforseo/skills) or `shorts-edit` from the Shorts Machine pack (`npx skills add skillsforseo/skills --skill shorts-edit`)
+- An edit skill: `shorts-glass-build`, `tella-short-edit` (both in NicoSKOOL/seo-skills) or `shorts-edit` from the Shorts Machine pack (`npx skills add NicoSKOOL/seo-skills --skill shorts-edit`)
 - Optional: Google Drive or Notion connector for script review, SkoolKit if your free resources live in a Skool community, a link tracker
 - `curl`, `ffmpeg`
 

@@ -20,14 +20,14 @@ A new domain has no authority and takes months to get any. LinkedIn already has 
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill linkedin-article
+npx skills add NicoSKOOL/seo-skills --skill linkedin-article
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill linkedin-article -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill linkedin-article -a codex` |
-| claude.ai | Download [linkedin-article.zip](https://github.com/skillsforseo/skills/releases/latest/download/linkedin-article.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill linkedin-article -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill linkedin-article -a codex` |
+| claude.ai | Download [linkedin-article.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/linkedin-article.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `linkedin-article.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.

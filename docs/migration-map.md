@@ -5,7 +5,7 @@ Where each skill used to live and where it lives now. Old repos stay online as s
 ## How to switch an existing install
 
 1. Remove the old copy (for example `rm -rf ~/.claude/skills/rea-seo`, or `/plugin uninstall <plugin>` for a plugin install).
-2. Install the new one: `npx skills add skillsforseo/skills --skill <name>` (add `-a claude-code` or `-a codex`, and `-g` for user-wide).
+2. Install the new one: `npx skills add NicoSKOOL/seo-skills --skill <name>` (add `-a claude-code` or `-a codex`, and `-g` for user-wide).
 
 Plugin slash commands change: `/99-website:keyword-sitemap` becomes `/keyword-sitemap`, and `/shorts:edit` becomes `/shorts-edit`.
 

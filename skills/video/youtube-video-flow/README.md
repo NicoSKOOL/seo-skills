@@ -9,14 +9,14 @@ A free Claude skill from the [AI Ranking community](https://skool.com/ai-ranking
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill youtube-video-flow
+npx skills add NicoSKOOL/seo-skills --skill youtube-video-flow
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill youtube-video-flow -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill youtube-video-flow -a codex` |
-| claude.ai | Download [youtube-video-flow.zip](https://github.com/skillsforseo/skills/releases/latest/download/youtube-video-flow.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill youtube-video-flow -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill youtube-video-flow -a codex` |
+| claude.ai | Download [youtube-video-flow.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/youtube-video-flow.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `youtube-video-flow.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.
@@ -32,7 +32,7 @@ After installing:
 - Optional: `pip install google-genai python-dotenv` + `GOOGLE_API_KEY` (see `.env.example`) for `scripts/generate_thumbnail.py`.
 - Optional: the Tella MCP server for dry-run transcripts, cuts and the optional private YouTube upload. Any recorder that gives you a transcript works.
 - Optional: HyperFrames (third party) or any motion-graphics tool if you render the edit outside your editor. Not included.
-- Optional companion skill: `thumbnail-generator` (in skillsforseo/skills) for Stage 2.
+- Optional companion skill: `thumbnail-generator` (in NicoSKOOL/seo-skills) for Stage 2.
 
 ## Example prompt
 ```

@@ -9,7 +9,7 @@ The first 20 to 30 seconds of a long-form video: the creator's face for the firs
 
 **Example style (the default in `scripts/intro_cmd.py`):** soft radial light grey background, heavy Archivo headline with a dark-to-grey ramp revealed word by word, white tiles with real logos, one accent colour (coral), slow push-in on every scene, motion blur on every pop, scenes fading into each other. Change colours and fonts in `brand.json` (copy `brand.example.json`).
 
-For 9:16 shorts use a shorts editing skill instead (for example `tella-short-split` from skillsforseo/skills).
+For 9:16 shorts use a shorts editing skill instead (for example `tella-short-split` from NicoSKOOL/seo-skills).
 
 ## Setup (first run)
 - Tella MCP server connected.

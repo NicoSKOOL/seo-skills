@@ -1,8 +1,8 @@
 # Skills for SEO
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Check](https://github.com/skillsforseo/skills/actions/workflows/check.yml/badge.svg)](https://github.com/skillsforseo/skills/actions/workflows/check.yml)
-[![Release](https://img.shields.io/github/v/release/skillsforseo/skills?include_prereleases&sort=semver)](https://github.com/skillsforseo/skills/releases)
+[![Check](https://github.com/NicoSKOOL/seo-skills/actions/workflows/check.yml/badge.svg)](https://github.com/NicoSKOOL/seo-skills/actions/workflows/check.yml)
+[![Release](https://img.shields.io/github/v/release/NicoSKOOL/seo-skills?include_prereleases&sort=semver)](https://github.com/NicoSKOOL/seo-skills/releases)
 
 Open-source agent skills that audit sites, research keywords, write pages that get cited by AI search, and report what changed. Browse the full directory at [skillsforseo.com](https://skillsforseo.com).
 
@@ -11,21 +11,21 @@ Open-source agent skills that audit sites, research keywords, write pages that g
 Run this in your project and pick your agent when asked:
 
 ```sh
-npx skills add skillsforseo/skills --skill rea-seo
+npx skills add NicoSKOOL/seo-skills --skill rea-seo
 ```
 
-Swap `rea-seo` for any skill name in the tables below. To see everything first, run `npx skills add skillsforseo/skills --list`.
+Swap `rea-seo` for any skill name in the tables below. To see everything first, run `npx skills add NicoSKOOL/seo-skills --list`.
 
 ## Install by host
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill <name> -a claude-code`. Add `-g` to install for your user instead of the project. |
-| Codex | `npx skills add skillsforseo/skills --skill <name> -a codex`. Manual installs go in `.agents/skills/<name>/` in a repo, or `~/.agents/skills/<name>/` for your user. |
-| claude.ai | Download `<name>.zip` from the [latest release](https://github.com/skillsforseo/skills/releases/latest). Turn on code execution and file creation if the skill runs scripts, then go to Customize > Skills > Create skill > Upload a skill. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill <name> -a claude-code`. Add `-g` to install for your user instead of the project. |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill <name> -a codex`. Manual installs go in `.agents/skills/<name>/` in a repo, or `~/.agents/skills/<name>/` for your user. |
+| claude.ai | Download `<name>.zip` from the [latest release](https://github.com/NicoSKOOL/seo-skills/releases/latest). Turn on code execution and file creation if the skill runs scripts, then go to Customize > Skills > Create skill > Upload a skill. |
 | ChatGPT | In an eligible workspace, go to Plugins > Skills > Add > Upload from your computer and choose the skill's zip. Workspace settings and upload review apply. |
 
-Install a whole pack by repeating `--skill`, for example `npx skills add skillsforseo/skills --skill cite-me --skill revive-content`. Keep skills current with `npx skills update`. Each skill's README lists the data tools it needs and what happens without them.
+Install a whole pack by repeating `--skill`, for example `npx skills add NicoSKOOL/seo-skills --skill cite-me --skill revive-content`. Keep skills current with `npx skills update`. Each skill's README lists the data tools it needs and what happens without them.
 
 ## Skills
 

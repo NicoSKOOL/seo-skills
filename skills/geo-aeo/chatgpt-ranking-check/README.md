@@ -9,14 +9,14 @@ A free Claude skill from the [AI Ranking community](https://skool.com/ai-ranking
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill chatgpt-ranking-check
+npx skills add NicoSKOOL/seo-skills --skill chatgpt-ranking-check
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill chatgpt-ranking-check -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill chatgpt-ranking-check -a codex` |
-| claude.ai | Download [chatgpt-ranking-check.zip](https://github.com/skillsforseo/skills/releases/latest/download/chatgpt-ranking-check.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill chatgpt-ranking-check -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill chatgpt-ranking-check -a codex` |
+| claude.ai | Download [chatgpt-ranking-check.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/chatgpt-ranking-check.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `chatgpt-ranking-check.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.

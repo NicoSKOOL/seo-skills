@@ -19,14 +19,14 @@ It never makes up your prices, fees or reviews. Anything only you know is left a
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill prompt-research
+npx skills add NicoSKOOL/seo-skills --skill prompt-research
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill prompt-research -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill prompt-research -a codex` |
-| claude.ai | Download [prompt-research.zip](https://github.com/skillsforseo/skills/releases/latest/download/prompt-research.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill prompt-research -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill prompt-research -a codex` |
+| claude.ai | Download [prompt-research.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/prompt-research.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `prompt-research.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.

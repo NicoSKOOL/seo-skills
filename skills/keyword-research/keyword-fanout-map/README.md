@@ -13,14 +13,14 @@ A free Claude skill from the [AI Ranking community](https://skool.com/ai-ranking
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill keyword-fanout-map
+npx skills add NicoSKOOL/seo-skills --skill keyword-fanout-map
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill keyword-fanout-map -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill keyword-fanout-map -a codex` |
-| claude.ai | Download [keyword-fanout-map.zip](https://github.com/skillsforseo/skills/releases/latest/download/keyword-fanout-map.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill keyword-fanout-map -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill keyword-fanout-map -a codex` |
+| claude.ai | Download [keyword-fanout-map.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/keyword-fanout-map.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `keyword-fanout-map.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.
@@ -35,7 +35,7 @@ Add `-g` to install for your user instead of the current project. Update later w
 
 ## Where it fits
 
-Step 2 of the AI Ranking SEO loop: site-brief-builder, keyword-fanout-map, seo-content-writer, onpage-optimizer, internal-link-architect, ai-visibility-checker, ai-citation-finder, then back to keywords. Next: [seo-content-writer](https://github.com/skillsforseo/skills/tree/main/skills/copywriting/seo-content-writer).
+Step 2 of the AI Ranking SEO loop: site-brief-builder, keyword-fanout-map, seo-content-writer, onpage-optimizer, internal-link-architect, ai-visibility-checker, ai-citation-finder, then back to keywords. Next: [seo-content-writer](https://github.com/NicoSKOOL/seo-skills/tree/main/skills/copywriting/seo-content-writer).
 
 ## License
 

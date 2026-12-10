@@ -32,22 +32,22 @@ On one test site: 341 long questions → 55 headings across 33 pieces of content
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill long-tail-content-plan
+npx skills add NicoSKOOL/seo-skills --skill long-tail-content-plan
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill long-tail-content-plan -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill long-tail-content-plan -a codex` |
-| claude.ai | Download [long-tail-content-plan.zip](https://github.com/skillsforseo/skills/releases/latest/download/long-tail-content-plan.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill long-tail-content-plan -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill long-tail-content-plan -a codex` |
+| claude.ai | Download [long-tail-content-plan.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/long-tail-content-plan.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `long-tail-content-plan.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.
 
-Part of the **SEO is Outdated Kit** pack ([pack guide](https://github.com/skillsforseo/skills/blob/main/docs/packs/seo-is-outdated-kit.md)). Install the whole pack:
+Part of the **SEO is Outdated Kit** pack ([pack guide](https://github.com/NicoSKOOL/seo-skills/blob/main/docs/packs/seo-is-outdated-kit.md)). Install the whole pack:
 
 ```sh
-npx skills add skillsforseo/skills --skill long-tail-content-plan --skill question-sorter --skill paragraph-capsule-check --skill schema-llms-check --skill ai-answer-test --skill entity-profile-check --skill revenue-scoreboard
+npx skills add NicoSKOOL/seo-skills --skill long-tail-content-plan --skill question-sorter --skill paragraph-capsule-check --skill schema-llms-check --skill ai-answer-test --skill entity-profile-check --skill revenue-scoreboard
 ```
 
 After installing, from the skill folder (needs Python 3.10+):

@@ -21,14 +21,14 @@ On a real property site (90 days of data): 64 searches judged, 26 where Google s
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill jev-cannibalization
+npx skills add NicoSKOOL/seo-skills --skill jev-cannibalization
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill jev-cannibalization -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill jev-cannibalization -a codex` |
-| claude.ai | Download [jev-cannibalization.zip](https://github.com/skillsforseo/skills/releases/latest/download/jev-cannibalization.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill jev-cannibalization -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill jev-cannibalization -a codex` |
+| claude.ai | Download [jev-cannibalization.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/jev-cannibalization.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `jev-cannibalization.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.
@@ -73,7 +73,7 @@ The report is saved to `./jev-cannibalization/example.com/out/cannibalization.ht
 - **Nothing here measures rankings.** To test a change, compare the pages you changed against similar ones you didn't, in Search Console, after 60 to 90 days.
 - **Client data:** TypeSafe's API terms are still early access. Check them before running this on sites you don't own.
 
-Also see [jev-internal-links](https://github.com/skillsforseo/skills/tree/main/skills/on-page-seo/jev-internal-links) and [jev-chatgpt-visibility](https://github.com/skillsforseo/skills/tree/main/skills/geo-aeo/jev-chatgpt-visibility).
+Also see [jev-internal-links](https://github.com/NicoSKOOL/seo-skills/tree/main/skills/on-page-seo/jev-internal-links) and [jev-chatgpt-visibility](https://github.com/NicoSKOOL/seo-skills/tree/main/skills/geo-aeo/jev-chatgpt-visibility).
 
 ## License
 

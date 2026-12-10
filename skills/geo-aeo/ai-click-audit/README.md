@@ -22,14 +22,14 @@ An HTML report with five parts: your page types (AI vs regular click-through), r
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill ai-click-audit
+npx skills add NicoSKOOL/seo-skills --skill ai-click-audit
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill ai-click-audit -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill ai-click-audit -a codex` |
-| claude.ai | Download [ai-click-audit.zip](https://github.com/skillsforseo/skills/releases/latest/download/ai-click-audit.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill ai-click-audit -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill ai-click-audit -a codex` |
+| claude.ai | Download [ai-click-audit.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/ai-click-audit.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `ai-click-audit.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.

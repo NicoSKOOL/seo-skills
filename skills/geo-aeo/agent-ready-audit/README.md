@@ -23,14 +23,14 @@ A report with a verdict, a scorecard, then **Fix now / Fix soon / Optional**, pl
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill agent-ready-audit
+npx skills add NicoSKOOL/seo-skills --skill agent-ready-audit
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill agent-ready-audit -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill agent-ready-audit -a codex` |
-| claude.ai | Download [agent-ready-audit.zip](https://github.com/skillsforseo/skills/releases/latest/download/agent-ready-audit.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill agent-ready-audit -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill agent-ready-audit -a codex` |
+| claude.ai | Download [agent-ready-audit.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/agent-ready-audit.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `agent-ready-audit.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.

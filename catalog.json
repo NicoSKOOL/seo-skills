@@ -1,6 +1,6 @@
 {
   "$comment": "One entry per skill, pack and external listing. scripts/check.mjs checks it against the skills/ folders; scripts/build-readme-tables.mjs builds the README tables from it.",
-  "repo": "https://github.com/skillsforseo/skills",
+  "repo": "https://github.com/NicoSKOOL/seo-skills",
   "version": "0.1.0",
   "silos": [
     "local-seo",
@@ -23,7 +23,7 @@
       "siteSlug": "google-map-pack",
       "siteUrl": "https://skillsforseo.com/skills/local-seo/google-map-pack/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill google-map-pack",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill google-map-pack",
       "dataTools": [
         "DataWise SEO",
         "DataForSEO (alternative)"
@@ -42,7 +42,7 @@
       "siteSlug": "local-seo-audit",
       "siteUrl": "https://skillsforseo.com/skills/local-seo/local-seo-audit/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill local-seo-audit",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill local-seo-audit",
       "dataTools": [
         "DataForSEO API",
         "Search Console",
@@ -63,7 +63,7 @@
       "siteSlug": "local-seo-citations",
       "siteUrl": "https://skillsforseo.com/skills/local-seo/local-seo-citations/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill local-seo-citations",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill local-seo-citations",
       "dataTools": [
         "Web search"
       ],
@@ -81,7 +81,7 @@
       "siteSlug": "local-seo-gbp-posts",
       "siteUrl": "https://skillsforseo.com/skills/local-seo/local-seo-gbp-posts/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill local-seo-gbp-posts",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill local-seo-gbp-posts",
       "dataTools": [
         "Zernio"
       ],
@@ -99,7 +99,7 @@
       "siteSlug": "local-seo-recon",
       "siteUrl": "https://skillsforseo.com/skills/local-seo/local-seo-recon/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill local-seo-recon",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill local-seo-recon",
       "dataTools": [
         "DataForSEO API"
       ],
@@ -117,7 +117,7 @@
       "siteSlug": "local-seo-report",
       "siteUrl": "https://skillsforseo.com/skills/local-seo/local-seo-report/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill local-seo-report",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill local-seo-report",
       "dataTools": [
         "Search Console",
         "GA4",
@@ -138,7 +138,7 @@
       "siteSlug": "local-seo-reviews",
       "siteUrl": "https://skillsforseo.com/skills/local-seo/local-seo-reviews/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill local-seo-reviews",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill local-seo-reviews",
       "dataTools": [
         "Zernio",
         "DataWise SEO (optional)"
@@ -157,7 +157,7 @@
       "siteSlug": "local-seo-workplan",
       "siteUrl": "https://skillsforseo.com/skills/local-seo/local-seo-workplan/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill local-seo-workplan",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill local-seo-workplan",
       "dataTools": [
         "None (reads the report)"
       ],
@@ -175,7 +175,7 @@
       "siteSlug": "maps-rivals",
       "siteUrl": "https://skillsforseo.com/skills/local-seo/maps-rivals/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill maps-rivals",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill maps-rivals",
       "dataTools": [
         "DataForSEO MCP"
       ],
@@ -193,7 +193,7 @@
       "siteSlug": "microsite-niche-finder",
       "siteUrl": "https://skillsforseo.com/skills/local-seo/microsite-niche-finder/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill microsite-niche-finder",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill microsite-niche-finder",
       "dataTools": [
         "DataForSEO MCP",
         "DataWise SEO (optional)"
@@ -213,7 +213,7 @@
       "siteSlug": "keyword-fanout-map",
       "siteUrl": "https://skillsforseo.com/skills/keyword-research/keyword-fanout-map/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill keyword-fanout-map",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill keyword-fanout-map",
       "dataTools": [
         "DataForSEO MCP"
       ],
@@ -231,7 +231,7 @@
       "siteSlug": "keyword-language",
       "siteUrl": "https://skillsforseo.com/skills/keyword-research/keyword-language/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill keyword-language",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill keyword-language",
       "dataTools": [
         "DataForSEO API"
       ],
@@ -249,7 +249,7 @@
       "siteSlug": "long-tail-content-plan",
       "siteUrl": "https://skillsforseo.com/skills/keyword-research/long-tail-content-plan/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill long-tail-content-plan",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill long-tail-content-plan",
       "dataTools": [
         "Search Console export",
         "Windsor.ai (optional)"
@@ -269,7 +269,7 @@
       "siteSlug": "prompt-research",
       "siteUrl": "https://skillsforseo.com/skills/keyword-research/prompt-research/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill prompt-research",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill prompt-research",
       "dataTools": [
         "DataWise SEO",
         "DataForSEO (alternative)"
@@ -288,7 +288,7 @@
       "siteSlug": "question-sorter",
       "siteUrl": "https://skillsforseo.com/skills/keyword-research/question-sorter/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill question-sorter",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill question-sorter",
       "dataTools": [
         "DataWise SEO (optional)"
       ],
@@ -306,7 +306,7 @@
       "siteSlug": "rea-seo",
       "siteUrl": "https://skillsforseo.com/skills/keyword-research/rea-seo/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill rea-seo",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill rea-seo",
       "dataTools": [
         "DataForSEO MCP"
       ],
@@ -324,7 +324,7 @@
       "siteSlug": "serp-autopsy",
       "siteUrl": "https://skillsforseo.com/skills/keyword-research/serp-autopsy/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill serp-autopsy",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill serp-autopsy",
       "dataTools": [
         "DataForSEO API"
       ],
@@ -342,7 +342,7 @@
       "siteSlug": "autopilot-content",
       "siteUrl": "https://skillsforseo.com/skills/copywriting/autopilot-content/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill autopilot-content",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill autopilot-content",
       "dataTools": [
         "cite-me skill",
         "Notion"
@@ -361,7 +361,7 @@
       "siteSlug": "human-check",
       "siteUrl": "https://skillsforseo.com/skills/copywriting/human-check/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill human-check",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill human-check",
       "dataTools": [
         "None (Python script)"
       ],
@@ -379,7 +379,7 @@
       "siteSlug": "paragraph-capsule-check",
       "siteUrl": "https://skillsforseo.com/skills/copywriting/paragraph-capsule-check/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill paragraph-capsule-check",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill paragraph-capsule-check",
       "dataTools": [
         "None"
       ],
@@ -397,7 +397,7 @@
       "siteSlug": "seo-content-writer",
       "siteUrl": "https://skillsforseo.com/skills/copywriting/seo-content-writer/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill seo-content-writer",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill seo-content-writer",
       "dataTools": [
         "None"
       ],
@@ -415,7 +415,7 @@
       "siteSlug": "site-brief-builder",
       "siteUrl": "https://skillsforseo.com/skills/copywriting/site-brief-builder/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill site-brief-builder",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill site-brief-builder",
       "dataTools": [
         "DataForSEO MCP (optional)"
       ],
@@ -433,7 +433,7 @@
       "siteSlug": "99-website",
       "siteUrl": "https://skillsforseo.com/skills/technical-seo/99-website/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill 99-website",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill 99-website",
       "dataTools": [
         "DataWise SEO or DataForSEO",
         "fal.ai",
@@ -453,7 +453,7 @@
       "siteSlug": "ai-ranking-scroll-seo",
       "siteUrl": "https://skillsforseo.com/skills/technical-seo/ai-ranking-scroll-seo/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill ai-ranking-scroll-seo",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill ai-ranking-scroll-seo",
       "dataTools": [
         "fal.ai or kie.ai",
         "Lighthouse"
@@ -472,7 +472,7 @@
       "siteSlug": "astro-build",
       "siteUrl": "https://skillsforseo.com/skills/technical-seo/astro-build/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill astro-build",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill astro-build",
       "dataTools": [
         "None"
       ],
@@ -490,7 +490,7 @@
       "siteSlug": "auto-fix",
       "siteUrl": "https://skillsforseo.com/skills/technical-seo/auto-fix/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill auto-fix",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill auto-fix",
       "dataTools": [
         "Lighthouse"
       ],
@@ -508,7 +508,7 @@
       "siteSlug": "business-intake",
       "siteUrl": "https://skillsforseo.com/skills/technical-seo/business-intake/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill business-intake",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill business-intake",
       "dataTools": [
         "None"
       ],
@@ -526,7 +526,7 @@
       "siteSlug": "deploy-and-connect",
       "siteUrl": "https://skillsforseo.com/skills/technical-seo/deploy-and-connect/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill deploy-and-connect",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill deploy-and-connect",
       "dataTools": [
         "Cloudflare"
       ],
@@ -544,7 +544,7 @@
       "siteSlug": "gbp-sync",
       "siteUrl": "https://skillsforseo.com/skills/technical-seo/gbp-sync/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill gbp-sync",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill gbp-sync",
       "dataTools": [
         "Windsor.ai or PostProxy"
       ],
@@ -562,7 +562,7 @@
       "siteSlug": "keyword-sitemap",
       "siteUrl": "https://skillsforseo.com/skills/technical-seo/keyword-sitemap/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill keyword-sitemap",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill keyword-sitemap",
       "dataTools": [
         "DataWise SEO",
         "DataForSEO (alternative)"
@@ -581,7 +581,7 @@
       "siteSlug": "page-schema",
       "siteUrl": "https://skillsforseo.com/skills/technical-seo/page-schema/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill page-schema",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill page-schema",
       "dataTools": [
         "None"
       ],
@@ -599,7 +599,7 @@
       "siteSlug": "page-schema-check",
       "siteUrl": "https://skillsforseo.com/skills/technical-seo/page-schema-check/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill page-schema-check",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill page-schema-check",
       "dataTools": [
         "None"
       ],
@@ -617,7 +617,7 @@
       "siteSlug": "schema-llms-check",
       "siteUrl": "https://skillsforseo.com/skills/technical-seo/schema-llms-check/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill schema-llms-check",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill schema-llms-check",
       "dataTools": [
         "None"
       ],
@@ -635,7 +635,7 @@
       "siteSlug": "seo-foundation",
       "siteUrl": "https://skillsforseo.com/skills/technical-seo/seo-foundation/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill seo-foundation",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill seo-foundation",
       "dataTools": [
         "None"
       ],
@@ -653,7 +653,7 @@
       "siteSlug": "setup-check",
       "siteUrl": "https://skillsforseo.com/skills/technical-seo/setup-check/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill setup-check",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill setup-check",
       "dataTools": [
         "None"
       ],
@@ -671,7 +671,7 @@
       "siteSlug": "site-audit",
       "siteUrl": "https://skillsforseo.com/skills/technical-seo/site-audit/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill site-audit",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill site-audit",
       "dataTools": [
         "Lighthouse"
       ],
@@ -689,7 +689,7 @@
       "siteSlug": "site-design",
       "siteUrl": "https://skillsforseo.com/skills/technical-seo/site-design/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill site-design",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill site-design",
       "dataTools": [
         "fal.ai"
       ],
@@ -707,7 +707,7 @@
       "siteSlug": "site-images",
       "siteUrl": "https://skillsforseo.com/skills/technical-seo/site-images/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill site-images",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill site-images",
       "dataTools": [
         "fal.ai"
       ],
@@ -725,7 +725,7 @@
       "siteSlug": "agent-ready-audit",
       "siteUrl": "https://skillsforseo.com/skills/geo-aeo/agent-ready-audit/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill agent-ready-audit",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill agent-ready-audit",
       "dataTools": [
         "None"
       ],
@@ -743,7 +743,7 @@
       "siteSlug": "ai-answer-test",
       "siteUrl": "https://skillsforseo.com/skills/geo-aeo/ai-answer-test/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill ai-answer-test",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill ai-answer-test",
       "dataTools": [
         "DataWise SEO (optional)"
       ],
@@ -761,7 +761,7 @@
       "siteSlug": "ai-citation-finder",
       "siteUrl": "https://skillsforseo.com/skills/geo-aeo/ai-citation-finder/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill ai-citation-finder",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill ai-citation-finder",
       "dataTools": [
         "Web search",
         "DataForSEO MCP (optional)",
@@ -781,7 +781,7 @@
       "siteSlug": "ai-click-audit",
       "siteUrl": "https://skillsforseo.com/skills/geo-aeo/ai-click-audit/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill ai-click-audit",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill ai-click-audit",
       "dataTools": [
         "Search Console export"
       ],
@@ -799,7 +799,7 @@
       "siteSlug": "ai-visibility-checker",
       "siteUrl": "https://skillsforseo.com/skills/geo-aeo/ai-visibility-checker/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill ai-visibility-checker",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill ai-visibility-checker",
       "dataTools": [
         "DataForSEO MCP"
       ],
@@ -817,7 +817,7 @@
       "siteSlug": "chatgpt-ranking-check",
       "siteUrl": "https://skillsforseo.com/skills/geo-aeo/chatgpt-ranking-check/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill chatgpt-ranking-check",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill chatgpt-ranking-check",
       "dataTools": [
         "None"
       ],
@@ -835,7 +835,7 @@
       "siteSlug": "cite-me",
       "siteUrl": "https://skillsforseo.com/skills/geo-aeo/cite-me/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill cite-me",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill cite-me",
       "dataTools": [
         "None"
       ],
@@ -853,7 +853,7 @@
       "siteSlug": "entity-profile-check",
       "siteUrl": "https://skillsforseo.com/skills/geo-aeo/entity-profile-check/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill entity-profile-check",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill entity-profile-check",
       "dataTools": [
         "None"
       ],
@@ -871,7 +871,7 @@
       "siteSlug": "jev-chatgpt-visibility",
       "siteUrl": "https://skillsforseo.com/skills/geo-aeo/jev-chatgpt-visibility/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill jev-chatgpt-visibility",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill jev-chatgpt-visibility",
       "dataTools": [
         "DataForSEO API",
         "OpenRouter API"
@@ -890,7 +890,7 @@
       "siteSlug": "linkedin-article",
       "siteUrl": "https://skillsforseo.com/skills/geo-aeo/linkedin-article/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill linkedin-article",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill linkedin-article",
       "dataTools": [
         "Web search",
         "DataForSEO MCP (optional)"
@@ -909,7 +909,7 @@
       "siteSlug": "revive-content",
       "siteUrl": "https://skillsforseo.com/skills/geo-aeo/revive-content/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill revive-content",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill revive-content",
       "dataTools": [
         "Search Console (optional)"
       ],
@@ -927,7 +927,7 @@
       "siteSlug": "internal-link-architect",
       "siteUrl": "https://skillsforseo.com/skills/on-page-seo/internal-link-architect/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill internal-link-architect",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill internal-link-architect",
       "dataTools": [
         "DataForSEO MCP"
       ],
@@ -945,7 +945,7 @@
       "siteSlug": "jev-cannibalization",
       "siteUrl": "https://skillsforseo.com/skills/on-page-seo/jev-cannibalization/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill jev-cannibalization",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill jev-cannibalization",
       "dataTools": [
         "Search Console",
         "Windsor.ai (optional)",
@@ -965,7 +965,7 @@
       "siteSlug": "jev-internal-links",
       "siteUrl": "https://skillsforseo.com/skills/on-page-seo/jev-internal-links/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill jev-internal-links",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill jev-internal-links",
       "dataTools": [
         "Sitemap",
         "OpenRouter API"
@@ -984,7 +984,7 @@
       "siteSlug": "onpage-optimizer",
       "siteUrl": "https://skillsforseo.com/skills/on-page-seo/onpage-optimizer/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill onpage-optimizer",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill onpage-optimizer",
       "dataTools": [
         "DataForSEO MCP (optional)"
       ],
@@ -1002,7 +1002,7 @@
       "siteSlug": "autopilot-links",
       "siteUrl": "https://skillsforseo.com/skills/link-building/autopilot-links/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill autopilot-links",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill autopilot-links",
       "dataTools": [
         "Notion"
       ],
@@ -1020,7 +1020,7 @@
       "siteSlug": "backlink-finder",
       "siteUrl": "https://skillsforseo.com/skills/link-building/backlink-finder/",
       "sitePageExists": true,
-      "installCommand": "npx skills add skillsforseo/skills --skill backlink-finder",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill backlink-finder",
       "dataTools": [
         "DataWise SEO",
         "Gmail"
@@ -1039,7 +1039,7 @@
       "siteSlug": "autopilot-analyst",
       "siteUrl": "https://skillsforseo.com/skills/analytics-reporting/autopilot-analyst/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill autopilot-analyst",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill autopilot-analyst",
       "dataTools": [
         "Search Console",
         "DataWise SEO or DataForSEO"
@@ -1058,7 +1058,7 @@
       "siteSlug": "autopilot-run-week",
       "siteUrl": "https://skillsforseo.com/skills/analytics-reporting/autopilot-run-week/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill autopilot-run-week",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill autopilot-run-week",
       "dataTools": [
         "Notion",
         "DataWise SEO or DataForSEO",
@@ -1078,7 +1078,7 @@
       "siteSlug": "autopilot-setup",
       "siteUrl": "https://skillsforseo.com/skills/analytics-reporting/autopilot-setup/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill autopilot-setup",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill autopilot-setup",
       "dataTools": [
         "Notion",
         "DataWise SEO or DataForSEO"
@@ -1097,7 +1097,7 @@
       "siteSlug": "fable5-war-room",
       "siteUrl": "https://skillsforseo.com/skills/analytics-reporting/fable5-war-room/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill fable5-war-room",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill fable5-war-room",
       "dataTools": [
         "Search Console",
         "GA4",
@@ -1119,7 +1119,7 @@
       "siteSlug": "revenue-scoreboard",
       "siteUrl": "https://skillsforseo.com/skills/analytics-reporting/revenue-scoreboard/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill revenue-scoreboard",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill revenue-scoreboard",
       "dataTools": [
         "Sales or CRM export"
       ],
@@ -1137,7 +1137,7 @@
       "siteSlug": "seo-gsc-analyzer",
       "siteUrl": "https://skillsforseo.com/skills/analytics-reporting/seo-gsc-analyzer/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill seo-gsc-analyzer",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill seo-gsc-analyzer",
       "dataTools": [
         "Windsor.ai"
       ],
@@ -1155,7 +1155,7 @@
       "siteSlug": "blog-to-video",
       "siteUrl": "https://skillsforseo.com/skills/video/blog-to-video/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill blog-to-video",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill blog-to-video",
       "dataTools": [
         "None"
       ],
@@ -1173,7 +1173,7 @@
       "siteSlug": "nano-banana-pro",
       "siteUrl": "https://skillsforseo.com/skills/video/nano-banana-pro/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill nano-banana-pro",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill nano-banana-pro",
       "dataTools": [
         "Gemini API"
       ],
@@ -1191,7 +1191,7 @@
       "siteSlug": "shorts-edit",
       "siteUrl": "https://skillsforseo.com/skills/video/shorts-edit/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill shorts-edit",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill shorts-edit",
       "dataTools": [
         "Tella"
       ],
@@ -1210,7 +1210,7 @@
       "siteSlug": "shorts-flow",
       "siteUrl": "https://skillsforseo.com/skills/video/shorts-flow/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill shorts-flow",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill shorts-flow",
       "dataTools": [
         "Tella",
         "Zernio"
@@ -1229,7 +1229,7 @@
       "siteSlug": "shorts-glass-build",
       "siteUrl": "https://skillsforseo.com/skills/video/shorts-glass-build/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill shorts-glass-build",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill shorts-glass-build",
       "dataTools": [
         "HyperFrames",
         "Tella (optional)"
@@ -1248,7 +1248,7 @@
       "siteSlug": "shorts-ideas",
       "siteUrl": "https://skillsforseo.com/skills/video/shorts-ideas/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill shorts-ideas",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill shorts-ideas",
       "dataTools": [
         "DataWise SEO"
       ],
@@ -1267,7 +1267,7 @@
       "siteSlug": "shorts-post",
       "siteUrl": "https://skillsforseo.com/skills/video/shorts-post/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill shorts-post",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill shorts-post",
       "dataTools": [
         "Tella",
         "Zernio"
@@ -1287,7 +1287,7 @@
       "siteSlug": "shorts-scout",
       "siteUrl": "https://skillsforseo.com/skills/video/shorts-scout/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill shorts-scout",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill shorts-scout",
       "dataTools": [
         "yt-dlp",
         "Zernio (optional)"
@@ -1306,7 +1306,7 @@
       "siteSlug": "shorts-script",
       "siteUrl": "https://skillsforseo.com/skills/video/shorts-script/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill shorts-script",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill shorts-script",
       "dataTools": [
         "None"
       ],
@@ -1325,7 +1325,7 @@
       "siteSlug": "shorts-setup",
       "siteUrl": "https://skillsforseo.com/skills/video/shorts-setup/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill shorts-setup",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill shorts-setup",
       "dataTools": [
         "Tella",
         "Zernio"
@@ -1345,7 +1345,7 @@
       "siteSlug": "talking-head-yt",
       "siteUrl": "https://skillsforseo.com/skills/video/talking-head-yt/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill talking-head-yt",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill talking-head-yt",
       "dataTools": [
         "HyperFrames",
         "Tella (optional)"
@@ -1364,7 +1364,7 @@
       "siteSlug": "tella-short-edit",
       "siteUrl": "https://skillsforseo.com/skills/video/tella-short-edit/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill tella-short-edit",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill tella-short-edit",
       "dataTools": [
         "Tella"
       ],
@@ -1382,7 +1382,7 @@
       "siteSlug": "tella-short-split",
       "siteUrl": "https://skillsforseo.com/skills/video/tella-short-split/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill tella-short-split",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill tella-short-split",
       "dataTools": [
         "Tella"
       ],
@@ -1400,7 +1400,7 @@
       "siteSlug": "tella-video-intro",
       "siteUrl": "https://skillsforseo.com/skills/video/tella-video-intro/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill tella-video-intro",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill tella-video-intro",
       "dataTools": [
         "Tella"
       ],
@@ -1418,7 +1418,7 @@
       "siteSlug": "thumbnail-generator",
       "siteUrl": "https://skillsforseo.com/skills/video/thumbnail-generator/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill thumbnail-generator",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill thumbnail-generator",
       "dataTools": [
         "Gemini API"
       ],
@@ -1436,7 +1436,7 @@
       "siteSlug": "x-video-posts",
       "siteUrl": "https://skillsforseo.com/skills/video/x-video-posts/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill x-video-posts",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill x-video-posts",
       "dataTools": [
         "Zernio",
         "yt-dlp",
@@ -1456,7 +1456,7 @@
       "siteSlug": "youtube-video-flow",
       "siteUrl": "https://skillsforseo.com/skills/video/youtube-video-flow/",
       "sitePageExists": false,
-      "installCommand": "npx skills add skillsforseo/skills --skill youtube-video-flow",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill youtube-video-flow",
       "dataTools": [
         "Tella",
         "Gemini API (optional)"
@@ -1485,7 +1485,7 @@
         "local-seo-reviews",
         "local-seo-workplan"
       ],
-      "installCommand": "npx skills add skillsforseo/skills --skill local-seo-audit --skill local-seo-citations --skill local-seo-gbp-posts --skill local-seo-recon --skill local-seo-report --skill local-seo-reviews --skill local-seo-workplan",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill local-seo-audit --skill local-seo-citations --skill local-seo-gbp-posts --skill local-seo-recon --skill local-seo-report --skill local-seo-reviews --skill local-seo-workplan",
       "legacyRepo": null,
       "sourceCommit": "bdeae188d4800b30be61394906be8e0795c2286d"
     },
@@ -1513,7 +1513,7 @@
         "site-design",
         "site-images"
       ],
-      "installCommand": "npx skills add skillsforseo/skills --skill 99-website --skill astro-build --skill auto-fix --skill business-intake --skill deploy-and-connect --skill gbp-sync --skill keyword-sitemap --skill seo-foundation --skill setup-check --skill site-audit --skill site-design --skill site-images",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill 99-website --skill astro-build --skill auto-fix --skill business-intake --skill deploy-and-connect --skill gbp-sync --skill keyword-sitemap --skill seo-foundation --skill setup-check --skill site-audit --skill site-design --skill site-images",
       "legacyRepo": "https://github.com/NicoSKOOL/99-website",
       "sourceCommit": "1147fbeb7968482b89dbf67c86bd6c1781d6a2ef",
       "note": "The 99-website skill is the orchestrator; its site page points at that skill folder."
@@ -1532,7 +1532,7 @@
         "cite-me",
         "revive-content"
       ],
-      "installCommand": "npx skills add skillsforseo/skills --skill cite-me --skill revive-content",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill cite-me --skill revive-content",
       "legacyRepo": "https://github.com/NicoSKOOL/content-revival",
       "sourceCommit": "b3ef6bf21ceea67c540ba7e62aaec6c9b97a9c79"
     },
@@ -1550,7 +1550,7 @@
         "page-schema",
         "page-schema-check"
       ],
-      "installCommand": "npx skills add skillsforseo/skills --skill page-schema --skill page-schema-check",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill page-schema --skill page-schema-check",
       "legacyRepo": "https://github.com/NicoSKOOL/datawise-schema-skill",
       "sourceCommit": "097ff5504c45ec9903e201b7f20a936c1514fdd2"
     },
@@ -1571,7 +1571,7 @@
         "shorts-script",
         "shorts-setup"
       ],
-      "installCommand": "npx skills add skillsforseo/skills --skill shorts-edit --skill shorts-ideas --skill shorts-post --skill shorts-script --skill shorts-setup",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill shorts-edit --skill shorts-ideas --skill shorts-post --skill shorts-script --skill shorts-setup",
       "legacyRepo": "https://github.com/NicoSKOOL/ai-ranking-shorts",
       "sourceCommit": "7fdc3fc80b44599b3a31ce27bd5e75d49d831e65"
     },
@@ -1593,7 +1593,7 @@
         "autopilot-setup",
         "cite-me"
       ],
-      "installCommand": "npx skills add skillsforseo/skills --skill autopilot-content --skill autopilot-links --skill autopilot-analyst --skill autopilot-run-week --skill autopilot-setup --skill cite-me",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill autopilot-content --skill autopilot-links --skill autopilot-analyst --skill autopilot-run-week --skill autopilot-setup --skill cite-me",
       "legacyRepo": null,
       "sourceCommit": null
     },
@@ -1616,7 +1616,7 @@
         "entity-profile-check",
         "revenue-scoreboard"
       ],
-      "installCommand": "npx skills add skillsforseo/skills --skill long-tail-content-plan --skill question-sorter --skill paragraph-capsule-check --skill schema-llms-check --skill ai-answer-test --skill entity-profile-check --skill revenue-scoreboard",
+      "installCommand": "npx skills add NicoSKOOL/seo-skills --skill long-tail-content-plan --skill question-sorter --skill paragraph-capsule-check --skill schema-llms-check --skill ai-answer-test --skill entity-profile-check --skill revenue-scoreboard",
       "legacyRepo": null,
       "sourceCommit": "9840b66827e3953b80045c39743be7a8954db148"
     },

@@ -4,7 +4,7 @@ All notable changes to this repo. Versions follow SemVer for the repo as a whole
 
 ## v0.1.0 (2026-12-10)
 
-First release of the `skillsforseo/skills` monorepo: 78 skills in 9 silos, 7 pack guides and 9 external listings.
+First release of the `NicoSKOOL/seo-skills` monorepo: 78 skills in 9 silos, 7 pack guides and 9 external listings.
 
 ### Added
 

@@ -13,14 +13,14 @@ A free Claude skill from the [AI Ranking community](https://skool.com/ai-ranking
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill site-brief-builder
+npx skills add NicoSKOOL/seo-skills --skill site-brief-builder
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill site-brief-builder -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill site-brief-builder -a codex` |
-| claude.ai | Download [site-brief-builder.zip](https://github.com/skillsforseo/skills/releases/latest/download/site-brief-builder.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill site-brief-builder -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill site-brief-builder -a codex` |
+| claude.ai | Download [site-brief-builder.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/site-brief-builder.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `site-brief-builder.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.
@@ -36,7 +36,7 @@ Add `-g` to install for your user instead of the current project. Update later w
 
 ## Where it fits
 
-Step 1 of the AI Ranking SEO loop: site-brief-builder, keyword-fanout-map, seo-content-writer, onpage-optimizer, internal-link-architect, ai-visibility-checker, ai-citation-finder, then back to keywords. Next: [keyword-fanout-map](https://github.com/skillsforseo/skills/tree/main/skills/keyword-research/keyword-fanout-map).
+Step 1 of the AI Ranking SEO loop: site-brief-builder, keyword-fanout-map, seo-content-writer, onpage-optimizer, internal-link-architect, ai-visibility-checker, ai-citation-finder, then back to keywords. Next: [keyword-fanout-map](https://github.com/NicoSKOOL/seo-skills/tree/main/skills/keyword-research/keyword-fanout-map).
 
 ## License
 

@@ -9,22 +9,22 @@ Directory page: https://skillsforseo.com/skills/geo-aeo/revive-content/
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill revive-content
+npx skills add NicoSKOOL/seo-skills --skill revive-content
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill revive-content -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill revive-content -a codex` |
-| claude.ai | Download [revive-content.zip](https://github.com/skillsforseo/skills/releases/latest/download/revive-content.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill revive-content -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill revive-content -a codex` |
+| claude.ai | Download [revive-content.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/revive-content.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `revive-content.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.
 
-Part of the **Content Revival** pack ([pack guide](https://github.com/skillsforseo/skills/blob/main/docs/packs/content-revival.md)). Install the whole pack:
+Part of the **Content Revival** pack ([pack guide](https://github.com/NicoSKOOL/seo-skills/blob/main/docs/packs/content-revival.md)). Install the whole pack:
 
 ```sh
-npx skills add skillsforseo/skills --skill cite-me --skill revive-content
+npx skills add NicoSKOOL/seo-skills --skill cite-me --skill revive-content
 ```
 
 ## Requirements

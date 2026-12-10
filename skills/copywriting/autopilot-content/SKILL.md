@@ -27,11 +27,11 @@ One piece per task. Never two, even after missed weeks.
 
 ## Uses
 
-**Requires cite-me (`npx skills add skillsforseo/skills --skill cite-me`).** Install it next to this skill (for example `~/.claude/skills/cite-me/`). It needs the version whose references folder has `autopilot.md`.
+**Requires cite-me (`npx skills add NicoSKOOL/seo-skills --skill cite-me`).** Install it next to this skill (for example `~/.claude/skills/cite-me/`). It needs the version whose references folder has `autopilot.md`.
 
 **New pieces: the cite-me skill** (the kit's one writer), in its autopilot mode. Read the page named `autopilot.md` in the cite-me skill's references folder first. It reads the same site files, handles both `blog` and `service` rows, and never invents experience.
 
-**Refreshes: the revive-content skill** (`npx skills add skillsforseo/skills --skill revive-content`), if installed. Without it: keep the URL and what already works, find the weakness from the page's searches (thin answer, stale facts, missing proof, weak title), fix that weakness only, and list every change you made.
+**Refreshes: the revive-content skill** (`npx skills add NicoSKOOL/seo-skills --skill revive-content`), if installed. Without it: keep the URL and what already works, find the weakness from the page's searches (thin answer, stale facts, missing proof, weak title), fix that weakness only, and list every change you made.
 
 ### weekly_content, step by step
 

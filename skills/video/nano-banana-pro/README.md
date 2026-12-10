@@ -28,14 +28,14 @@ Claude will invoke the skill automatically.
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill nano-banana-pro
+npx skills add NicoSKOOL/seo-skills --skill nano-banana-pro
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill nano-banana-pro -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill nano-banana-pro -a codex` |
-| claude.ai | Download [nano-banana-pro.zip](https://github.com/skillsforseo/skills/releases/latest/download/nano-banana-pro.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill nano-banana-pro -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill nano-banana-pro -a codex` |
+| claude.ai | Download [nano-banana-pro.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/nano-banana-pro.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `nano-banana-pro.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.

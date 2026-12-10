@@ -11,22 +11,22 @@ Bundle: SEO is outdated free kit (seo-is-outdated-kit). This skill is one of 7; 
 ## Install
 
 ```sh
-npx skills add skillsforseo/skills --skill entity-profile-check
+npx skills add NicoSKOOL/seo-skills --skill entity-profile-check
 ```
 
 | Host | How |
 |---|---|
-| Claude Code | `npx skills add skillsforseo/skills --skill entity-profile-check -a claude-code` |
-| Codex | `npx skills add skillsforseo/skills --skill entity-profile-check -a codex` |
-| claude.ai | Download [entity-profile-check.zip](https://github.com/skillsforseo/skills/releases/latest/download/entity-profile-check.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
+| Claude Code | `npx skills add NicoSKOOL/seo-skills --skill entity-profile-check -a claude-code` |
+| Codex | `npx skills add NicoSKOOL/seo-skills --skill entity-profile-check -a codex` |
+| claude.ai | Download [entity-profile-check.zip](https://github.com/NicoSKOOL/seo-skills/releases/latest/download/entity-profile-check.zip), then Customize > Skills > Create skill > Upload a skill. Turn on code execution if the skill runs scripts. |
 | ChatGPT | In an eligible workspace: Plugins > Skills > Add > Upload from your computer, and choose `entity-profile-check.zip`. |
 
 Add `-g` to install for your user instead of the current project. Update later with `npx skills update`.
 
-Part of the **SEO is Outdated Kit** pack ([pack guide](https://github.com/skillsforseo/skills/blob/main/docs/packs/seo-is-outdated-kit.md)). Install the whole pack:
+Part of the **SEO is Outdated Kit** pack ([pack guide](https://github.com/NicoSKOOL/seo-skills/blob/main/docs/packs/seo-is-outdated-kit.md)). Install the whole pack:
 
 ```sh
-npx skills add skillsforseo/skills --skill long-tail-content-plan --skill question-sorter --skill paragraph-capsule-check --skill schema-llms-check --skill ai-answer-test --skill entity-profile-check --skill revenue-scoreboard
+npx skills add NicoSKOOL/seo-skills --skill long-tail-content-plan --skill question-sorter --skill paragraph-capsule-check --skill schema-llms-check --skill ai-answer-test --skill entity-profile-check --skill revenue-scoreboard
 ```
 
 ## Requirements
