@@ -1,0 +1,123 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    /* the presenter clip is scaled into this rect by the root timeline (index.html) */
+    #s06-frame {
+      left: 67px;
+      top: 267px;
+      width: 966px;
+      height: 546px;
+      border: 4px solid #de7356;
+      border-radius: 25px;
+    }
+    #s06-title {
+      left: 1090px;
+      top: 122px;
+      font-size: 80px;
+    }
+    .s06-row {
+      position: absolute;
+      left: 1090px;
+      width: 770px;
+      height: 104px;
+      border-radius: 16px;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 0 20px;
+      font-size: 41px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .s06-row i {
+      flex: none;
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      background: #2c2c2c;
+      font-style: normal;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #s06-tag {
+      left: 1090px;
+      top: 876px;
+      width: 770px;
+      height: 100px;
+      border-radius: 50px;
+      border: 2px solid #de7356;
+      background: #1a1a1a;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 16px;
+      font-size: 40px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    #s06-tag i {
+      flex: none;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #de7356;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #s06-tag svg {
+      width: 38px;
+      height: 38px;
+      stroke-width: 2.6;
+    }
+  </style>
+  <div id="root" data-composition-id="s06-pip" data-width="1920" data-height="1080">
+    <div class="k-overlay">
+      <div id="s06-frame" class="k-abs"></div>
+      <div id="s06-title" class="k-abs k-title">In this video</div>
+      <div class="s06-row k-ui" style="top: 244px"><i>1</i><span>Show it your whole business</span></div>
+      <div class="s06-row k-ui" style="top: 366px"><i>2</i><span>One goal, three priorities</span></div>
+      <div class="s06-row k-ui" style="top: 488px"><i>3</i><span>Put it on a board</span></div>
+      <div class="s06-row k-ui" style="top: 610px"><i>4</i><span>Tell it to say no</span></div>
+      <div class="s06-row k-ui" style="top: 732px"><i>5</i><span>Weekends are free</span></div>
+      <div id="s06-tag" class="k-abs k-ui">
+        <i><svg class="k-ic" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg></i>
+        <span>Free prompt in the description</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s06-pip"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => Array.from(root.querySelectorAll(s));
+      const START = 25.2;
+      const A = (t) => Math.max(0, t - START);
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo($("#s06-frame"), { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, A(25.72));
+      KIT.rise(tl, $("#s06-title"), A(25.5));
+      const rows = $$(".s06-row");
+      // laid out dim first, then each lights in turn
+      tl.fromTo(rows, { opacity: 0, y: 16 }, { opacity: 0.32, y: 0, duration: 0.3, ease: KIT.EASE, stagger: 0.06 }, A(25.62));
+      rows.forEach((r, i) => {
+        const t = A(26.5) + i * 0.42;
+        tl.to(r, { opacity: 1, borderColor: "#3a3a3a", duration: 0.25, ease: "power3.out" }, t);
+        tl.to(r.querySelector("i"), { backgroundColor: "#DE7356", duration: 0.25, ease: "power3.out" }, t);
+      });
+      KIT.rise(tl, $("#s06-tag"), A(29.5), { y: 20 });
+      // leave before the face grows back
+      tl.to(root.querySelectorAll(".k-overlay > *"), { opacity: 0, duration: 0.15, ease: "power2.in" }, A(31.85));
+
+      window.__timelines["s06-pip"] = tl;
+    })();
+  </script>
+</template>

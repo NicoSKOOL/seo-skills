@@ -1,0 +1,1787 @@
+{
+  "$comment": "One entry per skill, pack and external listing. scripts/check.mjs checks it against the skills/ folders; scripts/build-readme-tables.mjs builds the README tables from it.",
+  "repo": "https://github.com/skillsforseo/skills",
+  "version": "0.1.0",
+  "silos": [
+    "local-seo",
+    "keyword-research",
+    "copywriting",
+    "technical-seo",
+    "geo-aeo",
+    "on-page-seo",
+    "link-building",
+    "analytics-reporting",
+    "video"
+  ],
+  "entries": [
+    {
+      "name": "google-map-pack",
+      "type": "skill",
+      "silo": "local-seo",
+      "path": "skills/local-seo/google-map-pack",
+      "summary": "Coach for getting into the Google Maps top 3: profile, reviews, posts, photos and the local website.",
+      "siteSlug": "google-map-pack",
+      "siteUrl": "https://skillsforseo.com/skills/local-seo/google-map-pack/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill google-map-pack",
+      "dataTools": [
+        "DataWise SEO",
+        "DataForSEO (alternative)"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "local-seo-audit",
+      "type": "skill",
+      "silo": "local-seo",
+      "path": "skills/local-seo/local-seo-audit",
+      "summary": "Local SEO website audit: indexing, location-page uniqueness, NAP and schema, speed and first-fold conversion, as a fix list.",
+      "siteSlug": "local-seo-audit",
+      "siteUrl": "https://skillsforseo.com/skills/local-seo/local-seo-audit/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill local-seo-audit",
+      "dataTools": [
+        "DataForSEO API",
+        "Search Console",
+        "GA4",
+        "Windsor.ai (optional)"
+      ],
+      "pack": "local-seo-pack",
+      "legacyRepo": null,
+      "sourceCommit": "bdeae188d4800b30be61394906be8e0795c2286d",
+      "origin": "local-seo-pack"
+    },
+    {
+      "name": "local-seo-citations",
+      "type": "skill",
+      "silo": "local-seo",
+      "path": "skills/local-seo/local-seo-citations",
+      "summary": "Free and paid directories a business should be on, for its exact niche and area, ready to submit.",
+      "siteSlug": "local-seo-citations",
+      "siteUrl": "https://skillsforseo.com/skills/local-seo/local-seo-citations/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill local-seo-citations",
+      "dataTools": [
+        "Web search"
+      ],
+      "pack": "local-seo-pack",
+      "legacyRepo": null,
+      "sourceCommit": "bdeae188d4800b30be61394906be8e0795c2286d",
+      "origin": "local-seo-pack"
+    },
+    {
+      "name": "local-seo-gbp-posts",
+      "type": "skill",
+      "silo": "local-seo",
+      "path": "skills/local-seo/local-seo-gbp-posts",
+      "summary": "Keeps a Google Business Profile active with posts from the latest blog post or recent Instagram photos.",
+      "siteSlug": "local-seo-gbp-posts",
+      "siteUrl": "https://skillsforseo.com/skills/local-seo/local-seo-gbp-posts/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill local-seo-gbp-posts",
+      "dataTools": [
+        "Zernio"
+      ],
+      "pack": "local-seo-pack",
+      "legacyRepo": null,
+      "sourceCommit": "bdeae188d4800b30be61394906be8e0795c2286d",
+      "origin": "local-seo-pack"
+    },
+    {
+      "name": "local-seo-recon",
+      "type": "skill",
+      "silo": "local-seo",
+      "path": "skills/local-seo/local-seo-recon",
+      "summary": "Public-data first look at a local business: a client-facing health check, an internal brief and discovery questions.",
+      "siteSlug": "local-seo-recon",
+      "siteUrl": "https://skillsforseo.com/skills/local-seo/local-seo-recon/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill local-seo-recon",
+      "dataTools": [
+        "DataForSEO API"
+      ],
+      "pack": "local-seo-pack",
+      "legacyRepo": null,
+      "sourceCommit": "bdeae188d4800b30be61394906be8e0795c2286d",
+      "origin": "local-seo-pack"
+    },
+    {
+      "name": "local-seo-report",
+      "type": "skill",
+      "silo": "local-seo",
+      "path": "skills/local-seo/local-seo-report",
+      "summary": "Weekly report joining Search Console, GA4 and the Business Profile, with week-over-week changes.",
+      "siteSlug": "local-seo-report",
+      "siteUrl": "https://skillsforseo.com/skills/local-seo/local-seo-report/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill local-seo-report",
+      "dataTools": [
+        "Search Console",
+        "GA4",
+        "Windsor.ai or DataWise SEO (optional)",
+        "Zernio"
+      ],
+      "pack": "local-seo-pack",
+      "legacyRepo": null,
+      "sourceCommit": "bdeae188d4800b30be61394906be8e0795c2286d",
+      "origin": "local-seo-pack"
+    },
+    {
+      "name": "local-seo-reviews",
+      "type": "skill",
+      "silo": "local-seo",
+      "path": "skills/local-seo/local-seo-reviews",
+      "summary": "Drafts on-brand review replies; positive and neutral go out, negative wait for approval.",
+      "siteSlug": "local-seo-reviews",
+      "siteUrl": "https://skillsforseo.com/skills/local-seo/local-seo-reviews/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill local-seo-reviews",
+      "dataTools": [
+        "Zernio",
+        "DataWise SEO (optional)"
+      ],
+      "pack": "local-seo-pack",
+      "legacyRepo": null,
+      "sourceCommit": "bdeae188d4800b30be61394906be8e0795c2286d",
+      "origin": "local-seo-pack"
+    },
+    {
+      "name": "local-seo-workplan",
+      "type": "skill",
+      "silo": "local-seo",
+      "path": "skills/local-seo/local-seo-workplan",
+      "summary": "Turns the weekly report and audit into this week's short to-do list, and which skill does each item.",
+      "siteSlug": "local-seo-workplan",
+      "siteUrl": "https://skillsforseo.com/skills/local-seo/local-seo-workplan/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill local-seo-workplan",
+      "dataTools": [
+        "None (reads the report)"
+      ],
+      "pack": "local-seo-pack",
+      "legacyRepo": null,
+      "sourceCommit": "bdeae188d4800b30be61394906be8e0795c2286d",
+      "origin": "local-seo-pack"
+    },
+    {
+      "name": "maps-rivals",
+      "type": "skill",
+      "silo": "local-seo",
+      "path": "skills/local-seo/maps-rivals",
+      "summary": "Reverse engineers the map pack top 3 into a competitor dashboard with the gaps to close.",
+      "siteSlug": "maps-rivals",
+      "siteUrl": "https://skillsforseo.com/skills/local-seo/maps-rivals/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill maps-rivals",
+      "dataTools": [
+        "DataForSEO MCP"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "microsite-niche-finder",
+      "type": "skill",
+      "silo": "local-seo",
+      "path": "skills/local-seo/microsite-niche-finder",
+      "summary": "Scores a local niche for microsites or rank-and-rent, finds weak towns and the businesses that would buy leads.",
+      "siteSlug": "microsite-niche-finder",
+      "siteUrl": "https://skillsforseo.com/skills/local-seo/microsite-niche-finder/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill microsite-niche-finder",
+      "dataTools": [
+        "DataForSEO MCP",
+        "DataWise SEO (optional)"
+      ],
+      "pack": null,
+      "legacyRepo": "https://github.com/NicoSKOOL/microsite-niche-finder",
+      "sourceCommit": "f2f4b2c5e4182f1751bc396976ed6b7f1ee7ff40",
+      "origin": "staging",
+      "note": "staged copy kept (newer than the repo HEAD)"
+    },
+    {
+      "name": "keyword-fanout-map",
+      "type": "skill",
+      "silo": "keyword-research",
+      "path": "skills/keyword-research/keyword-fanout-map",
+      "summary": "Seed keyword to an intent-clustered keyword map with search volume, AI search volume and fan-out questions.",
+      "siteSlug": "keyword-fanout-map",
+      "siteUrl": "https://skillsforseo.com/skills/keyword-research/keyword-fanout-map/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill keyword-fanout-map",
+      "dataTools": [
+        "DataForSEO MCP"
+      ],
+      "pack": null,
+      "legacyRepo": "https://github.com/NicoSKOOL/keyword-fanout-map",
+      "sourceCommit": "6553ed479e88d8403d137f39faf14797afa932d5",
+      "origin": "repo"
+    },
+    {
+      "name": "keyword-language",
+      "type": "skill",
+      "silo": "keyword-research",
+      "path": "skills/keyword-research/keyword-language",
+      "summary": "Researches a local service by the words customers use (Reddit, reviews, People Also Ask) and turns it into a site plan.",
+      "siteSlug": "keyword-language",
+      "siteUrl": "https://skillsforseo.com/skills/keyword-research/keyword-language/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill keyword-language",
+      "dataTools": [
+        "DataForSEO API"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "long-tail-content-plan",
+      "type": "skill",
+      "silo": "keyword-research",
+      "path": "skills/keyword-research/long-tail-content-plan",
+      "summary": "Turns the long questions a site shows up for in Search Console into a plan of headings, each on the right page.",
+      "siteSlug": "long-tail-content-plan",
+      "siteUrl": "https://skillsforseo.com/skills/keyword-research/long-tail-content-plan/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill long-tail-content-plan",
+      "dataTools": [
+        "Search Console export",
+        "Windsor.ai (optional)"
+      ],
+      "pack": "seo-is-outdated-kit",
+      "legacyRepo": "https://github.com/NicoSKOOL/long-tail-content-plan",
+      "sourceCommit": "9840b66827e3953b80045c39743be7a8954db148",
+      "origin": "staging",
+      "note": "staged copy kept (newer than the repo HEAD)"
+    },
+    {
+      "name": "prompt-research",
+      "type": "skill",
+      "silo": "keyword-research",
+      "path": "skills/keyword-research/prompt-research",
+      "summary": "What people ask ChatGPT about a service: the questions and fan-out searches keyword tools can't see.",
+      "siteSlug": "prompt-research",
+      "siteUrl": "https://skillsforseo.com/skills/keyword-research/prompt-research/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill prompt-research",
+      "dataTools": [
+        "DataWise SEO",
+        "DataForSEO (alternative)"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "question-sorter",
+      "type": "skill",
+      "silo": "keyword-research",
+      "path": "skills/keyword-research/question-sorter",
+      "summary": "Sorts the questions around a buying search into service page, blog post or skip, and checks what the site already answers.",
+      "siteSlug": "question-sorter",
+      "siteUrl": "https://skillsforseo.com/skills/keyword-research/question-sorter/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill question-sorter",
+      "dataTools": [
+        "DataWise SEO (optional)"
+      ],
+      "pack": "seo-is-outdated-kit",
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "rea-seo",
+      "type": "skill",
+      "silo": "keyword-research",
+      "path": "skills/keyword-research/rea-seo",
+      "summary": "Why a site is outranked: finds the 3 real rivals across 5 to 10 keywords, compares all four and writes a plan.",
+      "siteSlug": "rea-seo",
+      "siteUrl": "https://skillsforseo.com/skills/keyword-research/rea-seo/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill rea-seo",
+      "dataTools": [
+        "DataForSEO MCP"
+      ],
+      "pack": null,
+      "legacyRepo": "https://github.com/NicoSKOOL/rea-seo",
+      "sourceCommit": "50d5ab5c110f3e4d2a8282d041b7bf0e47bda18a",
+      "origin": "repo"
+    },
+    {
+      "name": "serp-autopsy",
+      "type": "skill",
+      "silo": "keyword-research",
+      "path": "skills/keyword-research/serp-autopsy",
+      "summary": "Live top 10 teardown for a keyword (links, anchors, text, site signals) compared with your page.",
+      "siteSlug": "serp-autopsy",
+      "siteUrl": "https://skillsforseo.com/skills/keyword-research/serp-autopsy/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill serp-autopsy",
+      "dataTools": [
+        "DataForSEO API"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "autopilot-content",
+      "type": "skill",
+      "silo": "copywriting",
+      "path": "skills/copywriting/autopilot-content",
+      "summary": "SEO Autopilot Content role: drafts one page a week or refreshes the page losing the most ground. Never publishes.",
+      "siteSlug": "autopilot-content",
+      "siteUrl": "https://skillsforseo.com/skills/copywriting/autopilot-content/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill autopilot-content",
+      "dataTools": [
+        "cite-me skill",
+        "Notion"
+      ],
+      "pack": "seo-autopilot",
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "human-check",
+      "type": "skill",
+      "silo": "copywriting",
+      "path": "skills/copywriting/human-check",
+      "summary": "Strips AI fingerprints from any draft (dashes, slop words, hidden characters) and scores it.",
+      "siteSlug": "human-check",
+      "siteUrl": "https://skillsforseo.com/skills/copywriting/human-check/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill human-check",
+      "dataTools": [
+        "None (Python script)"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "paragraph-capsule-check",
+      "type": "skill",
+      "silo": "copywriting",
+      "path": "skills/copywriting/paragraph-capsule-check",
+      "summary": "Finds paragraphs that don't stand on their own and rewrites them so AI search can lift and cite them.",
+      "siteSlug": "paragraph-capsule-check",
+      "siteUrl": "https://skillsforseo.com/skills/copywriting/paragraph-capsule-check/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill paragraph-capsule-check",
+      "dataTools": [
+        "None"
+      ],
+      "pack": "seo-is-outdated-kit",
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "seo-content-writer",
+      "type": "skill",
+      "silo": "copywriting",
+      "path": "skills/copywriting/seo-content-writer",
+      "summary": "Writes a post or page built to rank and be cited, from the keyword map and site brief.",
+      "siteSlug": "seo-content-writer",
+      "siteUrl": "https://skillsforseo.com/skills/copywriting/seo-content-writer/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill seo-content-writer",
+      "dataTools": [
+        "None"
+      ],
+      "pack": null,
+      "legacyRepo": "https://github.com/NicoSKOOL/seo-content-writer",
+      "sourceCommit": "15400512631ec9a9de46994a2ba0592cf6538a8d",
+      "origin": "repo"
+    },
+    {
+      "name": "site-brief-builder",
+      "type": "skill",
+      "silo": "copywriting",
+      "path": "skills/copywriting/site-brief-builder",
+      "summary": "Builds site-brief.md (voice, facts, offers) that the other writing skills read.",
+      "siteSlug": "site-brief-builder",
+      "siteUrl": "https://skillsforseo.com/skills/copywriting/site-brief-builder/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill site-brief-builder",
+      "dataTools": [
+        "DataForSEO MCP (optional)"
+      ],
+      "pack": null,
+      "legacyRepo": "https://github.com/NicoSKOOL/site-brief-builder",
+      "sourceCommit": "c7b85f5257c97710d1ae4d0257a262bb79cf0b19",
+      "origin": "repo"
+    },
+    {
+      "name": "99-website",
+      "type": "skill",
+      "silo": "technical-seo",
+      "path": "skills/technical-seo/99-website",
+      "summary": "Orchestrator: builds a whole SEO website that scores 99 on Lighthouse, running the 11 pack skills in order.",
+      "siteSlug": "99-website",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/99-website/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill 99-website",
+      "dataTools": [
+        "DataWise SEO or DataForSEO",
+        "fal.ai",
+        "Cloudflare"
+      ],
+      "pack": "99-website-pack",
+      "legacyRepo": "https://github.com/NicoSKOOL/99-website/tree/main/plugins/99-website/skills/99-website",
+      "sourceCommit": "1147fbeb7968482b89dbf67c86bd6c1781d6a2ef",
+      "origin": "repo"
+    },
+    {
+      "name": "ai-ranking-scroll-seo",
+      "type": "skill",
+      "silo": "technical-seo",
+      "path": "skills/technical-seo/ai-ranking-scroll-seo",
+      "summary": "Builds premium scroll-driven sites that still pass SEO, schema, Lighthouse 95+ and agent-readiness gates.",
+      "siteSlug": "ai-ranking-scroll-seo",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/ai-ranking-scroll-seo/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill ai-ranking-scroll-seo",
+      "dataTools": [
+        "fal.ai or kie.ai",
+        "Lighthouse"
+      ],
+      "pack": null,
+      "legacyRepo": "https://github.com/NicoSKOOL/ai-ranking-scroll-seo",
+      "sourceCommit": "fc13b95c70c733a2cc02ba7bb55a52c04b57b587",
+      "origin": "repo"
+    },
+    {
+      "name": "astro-build",
+      "type": "skill",
+      "silo": "technical-seo",
+      "path": "skills/technical-seo/astro-build",
+      "summary": "99 Website step 6: writes the copy for every planned page and builds the Astro site.",
+      "siteSlug": "astro-build",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/astro-build/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill astro-build",
+      "dataTools": [
+        "None"
+      ],
+      "pack": "99-website-pack",
+      "legacyRepo": "https://github.com/NicoSKOOL/99-website/tree/main/plugins/99-website/skills/astro-build",
+      "sourceCommit": "1147fbeb7968482b89dbf67c86bd6c1781d6a2ef",
+      "origin": "repo"
+    },
+    {
+      "name": "auto-fix",
+      "type": "skill",
+      "silo": "technical-seo",
+      "path": "skills/technical-seo/auto-fix",
+      "summary": "99 Website step 9: fixes the audit list, re-audits, keeps a fix only if nothing got worse.",
+      "siteSlug": "auto-fix",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/auto-fix/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill auto-fix",
+      "dataTools": [
+        "Lighthouse"
+      ],
+      "pack": "99-website-pack",
+      "legacyRepo": "https://github.com/NicoSKOOL/99-website/tree/main/plugins/99-website/skills/auto-fix",
+      "sourceCommit": "1147fbeb7968482b89dbf67c86bd6c1781d6a2ef",
+      "origin": "repo"
+    },
+    {
+      "name": "business-intake",
+      "type": "skill",
+      "silo": "technical-seo",
+      "path": "skills/technical-seo/business-intake",
+      "summary": "99 Website step 2: learns the business by interview, or by crawling the old site and asking only about gaps.",
+      "siteSlug": "business-intake",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/business-intake/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill business-intake",
+      "dataTools": [
+        "None"
+      ],
+      "pack": "99-website-pack",
+      "legacyRepo": "https://github.com/NicoSKOOL/99-website/tree/main/plugins/99-website/skills/business-intake",
+      "sourceCommit": "1147fbeb7968482b89dbf67c86bd6c1781d6a2ef",
+      "origin": "repo"
+    },
+    {
+      "name": "deploy-and-connect",
+      "type": "skill",
+      "silo": "technical-seo",
+      "path": "skills/technical-seo/deploy-and-connect",
+      "summary": "99 Website step 10: deploys to Cloudflare Pages and checks every live URL.",
+      "siteSlug": "deploy-and-connect",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/deploy-and-connect/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill deploy-and-connect",
+      "dataTools": [
+        "Cloudflare"
+      ],
+      "pack": "99-website-pack",
+      "legacyRepo": "https://github.com/NicoSKOOL/99-website/tree/main/plugins/99-website/skills/deploy-and-connect",
+      "sourceCommit": "1147fbeb7968482b89dbf67c86bd6c1781d6a2ef",
+      "origin": "repo"
+    },
+    {
+      "name": "gbp-sync",
+      "type": "skill",
+      "silo": "technical-seo",
+      "path": "skills/technical-seo/gbp-sync",
+      "summary": "99 Website step 11: makes the Google Business Profile and the website describe the same business.",
+      "siteSlug": "gbp-sync",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/gbp-sync/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill gbp-sync",
+      "dataTools": [
+        "Windsor.ai or PostProxy"
+      ],
+      "pack": "99-website-pack",
+      "legacyRepo": "https://github.com/NicoSKOOL/99-website/tree/main/plugins/99-website/skills/gbp-sync",
+      "sourceCommit": "1147fbeb7968482b89dbf67c86bd6c1781d6a2ef",
+      "origin": "repo"
+    },
+    {
+      "name": "keyword-sitemap",
+      "type": "skill",
+      "silo": "technical-seo",
+      "path": "skills/technical-seo/keyword-sitemap",
+      "summary": "99 Website step 3: turns real keyword data into the site's page plan.",
+      "siteSlug": "keyword-sitemap",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/keyword-sitemap/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill keyword-sitemap",
+      "dataTools": [
+        "DataWise SEO",
+        "DataForSEO (alternative)"
+      ],
+      "pack": "99-website-pack",
+      "legacyRepo": "https://github.com/NicoSKOOL/99-website/tree/main/plugins/99-website/skills/keyword-sitemap",
+      "sourceCommit": "1147fbeb7968482b89dbf67c86bd6c1781d6a2ef",
+      "origin": "repo"
+    },
+    {
+      "name": "page-schema",
+      "type": "skill",
+      "silo": "technical-seo",
+      "path": "skills/technical-seo/page-schema",
+      "summary": "Works out which schema one page needs and writes the JSON-LD, ready to paste.",
+      "siteSlug": "page-schema",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/page-schema/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill page-schema",
+      "dataTools": [
+        "None"
+      ],
+      "pack": "datawise-schema-skill",
+      "legacyRepo": "https://github.com/NicoSKOOL/datawise-schema-skill/tree/main/page-schema",
+      "sourceCommit": "097ff5504c45ec9903e201b7f20a936c1514fdd2",
+      "origin": "repo"
+    },
+    {
+      "name": "page-schema-check",
+      "type": "skill",
+      "silo": "technical-seo",
+      "path": "skills/technical-seo/page-schema-check",
+      "summary": "Checks the schema on one page: pass or needs fixes, with the fixes in order.",
+      "siteSlug": "page-schema-check",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/page-schema-check/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill page-schema-check",
+      "dataTools": [
+        "None"
+      ],
+      "pack": "datawise-schema-skill",
+      "legacyRepo": "https://github.com/NicoSKOOL/datawise-schema-skill/tree/main/page-schema-check",
+      "sourceCommit": "097ff5504c45ec9903e201b7f20a936c1514fdd2",
+      "origin": "repo"
+    },
+    {
+      "name": "schema-llms-check",
+      "type": "skill",
+      "silo": "technical-seo",
+      "path": "skills/technical-seo/schema-llms-check",
+      "summary": "Checks classic schema on key pages, explains what llms.txt does and doesn't do, and writes one if wanted.",
+      "siteSlug": "schema-llms-check",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/schema-llms-check/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill schema-llms-check",
+      "dataTools": [
+        "None"
+      ],
+      "pack": "seo-is-outdated-kit",
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "seo-foundation",
+      "type": "skill",
+      "silo": "technical-seo",
+      "path": "skills/technical-seo/seo-foundation",
+      "summary": "99 Website step 7: titles, canonicals, schema, internal links, robots.txt, sitemap and llms.txt on the built site.",
+      "siteSlug": "seo-foundation",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/seo-foundation/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill seo-foundation",
+      "dataTools": [
+        "None"
+      ],
+      "pack": "99-website-pack",
+      "legacyRepo": "https://github.com/NicoSKOOL/99-website/tree/main/plugins/99-website/skills/seo-foundation",
+      "sourceCommit": "1147fbeb7968482b89dbf67c86bd6c1781d6a2ef",
+      "origin": "repo"
+    },
+    {
+      "name": "setup-check",
+      "type": "skill",
+      "silo": "technical-seo",
+      "path": "skills/technical-seo/setup-check",
+      "summary": "99 Website step 1: checks Node, Cloudflare, Lighthouse, keys, design skills and data connectors.",
+      "siteSlug": "setup-check",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/setup-check/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill setup-check",
+      "dataTools": [
+        "None"
+      ],
+      "pack": "99-website-pack",
+      "legacyRepo": "https://github.com/NicoSKOOL/99-website/tree/main/plugins/99-website/skills/setup-check",
+      "sourceCommit": "1147fbeb7968482b89dbf67c86bd6c1781d6a2ef",
+      "origin": "repo"
+    },
+    {
+      "name": "site-audit",
+      "type": "skill",
+      "silo": "technical-seo",
+      "path": "skills/technical-seo/site-audit",
+      "summary": "99 Website step 8: builds the site, runs the SEO gates and Lighthouse, writes one prioritised fix list.",
+      "siteSlug": "site-audit",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/site-audit/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill site-audit",
+      "dataTools": [
+        "Lighthouse"
+      ],
+      "pack": "99-website-pack",
+      "legacyRepo": "https://github.com/NicoSKOOL/99-website/tree/main/plugins/99-website/skills/site-audit",
+      "sourceCommit": "1147fbeb7968482b89dbf67c86bd6c1781d6a2ef",
+      "origin": "repo"
+    },
+    {
+      "name": "site-design",
+      "type": "skill",
+      "silo": "technical-seo",
+      "path": "skills/technical-seo/site-design",
+      "summary": "99 Website step 4: picks one visual system for the site and scaffolds the Astro project.",
+      "siteSlug": "site-design",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/site-design/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill site-design",
+      "dataTools": [
+        "fal.ai"
+      ],
+      "pack": "99-website-pack",
+      "legacyRepo": "https://github.com/NicoSKOOL/99-website/tree/main/plugins/99-website/skills/site-design",
+      "sourceCommit": "1147fbeb7968482b89dbf67c86bd6c1781d6a2ef",
+      "origin": "repo"
+    },
+    {
+      "name": "site-images",
+      "type": "skill",
+      "silo": "technical-seo",
+      "path": "skills/technical-seo/site-images",
+      "summary": "99 Website step 5: fills every image slot with real photos or generated images, then optimises them.",
+      "siteSlug": "site-images",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/site-images/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill site-images",
+      "dataTools": [
+        "fal.ai"
+      ],
+      "pack": "99-website-pack",
+      "legacyRepo": "https://github.com/NicoSKOOL/99-website/tree/main/plugins/99-website/skills/site-images",
+      "sourceCommit": "1147fbeb7968482b89dbf67c86bd6c1781d6a2ef",
+      "origin": "repo"
+    },
+    {
+      "name": "agent-ready-audit",
+      "type": "skill",
+      "silo": "geo-aeo",
+      "path": "skills/geo-aeo/agent-ready-audit",
+      "summary": "Is a site ready for AI agents: llms.txt, WebMCP, crawler access and the Lighthouse agentic check.",
+      "siteSlug": "agent-ready-audit",
+      "siteUrl": "https://skillsforseo.com/skills/geo-aeo/agent-ready-audit/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill agent-ready-audit",
+      "dataTools": [
+        "None"
+      ],
+      "pack": null,
+      "legacyRepo": "https://github.com/NicoSKOOL/agent-ready-audit",
+      "sourceCommit": "63559d2950197985e1d07fd26d65c9f508b5c6c1",
+      "origin": "repo"
+    },
+    {
+      "name": "ai-answer-test",
+      "type": "skill",
+      "silo": "geo-aeo",
+      "path": "skills/geo-aeo/ai-answer-test",
+      "summary": "Runs real buyer questions through AI search: missing, cited or recommended, with a fix list.",
+      "siteSlug": "ai-answer-test",
+      "siteUrl": "https://skillsforseo.com/skills/geo-aeo/ai-answer-test/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill ai-answer-test",
+      "dataTools": [
+        "DataWise SEO (optional)"
+      ],
+      "pack": "seo-is-outdated-kit",
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "ai-citation-finder",
+      "type": "skill",
+      "silo": "geo-aeo",
+      "path": "skills/geo-aeo/ai-citation-finder",
+      "summary": "Finds the pages AI assistants cite in your market, whether you are on them, and one action for each.",
+      "siteSlug": "ai-citation-finder",
+      "siteUrl": "https://skillsforseo.com/skills/geo-aeo/ai-citation-finder/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill ai-citation-finder",
+      "dataTools": [
+        "Web search",
+        "DataForSEO MCP (optional)",
+        "Gmail (optional)"
+      ],
+      "pack": null,
+      "legacyRepo": "https://github.com/NicoSKOOL/ai-citation-finder",
+      "sourceCommit": "c3d80e7d00f1ab8d7b481a4521990bcc384e1b5c",
+      "origin": "repo"
+    },
+    {
+      "name": "ai-click-audit",
+      "type": "skill",
+      "silo": "geo-aeo",
+      "path": "skills/geo-aeo/ai-click-audit",
+      "summary": "Reads the Search Console \"Search generative AI\" report: AI clicks and CTR per page.",
+      "siteSlug": "ai-click-audit",
+      "siteUrl": "https://skillsforseo.com/skills/geo-aeo/ai-click-audit/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill ai-click-audit",
+      "dataTools": [
+        "Search Console export"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "ai-visibility-checker",
+      "type": "skill",
+      "silo": "geo-aeo",
+      "path": "skills/geo-aeo/ai-visibility-checker",
+      "summary": "Cited or mentioned across ChatGPT, Gemini, AI Overviews and Perplexity, compared with competitors.",
+      "siteSlug": "ai-visibility-checker",
+      "siteUrl": "https://skillsforseo.com/skills/geo-aeo/ai-visibility-checker/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill ai-visibility-checker",
+      "dataTools": [
+        "DataForSEO MCP"
+      ],
+      "pack": null,
+      "legacyRepo": "https://github.com/NicoSKOOL/ai-visibility-checker",
+      "sourceCommit": "19d22352c13c656fc577c979683af76636bf03bf",
+      "origin": "repo"
+    },
+    {
+      "name": "chatgpt-ranking-check",
+      "type": "skill",
+      "silo": "geo-aeo",
+      "path": "skills/geo-aeo/chatgpt-ranking-check",
+      "summary": "Checks a page against the leaked ChatGPT ranking signals: freshness, access, structure and citations.",
+      "siteSlug": "chatgpt-ranking-check",
+      "siteUrl": "https://skillsforseo.com/skills/geo-aeo/chatgpt-ranking-check/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill chatgpt-ranking-check",
+      "dataTools": [
+        "None"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "cite-me",
+      "type": "skill",
+      "silo": "geo-aeo",
+      "path": "skills/geo-aeo/cite-me",
+      "summary": "Writes posts and service pages that rank and get cited by AI search, with sources inline.",
+      "siteSlug": "cite-me",
+      "siteUrl": "https://skillsforseo.com/skills/geo-aeo/cite-me/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill cite-me",
+      "dataTools": [
+        "None"
+      ],
+      "pack": "content-revival",
+      "legacyRepo": "https://github.com/NicoSKOOL/content-revival/tree/main/skills/cite-me",
+      "sourceCommit": "b3ef6bf21ceea67c540ba7e62aaec6c9b97a9c79",
+      "origin": "repo"
+    },
+    {
+      "name": "entity-profile-check",
+      "type": "skill",
+      "silo": "geo-aeo",
+      "path": "skills/geo-aeo/entity-profile-check",
+      "summary": "Checks a brand is consistent across the site and social profiles, builds the sameAs list.",
+      "siteSlug": "entity-profile-check",
+      "siteUrl": "https://skillsforseo.com/skills/geo-aeo/entity-profile-check/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill entity-profile-check",
+      "dataTools": [
+        "None"
+      ],
+      "pack": "seo-is-outdated-kit",
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "jev-chatgpt-visibility",
+      "type": "skill",
+      "silo": "geo-aeo",
+      "path": "skills/geo-aeo/jev-chatgpt-visibility",
+      "summary": "How ChatGPT treats a brand across buyer questions, and which competitors it sends people to.",
+      "siteSlug": "jev-chatgpt-visibility",
+      "siteUrl": "https://skillsforseo.com/skills/geo-aeo/jev-chatgpt-visibility/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill jev-chatgpt-visibility",
+      "dataTools": [
+        "DataForSEO API",
+        "OpenRouter API"
+      ],
+      "pack": null,
+      "legacyRepo": "https://github.com/NicoSKOOL/jev-chatgpt-visibility",
+      "sourceCommit": "c541d4dd6bbba5409bcac1d78ca6ab41679cd568",
+      "origin": "repo"
+    },
+    {
+      "name": "linkedin-article",
+      "type": "skill",
+      "silo": "geo-aeo",
+      "path": "skills/geo-aeo/linkedin-article",
+      "summary": "Writes a LinkedIn article built to get cited by AI search faster than a new website can.",
+      "siteSlug": "linkedin-article",
+      "siteUrl": "https://skillsforseo.com/skills/geo-aeo/linkedin-article/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill linkedin-article",
+      "dataTools": [
+        "Web search",
+        "DataForSEO MCP (optional)"
+      ],
+      "pack": null,
+      "legacyRepo": "https://github.com/NicoSKOOL/linkedin-article",
+      "sourceCommit": "4356e8593d0bd0c76228b51929019bad2238dabc",
+      "origin": "repo"
+    },
+    {
+      "name": "revive-content",
+      "type": "skill",
+      "silo": "geo-aeo",
+      "path": "skills/geo-aeo/revive-content",
+      "summary": "Revives a slipping post or page: finds the weakness from search data and fixes only that.",
+      "siteSlug": "revive-content",
+      "siteUrl": "https://skillsforseo.com/skills/geo-aeo/revive-content/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill revive-content",
+      "dataTools": [
+        "Search Console (optional)"
+      ],
+      "pack": "content-revival",
+      "legacyRepo": "https://github.com/NicoSKOOL/content-revival/tree/main/skills/revive-content",
+      "sourceCommit": "b3ef6bf21ceea67c540ba7e62aaec6c9b97a9c79",
+      "origin": "repo"
+    },
+    {
+      "name": "internal-link-architect",
+      "type": "skill",
+      "silo": "on-page-seo",
+      "path": "skills/on-page-seo/internal-link-architect",
+      "summary": "Exact internal links in and out for one page, with anchor text and the sentence to place it in.",
+      "siteSlug": "internal-link-architect",
+      "siteUrl": "https://skillsforseo.com/skills/on-page-seo/internal-link-architect/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill internal-link-architect",
+      "dataTools": [
+        "DataForSEO MCP"
+      ],
+      "pack": null,
+      "legacyRepo": "https://github.com/NicoSKOOL/internal-link-architect",
+      "sourceCommit": "d81893632656b10fea69e2c3854240044eb217aa",
+      "origin": "repo"
+    },
+    {
+      "name": "jev-cannibalization",
+      "type": "skill",
+      "silo": "on-page-seo",
+      "path": "skills/on-page-seo/jev-cannibalization",
+      "summary": "Finds searches where Google splits impressions between your pages, and which page should own each.",
+      "siteSlug": "jev-cannibalization",
+      "siteUrl": "https://skillsforseo.com/skills/on-page-seo/jev-cannibalization/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill jev-cannibalization",
+      "dataTools": [
+        "Search Console",
+        "Windsor.ai (optional)",
+        "OpenRouter (optional)"
+      ],
+      "pack": null,
+      "legacyRepo": "https://github.com/NicoSKOOL/jev-cannibalization",
+      "sourceCommit": "8bd349f8c617f4db1ca0025ae27d2dc308b48fec",
+      "origin": "repo"
+    },
+    {
+      "name": "jev-internal-links",
+      "type": "skill",
+      "silo": "on-page-seo",
+      "path": "skills/on-page-seo/jev-internal-links",
+      "summary": "Every missing internal link across a site, from the sitemap, as a ranked report.",
+      "siteSlug": "jev-internal-links",
+      "siteUrl": "https://skillsforseo.com/skills/on-page-seo/jev-internal-links/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill jev-internal-links",
+      "dataTools": [
+        "Sitemap",
+        "OpenRouter API"
+      ],
+      "pack": null,
+      "legacyRepo": "https://github.com/NicoSKOOL/jev-internal-links",
+      "sourceCommit": "d12b9de847ec1ba515d4a6ac6da7987a50878a9d",
+      "origin": "repo"
+    },
+    {
+      "name": "onpage-optimizer",
+      "type": "skill",
+      "silo": "on-page-seo",
+      "path": "skills/on-page-seo/onpage-optimizer",
+      "summary": "Page-type-aware on-page audit with rewritten title, meta description, headings and schema.",
+      "siteSlug": "onpage-optimizer",
+      "siteUrl": "https://skillsforseo.com/skills/on-page-seo/onpage-optimizer/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill onpage-optimizer",
+      "dataTools": [
+        "DataForSEO MCP (optional)"
+      ],
+      "pack": null,
+      "legacyRepo": "https://github.com/NicoSKOOL/onpage-optimizer",
+      "sourceCommit": "80932d50de31f22c8050d38a40d7b7e455eb3a20",
+      "origin": "repo"
+    },
+    {
+      "name": "autopilot-links",
+      "type": "skill",
+      "silo": "link-building",
+      "path": "skills/link-building/autopilot-links",
+      "summary": "SEO Autopilot Links role: plans internal links for each new or refreshed page. Never edits a live page.",
+      "siteSlug": "autopilot-links",
+      "siteUrl": "https://skillsforseo.com/skills/link-building/autopilot-links/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill autopilot-links",
+      "dataTools": [
+        "Notion"
+      ],
+      "pack": "seo-autopilot",
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "backlink-finder",
+      "type": "skill",
+      "silo": "link-building",
+      "path": "skills/link-building/backlink-finder",
+      "summary": "Vetted backlink prospects matched to your best pages, with outreach drafts in Gmail.",
+      "siteSlug": "backlink-finder",
+      "siteUrl": "https://skillsforseo.com/skills/link-building/backlink-finder/",
+      "sitePageExists": true,
+      "installCommand": "npx skills add skillsforseo/skills --skill backlink-finder",
+      "dataTools": [
+        "DataWise SEO",
+        "Gmail"
+      ],
+      "pack": null,
+      "legacyRepo": "https://github.com/NicoSKOOL/backlink-finder",
+      "sourceCommit": "f78ab91bd43364542998f13aee6ae9f020bd22ad",
+      "origin": "repo"
+    },
+    {
+      "name": "autopilot-analyst",
+      "type": "skill",
+      "silo": "analytics-reporting",
+      "path": "skills/analytics-reporting/autopilot-analyst",
+      "summary": "SEO Autopilot Analyst role: 28 days of Search Console data, what rose and fell, monthly cannibalization check.",
+      "siteSlug": "autopilot-analyst",
+      "siteUrl": "https://skillsforseo.com/skills/analytics-reporting/autopilot-analyst/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill autopilot-analyst",
+      "dataTools": [
+        "Search Console",
+        "DataWise SEO or DataForSEO"
+      ],
+      "pack": "seo-autopilot",
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "autopilot-run-week",
+      "type": "skill",
+      "silo": "analytics-reporting",
+      "path": "skills/analytics-reporting/autopilot-run-week",
+      "summary": "SEO Autopilot orchestrator: one weekly run per site, with risky changes sent to a Notion board for approval.",
+      "siteSlug": "autopilot-run-week",
+      "siteUrl": "https://skillsforseo.com/skills/analytics-reporting/autopilot-run-week/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill autopilot-run-week",
+      "dataTools": [
+        "Notion",
+        "DataWise SEO or DataForSEO",
+        "Windsor.ai (optional)"
+      ],
+      "pack": "seo-autopilot",
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "autopilot-setup",
+      "type": "skill",
+      "silo": "analytics-reporting",
+      "path": "skills/analytics-reporting/autopilot-setup",
+      "summary": "SEO Autopilot Setup role: intake, audit, keyword-to-page plan, fix list and baseline.",
+      "siteSlug": "autopilot-setup",
+      "siteUrl": "https://skillsforseo.com/skills/analytics-reporting/autopilot-setup/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill autopilot-setup",
+      "dataTools": [
+        "Notion",
+        "DataWise SEO or DataForSEO"
+      ],
+      "pack": "seo-autopilot",
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "fable5-war-room",
+      "type": "skill",
+      "silo": "analytics-reporting",
+      "path": "skills/analytics-reporting/fable5-war-room",
+      "summary": "Puts all site data in one session and returns a 90-day plan and a weekly checklist.",
+      "siteSlug": "fable5-war-room",
+      "siteUrl": "https://skillsforseo.com/skills/analytics-reporting/fable5-war-room/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill fable5-war-room",
+      "dataTools": [
+        "Search Console",
+        "GA4",
+        "Windsor.ai (optional)",
+        "DataWise SEO",
+        "DataForSEO (alternative)"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "revenue-scoreboard",
+      "type": "skill",
+      "silo": "analytics-reporting",
+      "path": "skills/analytics-reporting/revenue-scoreboard",
+      "summary": "Monthly scoreboard of leads, customers and revenue by channel instead of traffic alone.",
+      "siteSlug": "revenue-scoreboard",
+      "siteUrl": "https://skillsforseo.com/skills/analytics-reporting/revenue-scoreboard/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill revenue-scoreboard",
+      "dataTools": [
+        "Sales or CRM export"
+      ],
+      "pack": "seo-is-outdated-kit",
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "seo-gsc-analyzer",
+      "type": "skill",
+      "silo": "analytics-reporting",
+      "path": "skills/analytics-reporting/seo-gsc-analyzer",
+      "summary": "Search Console overview, insights and a page-2 action plan through Windsor.ai.",
+      "siteSlug": "seo-gsc-analyzer",
+      "siteUrl": "https://skillsforseo.com/skills/analytics-reporting/seo-gsc-analyzer/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill seo-gsc-analyzer",
+      "dataTools": [
+        "Windsor.ai"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "blog-to-video",
+      "type": "skill",
+      "silo": "video",
+      "path": "skills/video/blog-to-video",
+      "summary": "Turns a finished article into a YouTube package: titles, hooks, slide deck, Shorts scripts and chapters.",
+      "siteSlug": "blog-to-video",
+      "siteUrl": "https://skillsforseo.com/skills/video/blog-to-video/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill blog-to-video",
+      "dataTools": [
+        "None"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "nano-banana-pro",
+      "type": "skill",
+      "silo": "video",
+      "path": "skills/video/nano-banana-pro",
+      "summary": "Generates and edits images with Google's Nano Banana Pro (Gemini image) API.",
+      "siteSlug": "nano-banana-pro",
+      "siteUrl": "https://skillsforseo.com/skills/video/nano-banana-pro/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill nano-banana-pro",
+      "dataTools": [
+        "Gemini API"
+      ],
+      "pack": null,
+      "legacyRepo": "https://github.com/NicoSKOOL/nano-banana-pro-skill",
+      "sourceCommit": "902906dc66c6e339d92994c3afe417c5a57fbb90",
+      "origin": "repo"
+    },
+    {
+      "name": "shorts-edit",
+      "type": "skill",
+      "silo": "video",
+      "path": "skills/video/shorts-edit",
+      "summary": "Shorts Machine step 3: turns raw Tella recordings into finished 9:16 shorts with animated cards and captions.",
+      "siteSlug": "shorts-edit",
+      "siteUrl": "https://skillsforseo.com/skills/video/shorts-edit/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill shorts-edit",
+      "dataTools": [
+        "Tella"
+      ],
+      "pack": "shorts-machine",
+      "legacyRepo": "https://github.com/NicoSKOOL/ai-ranking-shorts/tree/main/plugins/shorts/skills/edit",
+      "sourceCommit": "7fdc3fc80b44599b3a31ce27bd5e75d49d831e65",
+      "origin": "repo",
+      "legacyName": "edit"
+    },
+    {
+      "name": "shorts-flow",
+      "type": "skill",
+      "silo": "video",
+      "path": "skills/video/shorts-flow",
+      "summary": "Long-form video to short-form clips: script, record, edit, post and comment-keyword automations.",
+      "siteSlug": "shorts-flow",
+      "siteUrl": "https://skillsforseo.com/skills/video/shorts-flow/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill shorts-flow",
+      "dataTools": [
+        "Tella",
+        "Zernio"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "shorts-glass-build",
+      "type": "skill",
+      "silo": "video",
+      "path": "skills/video/shorts-glass-build",
+      "summary": "Builds a finished 9:16 short in the Glass Canvas look from a raw talking-head take.",
+      "siteSlug": "shorts-glass-build",
+      "siteUrl": "https://skillsforseo.com/skills/video/shorts-glass-build/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill shorts-glass-build",
+      "dataTools": [
+        "HyperFrames",
+        "Tella (optional)"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "shorts-ideas",
+      "type": "skill",
+      "silo": "video",
+      "path": "skills/video/shorts-ideas",
+      "summary": "Shorts Machine: researches 14 short-video topics from a website, from questions people really search.",
+      "siteSlug": "shorts-ideas",
+      "siteUrl": "https://skillsforseo.com/skills/video/shorts-ideas/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill shorts-ideas",
+      "dataTools": [
+        "DataWise SEO"
+      ],
+      "pack": "shorts-machine",
+      "legacyRepo": "https://github.com/NicoSKOOL/ai-ranking-shorts/tree/main/plugins/shorts/skills/ideas",
+      "sourceCommit": "7fdc3fc80b44599b3a31ce27bd5e75d49d831e65",
+      "origin": "repo",
+      "legacyName": "ideas"
+    },
+    {
+      "name": "shorts-post",
+      "type": "skill",
+      "silo": "video",
+      "path": "skills/video/shorts-post",
+      "summary": "Shorts Machine step 4: schedules one short a day to TikTok, Instagram and Facebook with comment-to-DM keywords.",
+      "siteSlug": "shorts-post",
+      "siteUrl": "https://skillsforseo.com/skills/video/shorts-post/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill shorts-post",
+      "dataTools": [
+        "Tella",
+        "Zernio"
+      ],
+      "pack": "shorts-machine",
+      "legacyRepo": "https://github.com/NicoSKOOL/ai-ranking-shorts/tree/main/plugins/shorts/skills/post",
+      "sourceCommit": "7fdc3fc80b44599b3a31ce27bd5e75d49d831e65",
+      "origin": "repo",
+      "legacyName": "post"
+    },
+    {
+      "name": "shorts-scout",
+      "type": "skill",
+      "silo": "video",
+      "path": "skills/video/shorts-scout",
+      "summary": "Scouts trending topics and scores short-video ideas against what works on your channels.",
+      "siteSlug": "shorts-scout",
+      "siteUrl": "https://skillsforseo.com/skills/video/shorts-scout/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill shorts-scout",
+      "dataTools": [
+        "yt-dlp",
+        "Zernio (optional)"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "shorts-script",
+      "type": "skill",
+      "silo": "video",
+      "path": "skills/video/shorts-script",
+      "summary": "Shorts Machine step 2: word-for-word short scripts with facts to check, ready to record.",
+      "siteSlug": "shorts-script",
+      "siteUrl": "https://skillsforseo.com/skills/video/shorts-script/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill shorts-script",
+      "dataTools": [
+        "None"
+      ],
+      "pack": "shorts-machine",
+      "legacyRepo": "https://github.com/NicoSKOOL/ai-ranking-shorts/tree/main/plugins/shorts/skills/script",
+      "sourceCommit": "7fdc3fc80b44599b3a31ce27bd5e75d49d831e65",
+      "origin": "repo",
+      "legacyName": "script"
+    },
+    {
+      "name": "shorts-setup",
+      "type": "skill",
+      "silo": "video",
+      "path": "skills/video/shorts-setup",
+      "summary": "Shorts Machine step 1: checks tools, connects Tella and Zernio, saves brand colours, links and posting time.",
+      "siteSlug": "shorts-setup",
+      "siteUrl": "https://skillsforseo.com/skills/video/shorts-setup/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill shorts-setup",
+      "dataTools": [
+        "Tella",
+        "Zernio"
+      ],
+      "pack": "shorts-machine",
+      "legacyRepo": "https://github.com/NicoSKOOL/ai-ranking-shorts/tree/main/plugins/shorts/skills/setup",
+      "sourceCommit": "7fdc3fc80b44599b3a31ce27bd5e75d49d831e65",
+      "origin": "repo",
+      "legacyName": "setup"
+    },
+    {
+      "name": "talking-head-yt",
+      "type": "skill",
+      "silo": "video",
+      "path": "skills/video/talking-head-yt",
+      "summary": "Turns a long-form talking-head recording into a finished video with full-screen animated scenes.",
+      "siteSlug": "talking-head-yt",
+      "siteUrl": "https://skillsforseo.com/skills/video/talking-head-yt/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill talking-head-yt",
+      "dataTools": [
+        "HyperFrames",
+        "Tella (optional)"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "tella-short-edit",
+      "type": "skill",
+      "silo": "video",
+      "path": "skills/video/tella-short-edit",
+      "summary": "Edits a raw Tella recording into a 9:16 short with Tella Motion cards, captions and logos.",
+      "siteSlug": "tella-short-edit",
+      "siteUrl": "https://skillsforseo.com/skills/video/tella-short-edit/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill tella-short-edit",
+      "dataTools": [
+        "Tella"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "tella-short-split",
+      "type": "skill",
+      "silo": "video",
+      "path": "skills/video/tella-short-split",
+      "summary": "Edits a Tella recording into a split-style 9:16 short: face box below, UI cards on top.",
+      "siteSlug": "tella-short-split",
+      "siteUrl": "https://skillsforseo.com/skills/video/tella-short-split/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill tella-short-split",
+      "dataTools": [
+        "Tella"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "tella-video-intro",
+      "type": "skill",
+      "silo": "video",
+      "path": "skills/video/tella-video-intro",
+      "summary": "Animated intro cards over the hook of a long-form Tella video.",
+      "siteSlug": "tella-video-intro",
+      "siteUrl": "https://skillsforseo.com/skills/video/tella-video-intro/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill tella-video-intro",
+      "dataTools": [
+        "Tella"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "thumbnail-generator",
+      "type": "skill",
+      "silo": "video",
+      "path": "skills/video/thumbnail-generator",
+      "summary": "Generates 3 YouTube thumbnail options with your own face and the tools you mention.",
+      "siteSlug": "thumbnail-generator",
+      "siteUrl": "https://skillsforseo.com/skills/video/thumbnail-generator/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill thumbnail-generator",
+      "dataTools": [
+        "Gemini API"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "x-video-posts",
+      "type": "skill",
+      "silo": "video",
+      "path": "skills/video/x-video-posts",
+      "summary": "Turns published YouTube videos into long X posts with the video attached, then schedules them.",
+      "siteSlug": "x-video-posts",
+      "siteUrl": "https://skillsforseo.com/skills/video/x-video-posts/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill x-video-posts",
+      "dataTools": [
+        "Zernio",
+        "yt-dlp",
+        "Whisper"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "youtube-video-flow",
+      "type": "skill",
+      "silo": "video",
+      "path": "skills/video/youtube-video-flow",
+      "summary": "Full YouTube pipeline from idea to upload: research, script, deck, edit, description and hand-over.",
+      "siteSlug": "youtube-video-flow",
+      "siteUrl": "https://skillsforseo.com/skills/video/youtube-video-flow/",
+      "sitePageExists": false,
+      "installCommand": "npx skills add skillsforseo/skills --skill youtube-video-flow",
+      "dataTools": [
+        "Tella",
+        "Gemini API (optional)"
+      ],
+      "pack": null,
+      "legacyRepo": null,
+      "sourceCommit": null,
+      "origin": "staging"
+    },
+    {
+      "name": "local-seo-pack",
+      "type": "pack",
+      "title": "Local SEO Pack",
+      "silo": "local-seo",
+      "path": "docs/packs/local-seo-pack.md",
+      "summary": "Seven skills that run local SEO for a service business, from the first sales call to the weekly report.",
+      "siteSlug": null,
+      "siteUrl": "https://skillsforseo.com/skills/local-seo/local-seo-pack/",
+      "sitePageExists": false,
+      "skills": [
+        "local-seo-audit",
+        "local-seo-citations",
+        "local-seo-gbp-posts",
+        "local-seo-recon",
+        "local-seo-report",
+        "local-seo-reviews",
+        "local-seo-workplan"
+      ],
+      "installCommand": "npx skills add skillsforseo/skills --skill local-seo-audit --skill local-seo-citations --skill local-seo-gbp-posts --skill local-seo-recon --skill local-seo-report --skill local-seo-reviews --skill local-seo-workplan",
+      "legacyRepo": null,
+      "sourceCommit": "bdeae188d4800b30be61394906be8e0795c2286d"
+    },
+    {
+      "name": "99-website-pack",
+      "type": "pack",
+      "title": "99 Website",
+      "silo": "technical-seo",
+      "path": "docs/packs/99-website-pack.md",
+      "summary": "Twelve skills that build an SEO website scoring 99 on Lighthouse. Start with the 99-website orchestrator.",
+      "siteSlug": "99-website",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/99-website/",
+      "sitePageExists": false,
+      "skills": [
+        "99-website",
+        "astro-build",
+        "auto-fix",
+        "business-intake",
+        "deploy-and-connect",
+        "gbp-sync",
+        "keyword-sitemap",
+        "seo-foundation",
+        "setup-check",
+        "site-audit",
+        "site-design",
+        "site-images"
+      ],
+      "installCommand": "npx skills add skillsforseo/skills --skill 99-website --skill astro-build --skill auto-fix --skill business-intake --skill deploy-and-connect --skill gbp-sync --skill keyword-sitemap --skill seo-foundation --skill setup-check --skill site-audit --skill site-design --skill site-images",
+      "legacyRepo": "https://github.com/NicoSKOOL/99-website",
+      "sourceCommit": "1147fbeb7968482b89dbf67c86bd6c1781d6a2ef",
+      "note": "The 99-website skill is the orchestrator; its site page points at that skill folder."
+    },
+    {
+      "name": "content-revival",
+      "type": "pack",
+      "title": "Content Revival",
+      "silo": "geo-aeo",
+      "path": "docs/packs/content-revival.md",
+      "summary": "Write citation-ready content and revive posts that are slipping.",
+      "siteSlug": "content-revival",
+      "siteUrl": "https://skillsforseo.com/skills/geo-aeo/content-revival/",
+      "sitePageExists": true,
+      "skills": [
+        "cite-me",
+        "revive-content"
+      ],
+      "installCommand": "npx skills add skillsforseo/skills --skill cite-me --skill revive-content",
+      "legacyRepo": "https://github.com/NicoSKOOL/content-revival",
+      "sourceCommit": "b3ef6bf21ceea67c540ba7e62aaec6c9b97a9c79"
+    },
+    {
+      "name": "datawise-schema-skill",
+      "type": "pack",
+      "title": "Page Schema",
+      "silo": "technical-seo",
+      "path": "docs/packs/datawise-schema-skill.md",
+      "summary": "Write the right schema for one page, then check it.",
+      "siteSlug": "datawise-schema-skill",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/datawise-schema-skill/",
+      "sitePageExists": true,
+      "skills": [
+        "page-schema",
+        "page-schema-check"
+      ],
+      "installCommand": "npx skills add skillsforseo/skills --skill page-schema --skill page-schema-check",
+      "legacyRepo": "https://github.com/NicoSKOOL/datawise-schema-skill",
+      "sourceCommit": "097ff5504c45ec9903e201b7f20a936c1514fdd2"
+    },
+    {
+      "name": "shorts-machine",
+      "type": "pack",
+      "title": "Shorts Machine",
+      "silo": "video",
+      "path": "docs/packs/shorts-machine.md",
+      "summary": "Script, edit in Tella and schedule short videos with comment-to-DM automations.",
+      "siteSlug": "shorts-machine",
+      "siteUrl": "https://skillsforseo.com/skills/video/shorts-machine/",
+      "sitePageExists": false,
+      "skills": [
+        "shorts-edit",
+        "shorts-ideas",
+        "shorts-post",
+        "shorts-script",
+        "shorts-setup"
+      ],
+      "installCommand": "npx skills add skillsforseo/skills --skill shorts-edit --skill shorts-ideas --skill shorts-post --skill shorts-script --skill shorts-setup",
+      "legacyRepo": "https://github.com/NicoSKOOL/ai-ranking-shorts",
+      "sourceCommit": "7fdc3fc80b44599b3a31ce27bd5e75d49d831e65"
+    },
+    {
+      "name": "seo-autopilot",
+      "type": "pack",
+      "title": "SEO Autopilot",
+      "silo": "analytics-reporting",
+      "path": "docs/packs/seo-autopilot.md",
+      "summary": "A weekly SEO routine per site that asks before it touches anything live.",
+      "siteSlug": "seo-autopilot",
+      "siteUrl": "https://skillsforseo.com/skills/analytics-reporting/seo-autopilot/",
+      "sitePageExists": false,
+      "skills": [
+        "autopilot-content",
+        "autopilot-links",
+        "autopilot-analyst",
+        "autopilot-run-week",
+        "autopilot-setup",
+        "cite-me"
+      ],
+      "installCommand": "npx skills add skillsforseo/skills --skill autopilot-content --skill autopilot-links --skill autopilot-analyst --skill autopilot-run-week --skill autopilot-setup --skill cite-me",
+      "legacyRepo": null,
+      "sourceCommit": null
+    },
+    {
+      "name": "seo-is-outdated-kit",
+      "type": "pack",
+      "title": "SEO is Outdated Kit",
+      "silo": "keyword-research",
+      "path": "docs/packs/seo-is-outdated-kit.md",
+      "summary": "Seven small skills, one for each SEO belief that no longer holds in AI search.",
+      "siteSlug": "seo-is-outdated-kit",
+      "siteUrl": "https://skillsforseo.com/skills/keyword-research/seo-is-outdated-kit/",
+      "sitePageExists": false,
+      "skills": [
+        "long-tail-content-plan",
+        "question-sorter",
+        "paragraph-capsule-check",
+        "schema-llms-check",
+        "ai-answer-test",
+        "entity-profile-check",
+        "revenue-scoreboard"
+      ],
+      "installCommand": "npx skills add skillsforseo/skills --skill long-tail-content-plan --skill question-sorter --skill paragraph-capsule-check --skill schema-llms-check --skill ai-answer-test --skill entity-profile-check --skill revenue-scoreboard",
+      "legacyRepo": null,
+      "sourceCommit": "9840b66827e3953b80045c39743be7a8954db148"
+    },
+    {
+      "name": "dataforseo-codex-plugin",
+      "type": "external",
+      "silo": "analytics-reporting",
+      "path": null,
+      "summary": "DataForSEO for Codex: the hosted DataForSEO MCP server plus SEO guidance, as a Codex plugin.",
+      "siteSlug": "dataforseo-codex-plugin",
+      "siteUrl": "https://skillsforseo.com/skills/analytics-reporting/dataforseo-codex-plugin/",
+      "sitePageExists": true,
+      "installCommand": "codex plugin marketplace add NicoSKOOL/dataforseo-codex-plugin && codex plugin add dataforseo@dataforseo",
+      "dataTools": [
+        "DataForSEO MCP"
+      ],
+      "url": "https://github.com/NicoSKOOL/dataforseo-codex-plugin",
+      "legacyRepo": "https://github.com/NicoSKOOL/dataforseo-codex-plugin",
+      "sourceCommit": "aa8e85944d0688365b484ca858d2fd54af02b909",
+      "whyExternal": "Codex plugin with its own MCP server config."
+    },
+    {
+      "name": "seo-mods",
+      "type": "external",
+      "silo": "analytics-reporting",
+      "path": null,
+      "summary": "Claude Code mods: live rankings above the prompt, a cannibalization guard and a slop filter.",
+      "siteSlug": "seo-mods",
+      "siteUrl": "https://skillsforseo.com/skills/analytics-reporting/seo-mods/",
+      "sitePageExists": true,
+      "installCommand": "/plugin install client-pulse --marketplace NicoSKOOL/seo-mods",
+      "dataTools": [
+        "DataWise SEO"
+      ],
+      "url": "https://github.com/NicoSKOOL/seo-mods",
+      "legacyRepo": "https://github.com/NicoSKOOL/seo-mods",
+      "sourceCommit": "a1ec60fafce827ce1d7c05981aaefbbaf22e0e0c",
+      "whyExternal": "Claude Code plugins built on hooks and UI mods, no SKILL.md."
+    },
+    {
+      "name": "seo-team",
+      "type": "external",
+      "silo": "analytics-reporting",
+      "path": null,
+      "summary": "Eight specialist Claude Code agents plus a coordinator for a full client SEO pipeline.",
+      "siteSlug": "seo-team",
+      "siteUrl": "https://skillsforseo.com/skills/analytics-reporting/seo-team/",
+      "sitePageExists": true,
+      "installCommand": "git clone https://github.com/NicoSKOOL/seo-team ~/seo-team",
+      "dataTools": [
+        "DataForSEO MCP"
+      ],
+      "url": "https://github.com/NicoSKOOL/seo-team",
+      "legacyRepo": "https://github.com/NicoSKOOL/seo-team",
+      "sourceCommit": "3251f5f6aced1a7a030b31ef8d1a5d8d0128a345",
+      "whyExternal": "A Claude Code project of subagents; its two skills depend on the project's CLAUDE.md, agents and context folder."
+    },
+    {
+      "name": "astro-seo-website-builder",
+      "type": "external",
+      "silo": "technical-seo",
+      "path": null,
+      "summary": "A three-agent Claude Code team that builds and deploys an Astro service-business site.",
+      "siteSlug": "astro-seo-website-builder",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/astro-seo-website-builder/",
+      "sitePageExists": true,
+      "installCommand": "curl -sL https://raw.githubusercontent.com/NicoSKOOL/astro-seo-website-builder/main/install.sh | bash",
+      "dataTools": [
+        "Cloudflare"
+      ],
+      "url": "https://github.com/NicoSKOOL/astro-seo-website-builder",
+      "legacyRepo": "https://github.com/NicoSKOOL/astro-seo-website-builder",
+      "sourceCommit": "1f460de182e60b5f991dcbea8a4a2348bd0f95d7",
+      "whyExternal": "Claude Code plugin of agents and commands, no SKILL.md."
+    },
+    {
+      "name": "scroll-site-builder",
+      "type": "external",
+      "silo": "technical-seo",
+      "path": null,
+      "summary": "Product video to a scroll-animated Astro marketing site.",
+      "siteSlug": "scroll-site-builder",
+      "siteUrl": "https://skillsforseo.com/skills/technical-seo/scroll-site-builder/",
+      "sitePageExists": true,
+      "installCommand": "git clone https://github.com/NicoSKOOL/scroll-site-builder ~/.claude/plugins/scroll-site-builder",
+      "dataTools": [
+        "None"
+      ],
+      "url": "https://github.com/NicoSKOOL/scroll-site-builder",
+      "legacyRepo": "https://github.com/NicoSKOOL/scroll-site-builder",
+      "sourceCommit": "9bc73d46cdde627740ddb6101a5de23d2294ffb4",
+      "whyExternal": "Claude Code plugin with commands and its own plugin.json."
+    },
+    {
+      "name": "seo-os-ai-ranking",
+      "type": "external",
+      "silo": "analytics-reporting",
+      "path": null,
+      "summary": "Starter kit for a human-approved SEO operating system with Hermes Agent and a dashboard.",
+      "siteSlug": "seo-os-ai-ranking",
+      "siteUrl": "https://skillsforseo.com/skills/analytics-reporting/seo-os-ai-ranking/",
+      "sitePageExists": false,
+      "installCommand": "git clone https://github.com/NicoSKOOL/seo-os-ai-ranking.git",
+      "dataTools": [
+        "DataForSEO"
+      ],
+      "url": "https://github.com/NicoSKOOL/seo-os-ai-ranking",
+      "legacyRepo": "https://github.com/NicoSKOOL/seo-os-ai-ranking",
+      "sourceCommit": "8aa5691eee8cc9c85cabd4497f51214584505b63",
+      "whyExternal": "A server, dashboard and Hermes Agent integration; the skill depends on the whole kit."
+    },
+    {
+      "name": "the-four-systems",
+      "type": "external",
+      "silo": "analytics-reporting",
+      "path": null,
+      "summary": "Four SEO systems (keywords, writer, audit, refresh) that update one shared dashboard, with optional scheduling.",
+      "siteSlug": "the-four-systems",
+      "siteUrl": "https://skillsforseo.com/skills/analytics-reporting/the-four-systems/",
+      "sitePageExists": true,
+      "installCommand": "git clone https://github.com/NicoSKOOL/the-four-systems",
+      "dataTools": [
+        "DataForSEO MCP",
+        "Search Console"
+      ],
+      "url": "https://github.com/NicoSKOOL/the-four-systems",
+      "legacyRepo": "https://github.com/NicoSKOOL/the-four-systems",
+      "sourceCommit": "03c2ca50397858055c228c3c47e1b0fa7c59124f",
+      "whyExternal": "A clone-and-run project: its skills are flat files that read shared prompts, state and scripts at the project root, plus launchd jobs."
+    },
+    {
+      "name": "blog-revival-agent",
+      "type": "external",
+      "silo": "copywriting",
+      "path": null,
+      "summary": "Python app that rewrites crawled-but-not-indexed blog posts with the capsule technique.",
+      "siteSlug": "blog-revival-agent",
+      "siteUrl": "https://skillsforseo.com/skills/copywriting/blog-revival-agent/",
+      "sitePageExists": true,
+      "installCommand": "git clone https://github.com/NicoSKOOL/blog-revival-agent",
+      "dataTools": [
+        "Gemini API"
+      ],
+      "url": "https://github.com/NicoSKOOL/blog-revival-agent",
+      "legacyRepo": "https://github.com/NicoSKOOL/blog-revival-agent",
+      "sourceCommit": "1e5914902e71bcd9486a0153d720065f3ca90746",
+      "whyExternal": "A Python app, no SKILL.md."
+    },
+    {
+      "name": "seo-decision-lab",
+      "type": "external",
+      "silo": "analytics-reporting",
+      "path": null,
+      "summary": "Codex plugin with a local DataForSEO MCP server and an SEO strategy skill.",
+      "siteSlug": "seo-decision-lab",
+      "siteUrl": "https://skillsforseo.com/skills/analytics-reporting/seo-decision-lab/",
+      "sitePageExists": false,
+      "installCommand": "Add .agents/plugins/marketplace.json from the repo as a Codex plugin marketplace",
+      "dataTools": [
+        "DataForSEO API"
+      ],
+      "url": "https://github.com/NicoSKOOL/seo-decision-lab",
+      "legacyRepo": "https://github.com/NicoSKOOL/seo-decision-lab",
+      "sourceCommit": "4aefa7a4624257c05e8007d5e6dc20f053e1ac5a",
+      "whyExternal": "Codex plugin with a bundled MCP server."
+    }
+  ]
+}

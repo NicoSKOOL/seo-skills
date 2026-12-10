@@ -1,0 +1,3 @@
+108:      <div id="brand-bug" class="clip" data-layout-ignore data-start="0" data-duration="384.5" data-track-index="9" data-track-kind="graphics"><div class="bars"><i></i><i></i><i></i></div><span>YOUR BRAND</span></div>
+428:      tl.to(F, { scale: 0.52, x: -415.23, y: 92.64, borderRadius: 54, duration: 0.6, ease: "power3.inOut" }, 25.2);
+455:      tl.set(F, { scale: 1.1 }, 295); // hidden; 300.52 "you need time to experiment"

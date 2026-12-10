@@ -1,0 +1,22 @@
+{
+  "setup": {
+    "skill": "autopilot-setup",
+    "role": "setup",
+    "steps": ["intake", "audit", "keyword_map", "fix_list", "baseline"]
+  },
+  "rhythm": [
+    {"id": "weekly_data", "role": "analyst", "skill": "autopilot-analyst", "every_days": 7},
+    {"id": "monthly_cannibalization", "role": "analyst", "skill": "autopilot-analyst", "every_days": 30},
+    {"id": "monthly_refresh", "role": "content", "skill": "autopilot-content", "every_days": 30},
+    {"id": "weekly_content", "role": "content", "skill": "autopilot-content", "every_days": 7},
+    {"id": "weekly_links", "role": "links", "skill": "autopilot-links", "every_days": 7},
+    {"id": "quarterly_audit", "role": "setup", "skill": "autopilot-setup", "every_days": 90}
+  ],
+  "reactive": {"max_per_run": 3, "before": "weekly_content"},
+  "role_skills": {
+    "setup": "autopilot-setup",
+    "analyst": "autopilot-analyst",
+    "content": "autopilot-content",
+    "links": "autopilot-links"
+  }
+}

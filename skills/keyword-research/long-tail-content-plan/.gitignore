@@ -1,0 +1,4 @@
+__pycache__/
+long-tail-plan/
+*.pyc
+.DS_Store

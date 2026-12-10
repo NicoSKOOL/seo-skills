@@ -1,0 +1,209 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #a12-eye {
+      left: 80px;
+      top: 72px;
+    }
+    #a12-top {
+      left: 80px;
+      top: 116px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 96px;
+    }
+    #a12-top img {
+      width: 84px;
+      height: 84px;
+      padding: 11px;
+      border-radius: 14px;
+      background: #f2f7ff;
+    }
+    /* "2 rules": the lit element once it lands */
+    #a12-rules {
+      --lit: 1;
+      left: 1430px;
+      top: 120px;
+      width: 410px;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50px;
+      letter-spacing: -0.02em;
+    }
+    .a12-col {
+      position: absolute;
+      top: 244px;
+      width: 410px;
+      height: 760px;
+      border-radius: 26px;
+      background: rgba(13, 21, 48, 0.6);
+      border: 1px solid rgba(140, 170, 230, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 40px 100px -30px rgba(0, 0, 0, 0.8);
+    }
+    .a12-h {
+      position: absolute;
+      top: 24px;
+      left: 28px;
+      right: 20px;
+      height: 64px;
+      font-size: 46px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .a12-h > i {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #47598a;
+    }
+    #a12-max {
+      margin-left: auto;
+      height: 64px;
+      border-radius: 32px;
+      background: #2e7bff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      font-size: 44px;
+      letter-spacing: -0.02em;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .a12-card,
+    .a12-slot {
+      position: absolute;
+      left: 20px;
+      width: 370px;
+      height: 142px;
+      border-radius: 18px;
+    }
+    .a12-slot {
+      border: 1.5px dashed rgba(140, 170, 230, 0.2);
+    }
+    .a12-card {
+      background: #121c3a;
+      border: 1px solid rgba(140, 170, 230, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 22px 50px -24px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 20px;
+    }
+    .a12-card i {
+      width: 80px;
+      height: 80px;
+    }
+    .a12-card i.green {
+      color: #042414;
+    }
+    .a12-card i svg {
+      stroke-width: 2.6;
+    }
+    .a12-card .k-skel {
+      height: 20px;
+      border-radius: 10px;
+    }
+    /* the fourth card: lives over the board so it can travel between columns */
+    #a12-four {
+      left: 551px;
+      top: 349px;
+      z-index: 5;
+    }
+  </style>
+  <div id="root" data-composition-id="a12-lists" data-width="1920" data-height="1080">
+    <div class="k-canvas">
+      <div id="a12-eye" class="k-abs k-eyebrow">Step 3 of 5</div>
+      <div id="a12-top" class="k-abs k-title"><img src="assets/logos/notion.svg" alt="" /><span><span class="k-grad">4</span> lists</span></div>
+      <div id="a12-rules" class="k-abs k-pill">2 rules</div>
+
+      <div class="a12-col" id="a12-now" style="left: 80px">
+        <div class="a12-h k-ui"><i style="background: linear-gradient(140deg,#34d6f7,#2e7bff)"></i>Now<span id="a12-max">max 3</span></div>
+        <div class="a12-slot" style="top: 104px"></div>
+        <div class="a12-slot" style="top: 264px"></div>
+        <div class="a12-slot" style="top: 424px"></div>
+        <div class="a12-card now" style="top: 104px"><i class="k-tile on"></i><span class="k-skel" style="width: 200px"></span></div>
+        <div class="a12-card now" style="top: 264px"><i class="k-tile on"></i><span class="k-skel" style="width: 150px"></span></div>
+        <div class="a12-card now" style="top: 424px"><i class="k-tile on"></i><span class="k-skel" style="width: 180px"></span></div>
+      </div>
+      <div class="a12-col" id="a12-next" style="left: 530px">
+        <div class="a12-h k-ui"><i></i>Next</div>
+        <div class="a12-slot" style="top: 104px"></div>
+        <div class="a12-card" style="top: 264px"><i class="k-tile"></i><span class="k-skel" style="width: 190px"></span></div>
+        <div class="a12-card" style="top: 424px"><i class="k-tile"></i><span class="k-skel" style="width: 140px"></span></div>
+        <div class="a12-card" style="top: 584px"><i class="k-tile"></i><span class="k-skel" style="width: 210px"></span></div>
+      </div>
+      <div class="a12-col" id="a12-done" style="left: 980px">
+        <div class="a12-h k-ui"><i style="background: #1fe885"></i>Done</div>
+        <div class="a12-card" style="top: 104px"><i class="k-tile green on"><svg class="k-ic" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg></i><span class="k-skel" style="width: 170px"></span></div>
+        <div class="a12-card" style="top: 264px"><i class="k-tile green on"><svg class="k-ic" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg></i><span class="k-skel" style="width: 210px"></span></div>
+        <div class="a12-card" style="top: 424px"><i class="k-tile green on"><svg class="k-ic" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg></i><span class="k-skel" style="width: 130px"></span></div>
+      </div>
+      <div class="a12-col" id="a12-park" style="left: 1430px">
+        <div class="a12-h k-ui"><i></i>Parked</div>
+        <div class="a12-card" style="top: 104px"><i class="k-tile"><svg class="k-ic" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" /></svg></i><span class="k-skel" style="width: 180px"></span></div>
+        <div class="a12-card" style="top: 264px"><i class="k-tile"><svg class="k-ic" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" /></svg></i><span class="k-skel" style="width: 140px"></span></div>
+        <div class="a12-card" style="top: 424px"><i class="k-tile"><svg class="k-ic" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" /></svg></i><span class="k-skel" style="width: 200px"></span></div>
+        <div class="a12-card" style="top: 584px"><i class="k-tile"><svg class="k-ic" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" /></svg></i><span class="k-skel" style="width: 160px"></span></div>
+      </div>
+
+      <div class="a12-card k-abs" id="a12-four" style="top: 349px"><i id="a12-fi" class="k-tile"><svg class="k-ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></i><span class="k-skel" style="width: 170px"></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="a12-lists"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => Array.from(root.querySelectorAll(s));
+      const START = 204.2;
+      const A = (t) => Math.max(0, t - START);
+      const tl = gsap.timeline({ paused: true });
+
+      // start: four lists laid out dim, Now still empty
+      const cols = [$("#a12-now"), $("#a12-next"), $("#a12-done"), $("#a12-park")];
+      const four = $("#a12-four");
+      tl.fromTo(cols, { opacity: 0.35 }, { opacity: 0.35, duration: 0.01 }, 0);
+      tl.fromTo(four, { opacity: 0.35 }, { opacity: 0.35, duration: 0.01 }, 0);
+      tl.fromTo($$(".a12-card.now"), { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      tl.fromTo([$("#a12-max"), $("#a12-rules"), $("#a12-fi svg")], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      tl.fromTo($("#a12-top"), { opacity: 0.4 }, { opacity: 1, duration: 0.25, ease: "power3.out" }, A(204.5));
+
+      // "Now, next, done, and parked"
+      const BORDER = ["rgba(52,214,247,0.7)", "rgba(140,170,230,0.3)", "rgba(140,170,230,0.3)", "rgba(140,170,230,0.3)"];
+      [205.76, 206.18, 206.94, 207.58].forEach((t, i) => {
+        tl.to(cols[i], { opacity: 1, borderColor: BORDER[i], duration: 0.28, ease: "power3.out" }, A(t));
+        tl.fromTo(cols[i].querySelector(".a12-h"), { y: 10 }, { y: 0, duration: 0.28, ease: KIT.EASE }, A(t));
+      });
+      tl.to(four, { opacity: 1, duration: 0.28, ease: "power3.out" }, A(206.18));
+
+      // "Two rules"
+      KIT.rise(tl, $("#a12-rules"), A(208.4), { y: 14, d: 0.3 });
+      // "no more than three things in the Now pile"
+      const now = $$(".a12-card.now");
+      [209.3, 209.58, 209.86].forEach((t, i) => {
+        tl.fromTo(now[i], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.28, ease: KIT.EASE }, A(t));
+      });
+      tl.fromTo($("#a12-max"), { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power3.out" }, A(209.86));
+
+      // a fourth card heads for Now and is pushed straight back (firm, no bounce)
+      tl.to(four, { x: -330, y: 480, duration: 0.42, ease: "power2.in" }, A(210.5));
+      tl.to(four, { borderColor: "#ff5c7a", duration: 0.1 }, A(210.9));
+      tl.to($("#a12-fi"), { backgroundColor: "#ff5c7a", duration: 0.1 }, A(210.9));
+      tl.to($("#a12-fi svg"), { opacity: 1, duration: 0.1 }, A(210.9));
+      tl.to($("#a12-max"), { backgroundColor: "#ff5c7a", duration: 0.1 }, A(210.9));
+      tl.to($("#a12-now"), { borderColor: "#ff5c7a", duration: 0.1 }, A(210.9));
+      tl.to(four, { x: 0, y: 0, duration: 0.4, ease: "power3.out" }, A(210.96));
+      tl.to($("#a12-max"), { backgroundColor: "#2e7bff", duration: 0.3 }, A(211.5));
+      tl.to($("#a12-now"), { borderColor: "rgba(52,214,247,0.7)", duration: 0.3 }, A(211.5));
+
+      window.__timelines["a12-lists"] = tl;
+    })();
+  </script>
+</template>

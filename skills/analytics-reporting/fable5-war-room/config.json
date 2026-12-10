@@ -1,0 +1,10 @@
+{
+  "domain": "yoursite.com",
+  "competitors": [
+    "competitor1.com",
+    "competitor2.com",
+    "competitor3.com"
+  ],
+  "goal": "Describe your main business goal from organic search, e.g. book more discovery calls",
+  "weekly_capacity_hours": 5
+}

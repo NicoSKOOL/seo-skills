@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maps Rivals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#F7F7F5; --panel:#FFFFFF; --sunken:#F2F2EF; --side:#FBFBFA;
+  --ink:#121417; --ink-2:#4B5059; --ink-3:#5C626B;
+  --line:#E6E6E1; --line-2:#EFEFEB;
+  --you:#B5302A; --you-tint:#FCEDEB;
+  --mark:#FFE07A; --mark-tint:#FFF6D4;
+  --now:#12784B; --now-tint:#E5F4EC;
+  --later:#94570A; --later-tint:#FBF0DD;
+  --skip:#4B5059; --skip-tint:#EEEFF1;
+  --focus:#2F6FEB;
+  --r-s:6px; --r-m:10px; --r-l:14px;
+  --shadow:0 1px 1px rgba(0,0,0,.03),0 2px 6px rgba(0,0,0,.04);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.5 Onest,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+::selection{background:var(--mark)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+svg.i{width:16px;height:16px;flex:none}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.01em}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+
+/* sidebar */
+.side{background:var(--side);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px;font-weight:600;font-size:15px}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.nav-h{font-size:12px;color:var(--ink-3);padding:0 8px 6px;font-weight:500}
+.nav a{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:var(--r-s);color:var(--ink-2);text-decoration:none;font-weight:500}
+.nav a:hover{background:var(--sunken);color:var(--ink)}
+.nav a.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow),0 0 0 1px var(--line)}
+.av{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:600;color:#fff;flex:none}
+.nav .rk{margin-left:auto;font-size:12px;color:var(--ink-3)}
+.run{display:flex;gap:10px;padding:7px 8px;border-radius:var(--r-s);color:var(--ink-2);font-size:13px}
+.run .dt{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none}
+.run b{display:block;color:var(--ink);font-weight:500}
+.side-foot{margin-top:auto;font-size:12px;color:var(--ink-3);padding:0 8px;line-height:1.45}
+
+/* main */
+.main{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:5;background:rgba(247,247,245,.86);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding:12px 28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.crumb{color:var(--ink-3);display:flex;gap:8px;align-items:center}
+.crumb b{color:var(--ink);font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.chip b{color:var(--ink);font-weight:500}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-weight:500;cursor:pointer;box-shadow:var(--shadow)}
+.btn:hover{background:var(--sunken)}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.pri:hover{background:#2A2E35}
+
+.head{padding:26px 28px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.head h1{font-size:26px;letter-spacing:-.025em;line-height:1.2}
+.head p{margin:6px 0 0;color:var(--ink-2);max-width:64ch}
+.delta{display:flex;align-items:center;gap:10px}
+.rankbig{display:flex;align-items:baseline;gap:6px;font-weight:600}
+.rankbig .n{font-size:34px;letter-spacing:-.03em;color:var(--you);line-height:1}
+.rankbig .of{color:var(--ink-3);font-size:13px}
+
+.tabs{display:flex;gap:2px;padding:18px 28px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{background:none;border:0;padding:10px 12px 12px;cursor:pointer;color:var(--ink-3);font-weight:500;position:relative;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink)}
+.tab[aria-selected=true]::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:var(--ink);border-radius:2px}
+.count{font-size:11px;background:var(--sunken);border:1px solid var(--line);padding:0 6px;border-radius:99px;color:var(--ink-2)}
+
+.view{padding:24px 28px 60px;display:none;animation:in .22s cubic-bezier(.2,.8,.2,1)}
+.view.on{display:block}
+@keyframes in{from{opacity:.0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--shadow)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 0}
+.ph h2{font-size:15px}
+.col h2{font-size:14px}
+.ph .sub{color:var(--ink-3);font-size:13px}
+.pb{padding:14px 18px 18px}
+
+.grid-ov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+.stack{display:grid;gap:16px}
+
+/* ladder */
+.ladder{list-style:none;margin:0;padding:0}
+.ladder li{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line-2)}
+.ladder li:first-child{border-top:0}
+.ladder .gapline{display:block;text-align:center;color:var(--ink-3);font-size:12px;padding:4px 0;border-top:1px dashed var(--line)}
+.ladder li.you{background:var(--you-tint);margin:0 -18px;padding:10px 18px;border-top:0;border-radius:0 0 var(--r-l) var(--r-l)}
+.pin{width:26px;height:26px;border-radius:50% 50% 50% 3px;transform:rotate(-45deg);background:var(--ink);display:grid;place-items:center}
+.pin span{transform:rotate(45deg);color:#fff;font-weight:600;font-size:12px}
+.pin.you{background:var(--you)}
+.biz b{display:block;font-weight:600}
+.biz span{color:var(--ink-3);font-size:13px}
+.stars{display:flex;align-items:center;gap:5px;font-weight:500}
+.stars svg{color:#E9A800}
+.stars small{color:var(--ink-3);font-weight:400}
+
+/* gap split */
+.split{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:3px;margin:12px 0 14px}
+.split i{display:block}
+.keyrow{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+.keyrow span{display:flex;align-items:center;gap:7px}
+.keyrow b{color:var(--ink);font-weight:600}
+.sq{width:10px;height:10px;border-radius:3px}
+
+/* actions */
+.act{list-style:none;margin:0;padding:0}
+.act li{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line-2)}
+.act li:first-child{border-top:0}
+.cb{appearance:none;width:18px;height:18px;border:1.5px solid #C9CBC6;border-radius:5px;margin:2px 0 0;cursor:pointer;display:grid;place-items:center;background:var(--panel);transition:background .15s,border-color .15s}
+.cb:checked{background:var(--now);border-color:var(--now)}
+.cb:checked::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.act b{display:block;font-weight:600}
+.act p{margin:2px 0 0;color:var(--ink-2);font-size:13px}
+.act li.done b{color:var(--ink-3);text-decoration:line-through;text-decoration-color:#B9BBB5}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;padding:2px 8px;border-radius:99px;white-space:nowrap;height:22px}
+.tag.now{background:var(--now-tint);color:var(--now)}
+.tag.later{background:var(--later-tint);color:var(--later)}
+.tag.skip{background:var(--skip-tint);color:var(--skip)}
+.tag.lead{background:var(--now-tint);color:var(--now)}
+
+/* metric compare */
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.metric{padding:16px 18px;border-left:1px solid var(--line-2)}
+.metric:first-child{border-left:0}
+.metric h3{font-size:13px;font-weight:500;color:var(--ink-2);margin-bottom:12px}
+.mb{display:grid;grid-template-columns:28px 1fr 34px;gap:8px;align-items:center;font-size:12px;color:var(--ink-3);margin-bottom:6px}
+.mb .tr{height:8px;background:var(--sunken);border-radius:99px;overflow:hidden}
+.mb .f{height:100%;background:#2B3038;border-radius:99px}
+.mb b{text-align:right;color:var(--ink);font-weight:600}
+.mb.you{color:var(--you);font-weight:600}.mb.you .f{background:var(--you)}.mb.you b{color:var(--you)}
+.mb.you.lead,.mb.you.lead b{color:var(--now)}.mb.you.lead .f{background:var(--now)}
+.metric .verdict{margin-top:10px;font-size:12px}
+
+/* compare table */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.seg{display:inline-flex;background:var(--sunken);border:1px solid var(--line);border-radius:9px;padding:3px}
+.seg button{border:0;background:none;padding:5px 11px;border-radius:6px;cursor:pointer;color:var(--ink-2);font-weight:500;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow),0 0 0 1px var(--line)}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);cursor:pointer;margin-left:auto}
+.sw{width:32px;height:18px;border-radius:99px;background:#D3D4CF;position:relative;transition:background .15s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.toggle input{position:absolute;opacity:0;pointer-events:none}
+.toggle input:checked+.sw{background:var(--ink)}
+.toggle input:checked+.sw::after{transform:translateX(14px)}
+.toggle input:focus-visible+.sw{outline:2px solid var(--focus);outline-offset:2px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:760px}
+th,td{padding:11px 14px;text-align:center;border-bottom:1px solid var(--line-2)}
+th:first-child,td:first-child{text-align:left;padding-left:18px}
+th:last-child,td:last-child{text-align:right;padding-right:18px}
+thead th{font-weight:500;color:var(--ink-2);font-size:13px;padding-top:16px;padding-bottom:12px;border-bottom:1px solid var(--line);vertical-align:bottom}
+thead .hb{display:flex;flex-direction:column;align-items:center;gap:8px}
+thead .hb b{color:var(--ink);font-weight:600;font-size:13px;line-height:1.2}
+.cy{background:var(--you-tint)}
+tbody tr:hover td{background:var(--sunken)}
+tbody tr:hover td.cy{background:#FAE6E3}
+tr.shared td:first-child{box-shadow:inset 3px 0 0 var(--mark)}
+tr.shared td:first-child .lbl{background:linear-gradient(transparent 55%,var(--mark-tint) 55%)}
+tr.grp td{background:var(--canvas)!important;font-size:12px;color:var(--ink-3);font-weight:500;padding-top:8px;padding-bottom:8px}
+td.bad{color:var(--you);font-weight:600}
+.y{color:var(--now)}.n{color:var(--you)}
+td svg.i{vertical-align:-3px}
+.hide{display:none}
+
+/* kanban */
+.kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.col{background:var(--sunken);border:1px solid var(--line);border-radius:var(--r-l);padding:12px}
+.col h2{font-size:14px;display:flex;align-items:center;gap:8px;padding:2px 4px 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m);padding:12px 14px;box-shadow:var(--shadow);margin-bottom:10px;display:grid;grid-template-columns:20px 1fr;gap:10px}
+.card b{display:block;font-weight:600;line-height:1.35}
+.card p{margin:4px 0 8px;color:var(--ink-2);font-size:13px}
+.ev{display:flex;gap:4px}
+.ev span{font-size:11px;padding:1px 6px;border-radius:5px;background:var(--sunken);color:var(--ink-2);border:1px solid var(--line)}
+.ev span.u{background:var(--you-tint);color:var(--you);border-color:#F3C9C4;font-weight:600}
+.card.done b{color:var(--ink-3);text-decoration:line-through}
+.col.skipcol .card{grid-template-columns:1fr}
+
+/* map */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.map svg{display:block;width:100%;height:auto;border-radius:0 0 var(--r-l) var(--r-l)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink-2);flex-wrap:wrap}
+.legend span{display:flex;gap:6px;align-items:center}
+.dk{width:10px;height:10px;border-radius:50%}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line-2)}
+.stat3 div{padding:14px 18px;border-left:1px solid var(--line-2)}
+.stat3 div:first-child{border-left:0}
+.stat3 b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.stat3 span{color:var(--ink-3);font-size:12px}
+
+.note{margin-top:22px;color:var(--ink-3);font-size:12px;display:flex;gap:8px;align-items:flex-start;max-width:80ch}
+
+@media (max-width:1080px){.grid-ov,.mapwrap{grid-template-columns:1fr}.mgrid{grid-template-columns:repeat(2,1fr)}.metric:nth-child(3){border-left:0}.kan{grid-template-columns:1fr}}
+@media (max-width:760px){.app{grid-template-columns:1fr}.side{display:none}.top,.head,.tabs,.view{padding-left:16px;padding-right:16px}.mgrid{grid-template-columns:1fr}.metric{border-left:0;border-top:1px solid var(--line-2)}}
+
+/* --- additions for the live template --- */
+.notes{margin:16px 28px 0;display:grid;gap:8px}
+.notes div{display:flex;gap:8px;align-items:flex-start;background:var(--later-tint);color:#5E3A06;border-radius:var(--r-m);padding:10px 14px;font-size:13px}
+.notes div.sample{background:var(--sunken);color:var(--ink-2)}
+td.pc{color:var(--ink-3);font-size:12px;cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.empty{color:var(--ink-3);font-size:13px;padding:8px 0}
+.pin.bp{background:#2B3038}
+.chip.next b{color:var(--now)}
+.mb .pc{color:var(--ink-3)}
+.prev-ring{fill:none;stroke-dasharray:3 3}
+.suburb-list{list-style:none;margin:0;padding:0}
+.suburb-list li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line-2);font-size:13px}
+.suburb-list li:first-child{border-top:0}
+@media print{
+  .side,.tabs,.top .btn{display:none}
+  .app{grid-template-columns:1fr}
+  .view{display:block!important;animation:none;break-inside:avoid-page}
+  .top{position:static;backdrop-filter:none}
+}
+
+tr.grp td{text-align:left!important}
+.pin.word span{font-size:9px}
+.mapwrap{align-items:start}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="yes" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="currentColor" opacity=".13"/><path d="M6.3 10.3l2.5 2.5 4.9-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="no" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="currentColor" opacity=".13"/><path d="M7.3 7.3l5.4 5.4M12.7 7.3l-5.4 5.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 6.3V10l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="bolt" viewBox="0 0 20 20"><path d="M11 2.8L5 11h4.6l-.8 6.2L15 9h-4.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="star" viewBox="0 0 20 20"><path d="M10 2.5l2.3 4.8 5.2.7-3.8 3.6.9 5.2L10 14.3l-4.6 2.5.9-5.2L2.5 8l5.2-.7z" fill="currentColor"/></symbol>
+  <symbol id="pinI" viewBox="0 0 20 20"><path d="M10 18s-5.5-5.2-5.5-9.3a5.5 5.5 0 0111 0C15.5 12.8 10 18 10 18z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="8.6" r="2" fill="currentColor"/></symbol>
+  <symbol id="search" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="cal" viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 8.5h14M7 3v3M13 3v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="refresh" viewBox="0 0 20 20"><path d="M15.5 8A6 6 0 004.6 6.5M4.5 12a6 6 0 0010.9 1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M15.8 3.8V8h-4.2M4.2 16.2V12h4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="dl" viewBox="0 0 20 20"><path d="M10 3.5v9M6.2 9l3.8 3.8L13.8 9M4 16h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v4.5M10 6.5v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+<div class="app">
+  <aside class="side" aria-label="This report">
+    <div class="brand"><span class="logo"><svg class="i" style="color:#fff"><use href="#pinI"/></svg></span>Maps Rivals</div>
+    <nav class="nav" id="mr-side-biz"></nav>
+    <div id="mr-side-runs"></div>
+    <div class="side-foot">Data from DataForSEO and the public web. Patterns the top 3 share, not a confirmed Google formula.</div>
+  </aside>
+  <div class="main">
+    <header class="top" id="mr-top"></header>
+    <div class="head" id="mr-head"></div>
+    <div id="mr-notes"></div>
+    <div class="tabs" role="tablist" id="mr-tabs"></div>
+    <section class="view on" id="ov" role="tabpanel"></section>
+    <section class="view" id="cmp" role="tabpanel"></section>
+    <section class="view" id="plan" role="tabpanel"></section>
+    <section class="view" id="map" role="tabpanel"></section>
+  </div>
+</div>
+<script id="mr-data" type="application/json">/*__MAPS_RIVALS_DATA__*/</script>
+<script>
+// Maps Rivals engine: the exact rules behind "what all 3 share".
+// Pure functions. Runs in Node (tests) and inlined in the dashboard.
+
+const EFFORTS = ['now', 'time', 'skip', 'cant'];
+const KINDS = ['bool', 'number', 'text'];
+const GROUPS = ['profile', 'site', 'offsite', 'social'];
+
+const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+const missing = (v) => v === null || v === undefined || (typeof v === 'number' && !Number.isFinite(v));
+
+function classifySignal(signal, rivalIds, hasYou) {
+  const vals = signal.values || {};
+  const rivals = rivalIds.map((id) => vals[id]);
+  const you = vals.you;
+  const effort = signal.effort;
+
+  if (signal.kind === 'text') return { status: 'info', counted: false };
+  if (effort === 'cant') return { status: 'info', counted: false };
+
+  if (effort === 'skip') {
+    const doing = rivals.filter((v) => v === true || (isNum(v) && v > 0)).length;
+    return { status: doing >= 2 ? 'flag' : 'info', counted: false };
+  }
+
+  if (rivals.some(missing) || (hasYou && missing(you))) return { status: 'partial', counted: false };
+
+  if (signal.kind === 'bool') {
+    const allHave = rivals.every((v) => v === true);
+    if (!hasYou) return allHave ? { status: 'shared', counted: true } : { status: 'even', counted: false };
+    if (allHave && you === false) return { status: 'gap', counted: true };
+    if (you === true && rivals.every((v) => v === false)) return { status: 'lead', counted: false };
+    return { status: 'even', counted: false };
+  }
+
+  // number
+  const lower = signal.direction === 'lower';
+  if (!hasYou) return signal.action ? { status: 'shared', counted: true } : { status: 'even', counted: false };
+  const worst = lower ? Math.max(...rivals) : Math.min(...rivals);
+  const best = lower ? Math.min(...rivals) : Math.max(...rivals);
+  const behind = lower ? you > worst : you < worst;
+  const ahead = lower ? you < best : you > best;
+  if (behind) return { status: 'gap', counted: true };
+  if (ahead) return { status: 'lead', counted: false };
+  return { status: 'even', counted: false };
+}
+
+function pickRivals(pack, youId) {
+  const sorted = [...pack].sort((a, b) => (a.position ?? 99) - (b.position ?? 99));
+  const youEntry = youId ? sorted.find((b) => b.id === youId) : null;
+  const rivalIds = sorted.filter((b) => b.id !== youId).slice(0, 3).map((b) => b.id);
+  const warning = rivalIds.length < 3 ? `Only ${rivalIds.length} businesses showed in the map pack` : null;
+  return { rivalIds, youPosition: youEntry ? youEntry.position ?? null : null, warning };
+}
+
+function rivalsOf(data) {
+  return (data.businesses || []).filter((b) => b.role === 'rival').sort((a, b) => (a.position ?? 99) - (b.position ?? 99)).slice(0, 3);
+}
+
+function fmt(v, unit) {
+  if (v === true) return 'Yes';
+  if (v === false) return 'No';
+  if (missing(v)) return 'Not checked';
+  return unit ? `${v}${unit}` : String(v);
+}
+
+function summarize(data) {
+  const rivals = rivalsOf(data);
+  const matched = rivals.filter((b) => b.matched !== false);
+  const judged = matched.length >= 2 ? matched : rivals;
+  const rivalIds = judged.map((b) => b.id);
+  const unmatchedIds = rivals.filter((b) => !rivalIds.includes(b.id)).map((b) => b.id);
+  const hasYou = (data.businesses || []).some((b) => b.role === 'you');
+  const byEffort = { now: 0, time: 0, skip: 0, cant: 0 };
+  const leads = [];
+  const rows = [];
+  const actionable = [];
+
+  (data.signals || []).forEach((s, i) => {
+    const c = classifySignal(s, rivalIds, hasYou);
+    rows.push({ key: s.key, status: c.status, counted: c.counted });
+    if (c.counted) {
+      if (byEffort[s.effort] !== undefined) byEffort[s.effort]++;
+      actionable.push({ s, i });
+    }
+    if (c.status === 'flag') byEffort.skip++;
+    if (c.status === 'lead') leads.push(s.key);
+  });
+
+  const order = { now: 0, time: 1 };
+  actionable.sort((a, b) => (order[a.s.effort] ?? 2) - (order[b.s.effort] ?? 2) || (a.s.priority ?? 9) - (b.s.priority ?? 9) || a.i - b.i);
+
+  const actions = actionable.map(({ s }) => {
+    const evidence = {};
+    for (const id of [...rivalIds, ...(hasYou ? ['you'] : [])]) {
+      const d = s.display && s.display[id];
+      evidence[id] = d !== undefined && d !== null ? String(d) : fmt(s.values[id], s.unit);
+    }
+    return {
+      key: s.key,
+      title: (s.action && s.action.title) || s.label,
+      detail: (s.action && s.action.detail) || '',
+      effort: s.effort,
+      minutes: s.action && isNum(s.action.minutes) ? s.action.minutes : null,
+      evidence,
+    };
+  });
+
+  const gaps = Object.values(byEffort).reduce((a, b) => a + b, 0) - byEffort.skip - byEffort.cant;
+  return { gaps, byEffort, leads, rows, actions, mode: hasYou ? 'compare' : 'blueprint', rivalIds, unmatchedIds };
+}
+
+function validateData(data) {
+  const errs = [];
+  if (!data || typeof data !== 'object') return ['data is not an object'];
+  const m = data.meta || {};
+  if (!['service', 'named'].includes(m.mode)) errs.push('meta.mode must be "service" or "named"');
+  if (!m.place) errs.push('meta.place is required');
+  if (!m.run_date) errs.push('meta.run_date is required');
+  const rivals = (data.businesses || []).filter((b) => b.role === 'rival');
+  if (rivals.length < 2 || rivals.length > 3) errs.push(`need 2 or 3 rival businesses, got ${rivals.length}`);
+  (data.businesses || []).forEach((b, i) => { if (!b.id || !b.name) errs.push(`businesses[${i}] needs id and name`); });
+  (data.signals || []).forEach((s, i) => {
+    const where = `signals[${i}]${s && s.key ? ` (${s.key})` : ''}`;
+    for (const f of ['key', 'group', 'label', 'kind', 'values']) if (s[f] === undefined) errs.push(`${where} is missing ${f}`);
+    if (s.kind !== undefined && !KINDS.includes(s.kind)) errs.push(`${where} has unknown kind "${s.kind}"`);
+    if (s.group !== undefined && !GROUPS.includes(s.group)) errs.push(`${where} has unknown group "${s.group}"`);
+    if (s.effort !== undefined && !EFFORTS.includes(s.effort)) errs.push(`${where} has unknown effort "${s.effort}"`);
+  });
+  return errs;
+}
+
+if (typeof globalThis !== 'undefined') {
+  globalThis.MapsRivalsEngine = { classifySignal, pickRivals, summarize, validateData };
+}
+
+</script>
+<script>
+// Maps Rivals renderer: builds every view from the embedded JSON.
+(function () {
+  const E = globalThis.MapsRivalsEngine;
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ico = (n) => `<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
+  const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+  const num = (v) => (isNum(v) ? (Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en') : String(Math.round(v * 10) / 10)) : '');
+  const GROUPS = [['profile', 'Google Business Profile'], ['site', 'Website'], ['offsite', 'Off-site'], ['social', 'Social and AI']];
+  const TAG = {
+    now: `<span class="tag now">${ico('bolt')}Fix this week</span>`,
+    time: `<span class="tag later">${ico('clock')}Takes time</span>`,
+    skip: `<span class="tag skip">Don't copy</span>`,
+    cant: `<span class="tag skip">Can't change</span>`,
+    lead: `<span class="tag lead">You lead</span>`,
+    partial: `<span class="tag skip">Partly checked</span>`,
+  };
+
+  function plural(w) {
+    if (!w) return 'businesses';
+    if (/[^aeiou]y$/i.test(w)) return w.slice(0, -1) + 'ies';
+    if (/(s|sh|ch|x|z)$/i.test(w)) return w + 'es';
+    return w + 's';
+  }
+  function addDays(iso, n) {
+    const d = new Date(iso + 'T00:00:00Z');
+    if (isNaN(d)) return '';
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  function niceDate(iso) {
+    const d = new Date(iso + 'T00:00:00Z');
+    if (isNaN(d)) return esc(iso);
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  }
+  const initials = (n) => esc(String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase());
+
+  function cell(sig, id) {
+    const d = sig.display && sig.display[id];
+    const v = sig.values ? sig.values[id] : null;
+    if (v === null || v === undefined) {
+      return `<td class="pc${id === 'you' ? ' cy' : ''}" title="${esc(sig.how_to_check || 'Not returned by the data source')}">Not checked</td>`;
+    }
+    const cls = id === 'you' ? ' cy' : '';
+    if (d !== undefined && d !== null && sig.kind !== 'bool') return `<td class="${cls.trim()}">${esc(d)}</td>`;
+    if (sig.kind === 'bool') {
+      const title = d ? ` title="${esc(d)}"` : '';
+      const label = d && (id === 'you' || typeof d === 'string') && !v && /\d/.test(d) ? esc(d) : (v ? ico('yes') : ico('no'));
+      return `<td class="${v ? 'y' : 'n'}${cls}"${title}>${label}</td>`;
+    }
+    return `<td class="${cls.trim()}">${esc(num(v))}${esc(sig.unit || '')}</td>`;
+  }
+
+  function evText(ev) {
+    return esc(ev);
+  }
+
+  function render(data) {
+    const errs = E.validateData(data);
+    if (errs.length) throw new Error('This report has data problems: ' + errs.slice(0, 3).join('; '));
+    const sum = E.summarize(data);
+    const meta = data.meta;
+    const biz = Object.fromEntries(data.businesses.map((b) => [b.id, b]));
+    const rivals = sum.rivalIds.map((id) => biz[id]);
+    const unmatched = (sum.unmatchedIds || []).map((id) => biz[id]);
+    const you = data.businesses.find((b) => b.role === 'you') || null;
+    const bp = !you;
+    const rowsByKey = Object.fromEntries(sum.rows.map((r) => [r.key, r]));
+    const sigs = data.signals;
+    const service = meta.service || 'business';
+    const city = String(meta.place || '').split(',')[0];
+    const nRivals = rivals.length + unmatched.length;
+    const nWord = nRivals === 2 ? 'Two' : 'Three';
+    const flags = sum.rows.filter((r) => r.status === 'flag').length;
+
+    // sidebar
+    $('mr-side-biz').innerHTML = `<div class="nav-h">${bp ? 'Blueprint' : 'Business'}</div>` +
+      (bp ? `<a href="#" class="on" aria-current="page"><span class="av" style="background:#2B3038">${initials(service)}</span>Top 3 ${esc(plural(service))} in ${esc(city)}</a>`
+          : `<a href="#" class="on" aria-current="page"><span class="av" style="background:var(--you)">${initials(you.name)}</span>${esc(you.name)}${isNum(meta.user_reported_position) ? `<span class="rk">#${esc(meta.user_reported_position)}</span>` : ''}</a>`);
+    const next = addDays(meta.run_date, 28);
+    $('mr-side-runs').innerHTML = `<div class="nav-h">Runs</div>` +
+      (meta.previous ? `<div class="run"><i class="dt" style="background:var(--ink-3)"></i><div><b>${niceDate(meta.previous.run_date)}</b>Previous run</div></div>` : '') +
+      `<div class="run"><i class="dt" style="background:var(--ink)"></i><div><b>${niceDate(meta.run_date)}</b>${meta.previous ? 'This run' : 'Baseline'}</div></div>` +
+      (next ? `<div class="run"><i class="dt" style="border:1.5px solid var(--ink-3)"></i><div><b>${niceDate(next)}</b>Suggested rerun</div></div>` : '');
+
+    // top bar
+    const term = meta.keyword || (meta.mode === 'named' ? `${nRivals} named competitors` : `${service} ${city}`.trim());
+    $('mr-top').innerHTML = `<div class="crumb">Maps Rivals <span aria-hidden="true">/</span> <b>${esc(bp ? 'Blueprint' : you.name)}</b></div>` +
+      `<span class="chip">${ico('search')}<b>${esc(term)}</b></span>` +
+      (meta.search_point && meta.search_point.label ? `<span class="chip">${ico('pinI')}From ${esc(meta.search_point.label)}</span>` : '') +
+      `<span class="chip">${ico('cal')}${niceDate(meta.run_date)}</span><span class="spacer"></span>` +
+      `<button class="btn" type="button" onclick="window.print()">${ico('dl')}Save as PDF</button>` +
+      (next ? `<span class="chip next">Next check <b>${niceDate(next)}</b></span>` : '');
+
+    // head
+    const youInPack = !!(you && isNum(you.position) && you.position <= 3);
+    const pos = youInPack ? you.position : (isNum(meta.user_reported_position) ? meta.user_reported_position : null);
+    const h1 = bp ? `What the top ${nRivals} ${esc(plural(service))} in ${esc(city)} all have`
+                  : youInPack ? `You're #${esc(pos)} in the map pack. Here's what the others share.`
+                  : meta.mode === 'named' ? `${nWord} ${esc(plural(service))} you want to outrank. Here's what they share.`
+                  : `${nWord} ${esc(plural(service))} outrank you. Here's what they share.`;
+    const lede = bp
+      ? `We compared the top ${nRivals} on Google Maps across profile, website, links, reviews and AI answers. ${sum.gaps} things showed up in all of them.`
+      : sum.gaps
+        ? `We compared the top ${nRivals} on Google Maps with ${esc(you.name)} across profile, website, links, reviews and AI answers. ${sum.gaps} gap${sum.gaps === 1 ? '' : 's'} showed up in all ${nRivals === 2 ? 'both' : 'three'}.`
+        : `No gaps showed up in all ${nRivals === 2 ? 'both' : 'three'}. Check where you lead and the partly checked rows.`;
+    $('mr-head').innerHTML = `<div><h1>${h1}</h1><p>${lede}</p></div>` +
+      (pos !== null ? `<div class="delta"><div class="rankbig"><span class="n">#${esc(pos)}</span><span class="of">${youInPack ? 'in the map pack' : 'on Maps today'}${meta.previous && isNum(meta.previous.user_reported_position) ? `, was #${esc(meta.previous.user_reported_position)}` : ''}</span></div></div>` : '');
+
+    // notes
+    const notes = [...(meta.notes || [])];
+    unmatched.forEach((b) => notes.push(`${b.name} could not be matched to a business listing near ${city}, so it is left out of the comparison. Check the name, or whether Google is showing a business from another area.`));
+    if (nRivals < 3 && !youInPack && !notes.some((n) => /Only \d/.test(n))) notes.push(`Only ${nRivals} businesses showed in the map pack, so "shared" means all ${nRivals}.`);
+    $('mr-notes').innerHTML = (meta.sample || notes.length)
+      ? `<div class="notes">${meta.sample ? `<div class="sample">${ico('info')}Sample data. Run the skill to fill this with a real search.</div>` : ''}${notes.map((n) => `<div>${ico('info')}${esc(n)}</div>`).join('')}</div>` : '';
+
+    // tabs
+    const hasMap = data.businesses.some((b) => isNum(b.lat) && isNum(b.lng)) || (data.suburbs || []).length;
+    $('mr-tabs').innerHTML = [['ov', 'Overview', ''], ['cmp', 'Compare', sigs.length], ['plan', 'Action plan', sum.actions.length + flags], ...(hasMap ? [['map', 'Map', '']] : [])]
+      .map(([v, l, c], i) => `<button class="tab" role="tab" type="button" aria-selected="${i === 0}" data-v="${v}">${l}${c !== '' ? ` <span class="count">${c}</span>` : ''}</button>`).join('');
+
+    renderOverview(data, sum, rivals, you, sigs, rowsByKey, pos, flags, unmatched);
+    renderCompare(sigs, rivals, you, rowsByKey);
+    renderPlan(data, sum, rivals, you, rowsByKey);
+    if (hasMap) renderMap(data, rivals, you); else $('map').remove();
+    wire();
+  }
+
+  function posLabel(b) { return isNum(b.position) ? String(b.position) : String.fromCharCode(64 + (parseInt(String(b.id).replace(/\D/g, ''), 10) || 1)); }
+  function pinHtml(b, isYou, pos) {
+    return `<span class="pin${isYou ? ' you' : ''}${isYou && !isNum(pos) ? ' word' : ''}"><span>${esc(isYou ? (isNum(pos) ? pos : 'You') : posLabel(b))}</span></span>`;
+  }
+  function stars(b) {
+    return isNum(b.rating) ? `<span class="stars">${ico('star')}${esc(b.rating.toFixed(1))} <small>(${esc(num(b.reviews))})</small></span>` : `<span class="stars"><small>No rating</small></span>`;
+  }
+  function bizRow(b, isYou, pos) {
+    const where = [b.area, isNum(b.distance_km) ? `${num(b.distance_km)} km` : ''].filter(Boolean).join(', ');
+    return `<div class="biz"><b>${esc(b.name)}</b><span>${esc(b.matched === false ? 'Could not match this listing' : where)}</span></div>`;
+  }
+
+  function renderOverview(data, sum, rivals, you, sigs, rowsByKey, pos, flags, unmatched) {
+    const bp = !you;
+    const youInPack = you && isNum(you.position) && you.position <= 3;
+    let ladder = [...rivals, ...unmatched].sort((a, b) => (a.position ?? 9) - (b.position ?? 9)).map((b) => `<li>${pinHtml(b)}${bizRow(b)}${stars(b)}</li>`).join('');
+    if (you) {
+      const between = isNum(pos) && pos > 4 ? `${pos - 4} businesses between` : (youInPack ? 'You are in the map pack' : 'Not in the top 3');
+      ladder += `<li style="display:block;padding:0"><span class="gapline">${esc(between)}</span></li><li class="you" style="margin-bottom:-18px">${pinHtml(you, true, pos)}${bizRow(you)}${stars(you)}</li>`;
+    }
+    const be = sum.byEffort;
+    const split = (be.now + be.time + flags)
+      ? `<div class="split" aria-hidden="true">${be.now ? `<i style="flex:${be.now};background:var(--now)"></i>` : ''}${be.time ? `<i style="flex:${be.time};background:#D99A3A"></i>` : ''}${flags ? `<i style="flex:${flags};background:#B9BCC2"></i>` : ''}</div>` : '';
+    const actions = sum.actions.slice(0, 5);
+    const sigBy = Object.fromEntries(sigs.map((s) => [s.key, s]));
+    const timeTag = (a) => a.effort === 'now'
+      ? `<span class="tag now">${ico('bolt')}${a.minutes ? (a.minutes >= 60 ? `${num(a.minutes / 60)} hour${a.minutes === 60 ? '' : 's'}` : `${a.minutes} min`) : 'This week'}</span>`
+      : `<span class="tag later">${ico('clock')}Ongoing</span>`;
+    const actHtml = actions.length ? actions.map((a) => {
+      const s = sigBy[a.key];
+      const hasAct = s.action && s.action.title;
+      const detail = bp && !hasAct ? `All of them: ${Object.values(a.evidence).map(evText).join(', ')}` : esc(a.detail);
+      const title = bp && !hasAct ? `Have this: ${esc(s.label)}` : esc(a.title);
+      return `<li><input type="checkbox" class="cb" aria-label="Mark done"><div><b>${title}</b>${detail ? `<p>${detail}</p>` : ''}</div>${timeTag(a)}</li>`;
+    }).join('') : `<li><div class="empty">Nothing all ${rivals.length} share that you lack. See Compare for partly checked rows.</div></li>`;
+
+    // numbers that differ most
+    const numRows = sigs.filter((s) => s.kind === 'number' && s.effort !== 'cant' && s.effort !== 'skip').map((s) => {
+      const r = rowsByKey[s.key];
+      const rv = rivals.map((b) => s.values[b.id]);
+      if (rv.some((v) => !isNum(v))) return null;
+      if (bp) return r.status === 'shared' && s.direction !== 'lower' ? { s, score: Math.max(...rv) / Math.max(Math.min(...rv), 1) } : null;
+      const y = s.values.you;
+      if (!isNum(y) || s.direction === 'lower') return null;
+      if (r.status === 'gap') return { s, score: Math.min(...rv) / Math.max(y, 0.5) + 100 };
+      if (r.status === 'lead') return { s, score: y / Math.max(Math.max(...rv), 0.5), lead: true };
+      return null;
+    }).filter(Boolean).sort((a, b) => b.score - a.score);
+    const picks = [...numRows.filter((x) => !x.lead).slice(0, 3), ...numRows.filter((x) => x.lead).slice(0, 1)];
+    const ids = [...rivals.map((b) => b.id), ...(you ? ['you'] : [])];
+    const metric = ({ s, lead }) => {
+      const max = Math.max(...ids.map((id) => s.values[id]).filter(isNum), 1);
+      return `<div class="metric"><h3>${esc(s.label)}</h3>` + ids.map((id) => {
+        const v = s.values[id];
+        const w = isNum(v) ? Math.max(1, Math.round((v / max) * 100)) : 0;
+        const rb = biz(rivals, id); const lab = id === 'you' ? 'You' : (isNum(rb.position) ? `#${esc(rb.position)}` : esc(posLabel(rb)));
+        return `<div class="mb${id === 'you' ? ' you' : ''}${id === 'you' && lead ? ' lead' : ''}"><span>${lab}</span><div class="tr"><div class="f" style="width:${w}%"></div></div><b>${esc(num(v))}</b></div>`;
+      }).join('') + (lead ? `<div class="verdict">${TAG.lead}</div>` : '') + `</div>`;
+    };
+
+    $('ov').innerHTML = `<div class="grid-ov"><div class="stack">
+      <div class="panel" style="overflow:hidden"><div class="ph"><h2>${bp ? 'The top 3' : 'Where you stand'}</h2><span class="sub">Map pack</span></div><div class="pb"><ol class="ladder">${ladder}</ol></div></div>
+      <div class="panel"><div class="ph"><h2>${bp ? `${sum.gaps} things all of them have` : `${sum.gaps} shared gap${sum.gaps === 1 ? '' : 's'}`}</h2><span class="sub">Things all ${rivals.length === 2 ? 'both' : 'three'} have</span></div><div class="pb">${split}
+        <div class="keyrow">${bp ? `<span><b>${sum.gaps}</b> to match</span>` : `<span><i class="sq" style="background:var(--now)"></i><b>${be.now}</b> fix this week</span><span><i class="sq" style="background:#D99A3A"></i><b>${be.time}</b> take months</span>`}${flags ? `<span><i class="sq" style="background:#B9BCC2"></i><b>${flags}</b> don't copy</span>` : ''}${sum.leads.length ? `<span><b>${sum.leads.length}</b> where you lead</span>` : ''}</div></div></div>
+    </div>
+    <div class="panel"><div class="ph"><h2>${bp ? 'What you need to compete' : 'Do these first'}</h2><span class="sub">Ordered by effort and impact</span></div><div class="pb"><ul class="act">${actHtml}</ul></div></div></div>
+    ${picks.length ? `<div class="panel" style="margin-top:16px"><div class="ph"><h2>The numbers that differ most</h2><span class="sub">${bp ? 'Across the top 3' : 'Top 3 against you'}</span></div><div class="mgrid" style="margin-top:6px">${picks.map(metric).join('')}</div></div>` : ''}
+    <p class="note">${ico('info')}These are things the top 3 have in common, not a confirmed Google formula. Distance from the searcher matters too, and you can't change it.</p>`;
+  }
+  function biz(rivals, id) { return rivals.find((b) => b.id === id) || {}; }
+
+  function statusTag(s, r) {
+    if (r.status === 'gap' || r.status === 'shared') return TAG[s.effort] || '';
+    if (r.status === 'lead') return TAG.lead;
+    if (r.status === 'flag') return TAG.skip;
+    if (r.status === 'partial') return TAG.partial;
+    if (s.effort === 'cant') return TAG.cant;
+    return '';
+  }
+
+  function renderCompare(sigs, rivals, you, rowsByKey) {
+    const ids = [...rivals.map((b) => b.id), ...(you ? ['you'] : [])];
+    const head = `<tr><th style="width:32%">Signal</th>${rivals.map((b) => `<th><div class="hb">${pinHtml(b)}<b>${esc(b.name)}</b></div></th>`).join('')}${you ? `<th class="cy"><div class="hb">${pinHtml(you, true, null)}<b>You</b></div></th>` : ''}<th>Effort</th></tr>`;
+    let body = '';
+    for (const [g, gl] of GROUPS) {
+      const rows = sigs.filter((s) => s.group === g);
+      if (!rows.length) continue;
+      body += `<tr class="grp" data-g="${g}"><td colspan="${ids.length + 2}">${gl}</td></tr>`;
+      body += rows.map((s) => {
+        const r = rowsByKey[s.key];
+        const shared = r.status === 'gap' || r.status === 'shared';
+        return `<tr class="${shared ? 'shared' : ''}" data-g="${g}" data-shared="${shared ? 1 : 0}"><td><span class="lbl">${esc(s.label)}</span></td>${ids.map((id) => cell(s, id)).join('')}<td>${statusTag(s, r)}</td></tr>`;
+      }).join('');
+    }
+    $('cmp').innerHTML = `<div class="toolbar"><div class="seg" role="group" aria-label="Filter by area"><button type="button" aria-pressed="true" data-f="all">All</button>${GROUPS.filter(([g]) => sigs.some((s) => s.group === g)).map(([g, gl]) => `<button type="button" aria-pressed="false" data-f="${g}">${gl.replace('Google Business ', '')}</button>`).join('')}</div>
+      <label class="toggle"><input type="checkbox" id="onlyShared"><span class="sw"></span>${you ? `Only gaps all ${rivals.length === 2 ? 'both' : 'three'} share` : 'Only things all of them have'}</label></div>
+      <div class="panel tw"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>
+      <p class="note">${ico('info')}Rows with a yellow edge are things all the top ${rivals.length} have${you ? ' and you don\'t' : ''}. Something only one of them does is probably that business's quirk, so it isn't flagged. Hover "Not checked" to see how to check it by hand.</p>`;
+  }
+
+  function renderPlan(data, sum, rivals, you, rowsByKey) {
+    const card = (a, check) => `<div class="card">${check ? '<input type="checkbox" class="cb" aria-label="Mark done">' : ''}<div><b>${esc(a.title)}</b>${a.detail ? `<p>${esc(a.detail)}</p>` : ''}${a.evidence ? `<div class="ev">${Object.entries(a.evidence).map(([id, v]) => `<span class="${id === 'you' ? 'u' : ''}">${id === 'you' ? 'You' : (isNum(biz(rivals, id).position) ? '#' + esc(biz(rivals, id).position) : esc(posLabel(biz(rivals, id))))} ${evText(v)}</span>`).join('')}</div>` : ''}</div></div>`;
+    const now = sum.actions.filter((a) => a.effort === 'now');
+    const later = sum.actions.filter((a) => a.effort === 'time');
+    const skips = data.signals.filter((s) => { const r = rowsByKey[s.key]; return r.status === 'flag' || (s.effort === 'cant' && r.status === 'info'); })
+      .map((s) => ({ title: (s.action && s.action.title) || s.label, detail: (s.action && s.action.detail) || (s.effort === 'cant' ? 'A real difference, but not one you can close.' : 'Against Google\'s guidelines.') }));
+    const col = (cls, tag, list, check) => `<div class="col ${cls}"><h2>${tag}<span class="count">${list.length}</span></h2>${list.length ? list.map((a) => card(a, check)).join('') : '<div class="empty">Nothing here.</div>'}</div>`;
+    $('plan').innerHTML = `<div class="kan">${col('', TAG.now.replace('Fix this week', 'This week'), now, true)}${col('', TAG.time.replace('Takes time', 'Next 90 days'), later, true)}${col('skipcol', TAG.skip, skips, false)}</div>`;
+  }
+
+  function renderMap(data, rivals, you) {
+    const meta = data.meta;
+    const prevBy = Object.fromEntries(((meta.previous && meta.previous.suburbs) || []).map((p) => [String(p.name).toLowerCase(), p.in_pack]));
+    const subs = (data.suburbs || []).map((s) => (s.previous === null || s.previous === undefined) && prevBy[String(s.name).toLowerCase()] !== undefined ? { ...s, previous: prevBy[String(s.name).toLowerCase()] } : s);
+    const pts = [...data.businesses.filter((b) => isNum(b.lat) && isNum(b.lng)), ...subs.filter((s) => isNum(s.lat) && isNum(s.lng))];
+    if (meta.search_point && isNum(meta.search_point.lat)) pts.push(meta.search_point);
+    const W = 640, H = 420, P = 48;
+    const lat0 = pts.reduce((a, p) => a + p.lat, 0) / pts.length;
+    const kx = Math.cos((lat0 * Math.PI) / 180);
+    const xs = pts.map((p) => p.lng * kx), ys = pts.map((p) => -p.lat);
+    const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+    const sc = Math.min((W - 2 * P) / Math.max(maxX - minX, 1e-6), (H - 2 * P) / Math.max(maxY - minY, 1e-6));
+    const ox = (W - (maxX - minX) * sc) / 2, oy = (H - (maxY - minY) * sc) / 2;
+    const pr = (p) => [ox + (p.lng * kx - minX) * sc, oy + (-p.lat - minY) * sc];
+    const col = (v) => (v === true ? '#1F7146' : v === false ? '#B5302A' : '#9AA0A8');
+    let g = `<rect width="${W}" height="${H}" fill="#ECEEE9"/>`;
+    for (let x = 0; x <= W; x += 40) g += `<path d="M${x} 0V${H}" stroke="#E2E5DF" stroke-width="1"/>`;
+    for (let y = 0; y <= H; y += 40) g += `<path d="M0 ${y}H${W}" stroke="#E2E5DF" stroke-width="1"/>`;
+    for (const s of subs) {
+      if (!isNum(s.lat)) continue;
+      const [x, y] = pr(s);
+      if (s.previous !== null && s.previous !== undefined) g += `<circle cx="${x}" cy="${y}" r="17" class="prev-ring" stroke="${col(s.previous)}" stroke-width="2"/>`;
+      g += `<circle cx="${x}" cy="${y}" r="11" fill="${col(s.in_pack)}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y + 26}" text-anchor="middle" font-size="11" fill="#4B5059">${esc(s.name)}</text>`;
+    }
+    if (meta.search_point && isNum(meta.search_point.lat)) {
+      const [x, y] = pr(meta.search_point);
+      g += `<g transform="translate(${x} ${y})"><circle r="6" fill="#121417"/><circle r="12" fill="none" stroke="#121417" stroke-width="1.5" stroke-dasharray="3 3"/></g>`;
+    }
+    const pin = (b, label, fill) => { const [x, y] = pr(b); const big = String(label).length > 1; return `<g transform="translate(${x} ${y - (big ? 8 : 0)})"><path d="${big ? 'M0 0 C-16 -16 -17 -34 0 -34 S16 -16 0 0z' : 'M0 0 C-12 -14 -12 -30 0 -30 S12 -14 0 0z'}" fill="${fill}" stroke="#fff" stroke-width="1.5"/><text y="${big ? -17 : -15}" text-anchor="middle" font-size="${big ? 10 : 12}" font-weight="600" fill="#fff">${esc(label)}</text></g>`; };
+    for (const b of rivals) if (isNum(b.lat)) g += pin(b, posLabel(b), '#121417');
+    if (you && isNum(you.lat)) g += pin(you, 'You', '#B5302A');
+
+    const inPack = subs.filter((s) => s.in_pack === true).length;
+    const prevIn = subs.filter((s) => s.previous === true).length;
+    const hasPrev = subs.some((s) => s.previous !== null && s.previous !== undefined);
+    const rd = rivals.map((b) => b.distance_km).filter(isNum);
+    const distNote = you && isNum(you.distance_km) && rd.length
+      ? `You're ${num(you.distance_km)} km from the search point. The top ${rivals.length} are ${num(Math.min(...rd))} to ${num(Math.max(...rd))} km away. Distance can't be changed, so put your effort into the shared gaps.`
+      : 'Distance from the searcher matters on Maps and can\'t be changed. Focus on the shared gaps.';
+    const legend = subs.length ? `<div class="legend"><span><i class="dk" style="background:#1F7146"></i>In the top 3</span><span><i class="dk" style="background:#B5302A"></i>Not in the top 3</span><span><i class="dk" style="background:#9AA0A8"></i>Not checked</span></div>` : '';
+    $('map').innerHTML = `<div class="mapwrap"><div class="panel map"><div class="ph" style="padding-bottom:12px"><h2>${subs.length ? 'Your map pack spots by suburb' : 'Where the top 3 sit'}</h2>${legend}</div>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Simplified map of the businesses${subs.length ? ' and nearby suburbs' : ''}" font-family="Onest,sans-serif">${g}</svg></div>
+      <div class="stack">${subs.length ? `<div class="panel"><div class="ph"><h2>${niceDate(meta.run_date)}</h2><span class="sub">${hasPrev ? 'Compared with last run' : 'Baseline'}</span></div>
+        <div class="stat3" style="margin-top:14px"><div><b style="color:#1F7146">${inPack}</b><span>of ${subs.length} suburbs in the top 3</span></div><div><b>${hasPrev ? prevIn : 'None'}</b><span>${hasPrev ? 'last run' : 'earlier run yet'}</span></div><div><b>${subs.filter((s) => s.in_pack === null).length}</b><span>not checked</span></div></div>
+        <div class="pb"><ul class="suburb-list">${subs.map((s) => `<li>${esc(s.name)}<span class="tag ${s.in_pack === true ? 'now' : s.in_pack === false ? 'skip' : 'skip'}">${s.in_pack === true ? 'In the top 3' : s.in_pack === false ? 'Not in the top 3' : 'Not checked'}</span></li>`).join('')}</ul></div></div>`
+        : `<div class="panel"><div class="ph"><h2>Rank by suburb</h2></div><div class="pb" style="color:var(--ink-2)">Add your business to the run to see where you show in the top 3 across nearby suburbs.</div></div>`}
+        <div class="panel"><div class="ph"><h2>Why distance isn't the whole story</h2></div><div class="pb" style="color:var(--ink-2)">${esc(distNote)}</div></div></div></div>`;
+  }
+
+  function wire() {
+    const tabs = [...document.querySelectorAll('.tab')];
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+      document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === t.dataset.v));
+    }));
+    document.querySelectorAll('.cb').forEach((c) => c.addEventListener('change', () => { const row = c.closest('li,.card'); if (row) row.classList.toggle('done', c.checked); }));
+    let f = 'all';
+    const only = $('onlyShared');
+    const apply = () => document.querySelectorAll('#cmp tbody tr').forEach((r) => {
+      const okG = f === 'all' || r.dataset.g === f;
+      const okS = !only.checked || r.dataset.shared === '1' || r.classList.contains('grp');
+      r.classList.toggle('hide', !(okG && okS));
+    });
+    document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      f = b.dataset.f; apply();
+    }));
+    if (only) only.addEventListener('change', apply);
+    const h = (location.hash || '').replace(/^#(tab=)?/, '');
+    const t0 = tabs.find((t) => t.dataset.v === h);
+    if (t0) t0.click();
+  }
+
+  try {
+    const raw = document.getElementById('mr-data').textContent;
+    render(JSON.parse(raw));
+    document.body.setAttribute('data-mr-ok', '1');
+  } catch (e) {
+    document.getElementById('mr-head').innerHTML = `<div><h1>This report could not be drawn</h1><p>${esc(e.message)}</p></div>`;
+    document.body.setAttribute('data-mr-ok', '0');
+  }
+})();
+
+</script>
+</body>
+</html>

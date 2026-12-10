@@ -1,0 +1,303 @@
+<!-- Chapter board (reusable): mount it with data-variable-values='{"step":N}'.
+     Cards before N sit in Done, card N lights and moves to Now, the rest wait dim.
+     step 6 = all five cards in Done. Safe to mount more than once: give each host its own
+     data-composition-id (for example "board", "a01-board") and the same data-composition-src. -->
+<html data-composition-variables='[{"id":"step","type":"number","label":"Current step (1 to 5, 6 = all done)","default":1,"min":1,"max":6,"step":1}]'>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+        }
+        #bd-eye {
+          left: 80px;
+          top: 72px;
+        }
+        #bd-top {
+          left: 80px;
+          top: 116px;
+          display: flex;
+          align-items: center;
+          gap: 26px;
+          font-size: 96px;
+        }
+        #bd-top img {
+          width: 84px;
+          height: 84px;
+          padding: 11px;
+          border-radius: 14px;
+          background: #f2f7ff;
+        }
+        .bd-col {
+          position: absolute;
+          top: 244px;
+          height: 760px;
+          border-radius: 26px;
+          background: rgba(13, 21, 48, 0.6);
+          border: 1px solid rgba(140, 170, 230, 0.14);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 40px 100px -30px rgba(0, 0, 0, 0.8);
+        }
+        .bd-h {
+          position: absolute;
+          top: 26px;
+          left: 30px;
+          font-size: 46px;
+          line-height: 1.1;
+          letter-spacing: -0.02em;
+          display: flex;
+          align-items: center;
+          gap: 16px;
+        }
+        .bd-h i {
+          width: 16px;
+          height: 16px;
+          border-radius: 50%;
+          background: #47598a;
+        }
+        .bd-card {
+          position: absolute;
+          left: 98px;
+          width: 764px;
+          height: 114px;
+          border-radius: 18px;
+          background: #121c3a;
+          display: flex;
+          align-items: center;
+          gap: 20px;
+          padding: 0 14px 0 18px;
+          font-size: 44px;
+          letter-spacing: -0.03em;
+          white-space: nowrap;
+        }
+        .bd-card i,
+        .bd-done i {
+          width: 72px;
+          height: 72px;
+          font-size: 38px;
+        }
+        .bd-ghost {
+          position: absolute;
+          left: 98px;
+          width: 764px;
+          height: 114px;
+          border-radius: 18px;
+          border: 1.5px dashed rgba(140, 170, 230, 0.2);
+        }
+        /* the one lit element: cyan hairline + soft glow */
+        #bd-now {
+          --edge: 1;
+          --lit: 1;
+          left: 930px;
+          top: 348px;
+          width: 562px;
+          height: 634px;
+          border-radius: 22px;
+          background: linear-gradient(180deg, #14204a 0%, #0f1834 100%);
+        }
+        #bd-now i {
+          position: absolute;
+          left: 44px;
+          top: 44px;
+          width: 128px;
+          height: 128px;
+          font-size: 80px;
+        }
+        #bd-now b {
+          position: absolute;
+          left: 44px;
+          right: 26px;
+          top: 208px;
+          font-family: "Montserrat", sans-serif;
+          font-weight: 900;
+          font-size: 78px;
+          line-height: 1.04;
+          letter-spacing: -0.025em;
+        }
+        /* progress: one bar per step, filled up to the current one */
+        #bd-pips {
+          position: absolute;
+          left: 44px;
+          right: 44px;
+          bottom: 46px;
+          height: 10px;
+          display: flex;
+          gap: 12px;
+        }
+        #bd-pips span {
+          flex: 1;
+          border-radius: 5px;
+          background: #22345f;
+        }
+        #bd-pips span.on {
+          background: linear-gradient(100deg, #34d6f7 0%, #2e7bff 100%);
+        }
+        .bd-done {
+          position: absolute;
+          left: 1562px;
+          width: 258px;
+          height: 114px;
+          border-radius: 18px;
+          background: #121c3a;
+          border: 1px solid rgba(140, 170, 230, 0.24);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          padding: 0 18px;
+        }
+        .bd-done i {
+          color: #042414;
+        }
+        .bd-dslot {
+          position: absolute;
+          left: 1562px;
+          width: 258px;
+          height: 114px;
+          border-radius: 18px;
+          border: 1.5px dashed rgba(140, 170, 230, 0.2);
+        }
+        #bd-nowg {
+          left: 930px;
+          top: 348px;
+          width: 562px;
+          height: 634px;
+          border-radius: 22px;
+          border: 1.5px dashed rgba(140, 170, 230, 0.3);
+        }
+        #bd-nowg u {
+          position: absolute;
+          left: 44px;
+          top: 44px;
+          width: 128px;
+          height: 128px;
+          border-radius: 14px;
+          background: #131e40;
+        }
+        #bd-nowg s {
+          position: absolute;
+          left: 44px;
+          height: 34px;
+          border-radius: 17px;
+          background: #131e40;
+        }
+        .bd-done svg {
+          stroke-width: 3;
+        }
+      </style>
+      <div id="root" data-composition-id="board" data-width="1920" data-height="1080">
+        <div class="k-canvas">
+          <div id="bd-eye" class="k-abs k-eyebrow">Step 1 of 5</div>
+          <div id="bd-top" class="k-abs k-title"><img src="assets/logos/notion.svg" alt="" /><span><span class="k-grad">5</span> steps</span></div>
+          <div class="bd-col" style="left: 80px; width: 800px"><div class="bd-h k-ui k-grey"><i></i>Steps</div></div>
+          <div class="bd-col" style="left: 908px; width: 606px"><div class="bd-h k-ui" id="bd-nowh"><i style="background: linear-gradient(140deg,#34d6f7,#2e7bff)"></i>Now</div></div>
+          <div class="bd-col" style="left: 1542px; width: 298px"><div class="bd-h k-ui k-grey"><i style="background: #1fe885"></i>Done</div></div>
+
+          <div class="bd-ghost" data-i="1" style="top: 348px"></div>
+          <div class="bd-ghost" data-i="2" style="top: 478px"></div>
+          <div class="bd-ghost" data-i="3" style="top: 608px"></div>
+          <div class="bd-ghost" data-i="4" style="top: 738px"></div>
+          <div class="bd-ghost" data-i="5" style="top: 868px"></div>
+
+          <div class="bd-card k-ui k-lit" data-i="1" style="top: 348px"><i class="k-tile">1</i><span>Show it your whole business</span></div>
+          <div class="bd-card k-ui k-lit" data-i="2" style="top: 478px"><i class="k-tile">2</i><span>One goal, three priorities</span></div>
+          <div class="bd-card k-ui k-lit" data-i="3" style="top: 608px"><i class="k-tile">3</i><span>Put it on a board</span></div>
+          <div class="bd-card k-ui k-lit" data-i="4" style="top: 738px"><i class="k-tile">4</i><span>Tell it to say no</span></div>
+          <div class="bd-card k-ui k-lit" data-i="5" style="top: 868px"><i class="k-tile">5</i><span>Weekends are free</span></div>
+
+          <div class="bd-dslot" style="top: 348px"></div>
+          <div class="bd-dslot" style="top: 478px"></div>
+          <div class="bd-dslot" style="top: 608px"></div>
+          <div class="bd-dslot" style="top: 738px"></div>
+          <div class="bd-dslot" style="top: 868px"></div>
+          <div id="bd-nowg" class="k-abs"><u></u><s style="top: 226px; width: 400px"></s><s style="top: 306px; width: 310px"></s><s style="top: 386px; width: 360px"></s></div>
+
+          <div class="bd-done" data-i="1" style="top: 348px"><i class="k-tile green on"><svg class="k-ic" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg></i><span class="k-skel" style="width: 122px"></span></div>
+          <div class="bd-done" data-i="2" style="top: 478px"><i class="k-tile green on"><svg class="k-ic" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg></i><span class="k-skel" style="width: 100px"></span></div>
+          <div class="bd-done" data-i="3" style="top: 608px"><i class="k-tile green on"><svg class="k-ic" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg></i><span class="k-skel" style="width: 129px"></span></div>
+          <div class="bd-done" data-i="4" style="top: 738px"><i class="k-tile green on"><svg class="k-ic" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg></i><span class="k-skel" style="width: 108px"></span></div>
+          <div class="bd-done" data-i="5" style="top: 868px"><i class="k-tile green on"><svg class="k-ic" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg></i><span class="k-skel" style="width: 118px"></span></div>
+
+          <div id="bd-now" class="k-abs k-lit"><i id="bd-nown" class="k-tile on">1</i><b id="bd-nowt">Show it your whole business</b><div id="bd-pips"><span></span><span></span><span></span><span></span><span></span></div></div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          // this mount: the first board on the page that has not been wired yet
+          const fresh = Array.from(document.querySelectorAll("#bd-now")).find((n) => !n.__bdInit);
+          if (!fresh) return;
+          fresh.__bdInit = true;
+          const inner = fresh.closest('[data-composition-id]');
+          const host = inner.closest("[data-variable-values]") || inner;
+          const root = inner;
+          const cid = inner.getAttribute("data-composition-id") || "board";
+          const $ = (s) => root.querySelector(s);
+          const $$ = (s) => Array.from(root.querySelectorAll(s));
+          let vars = {};
+          try {
+            vars = JSON.parse(host.getAttribute("data-variable-values") || "{}");
+          } catch (e) {}
+          if (vars.step == null) {
+            vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+          }
+          const step = Math.max(1, Math.min(6, Number(vars.step) || 1));
+          const tl = gsap.timeline({ paused: true });
+          const TITLES = [
+            "Show it your whole business",
+            "One goal, three priorities",
+            "Put it on a board",
+            "Tell it to say no",
+            "Weekends are free",
+          ];
+          const cards = $$(".bd-card");
+          const done = $$(".bd-done");
+          const ghosts = $$(".bd-ghost");
+          // static state for this step: earlier cards already sit in Done
+          cards.forEach((c) => {
+            if (Number(c.dataset.i) < step) gsap.set(c, { opacity: 0 });
+          });
+          done.forEach((d) => gsap.set(d, { opacity: Number(d.dataset.i) < step ? 1 : 0 }));
+          ghosts.forEach((g) => gsap.set(g, { opacity: Number(g.dataset.i) < step ? 1 : 0 }));
+          gsap.set($("#bd-now"), { opacity: 0 });
+          tl.fromTo(
+            cards.filter((c) => Number(c.dataset.i) >= step),
+            { opacity: 0.35 },
+            { opacity: 0.35, duration: 0.01 },
+            0,
+          );
+          tl.fromTo($("#bd-nowh"), { opacity: 0.4 }, { opacity: 0.4, duration: 0.01 }, 0);
+
+          $("#bd-eye").textContent = step <= 5 ? "Step " + step + " of 5" : "5 of 5 done";
+          $$("#bd-pips span").forEach((p, i) => p.classList.toggle("on", i < step));
+          if (step <= 5) {
+            $("#bd-nown").textContent = String(step);
+            $("#bd-nowt").textContent = TITLES[step - 1];
+            // the current card sharpens from dim and lights coral, then moves to Now
+            const cur = cards[step - 1];
+            const T_LIGHT = 0.12;
+            const T_MOVE = 1.0;
+            tl.to(cur, { opacity: 1, "--edge": 1, "--lit": 1, duration: 0.3, ease: "power3.out" }, T_LIGHT);
+            tl.fromTo(cur, { filter: "blur(3px)" }, { filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, T_LIGHT);
+            tl.to(cur.querySelector("i"), { "--on": 1, duration: 0.3, ease: "power3.out" }, T_LIGHT);
+            tl.to($("#bd-nowh"), { opacity: 1, duration: 0.3 }, T_LIGHT);
+            tl.to($("#bd-nowg"), { borderColor: "rgba(52,214,247,0.6)", duration: 0.3, ease: "power3.out" }, T_LIGHT);
+            tl.to(cur, { opacity: 0, x: 60, duration: 0.2, ease: "power2.in" }, T_MOVE);
+            tl.fromTo(ghosts[step - 1], { opacity: 0 }, { opacity: 1, duration: 0.2 }, T_MOVE + 0.1);
+            tl.to($("#bd-nowg"), { opacity: 0, duration: 0.2 }, T_MOVE + 0.12);
+            tl.fromTo(
+              $("#bd-now"),
+              { opacity: 0, x: -50 },
+              { opacity: 1, x: 0, duration: 0.4, ease: KIT.EASE },
+              T_MOVE + 0.12,
+            );
+          } else {
+            // all done: the five ticks land one after another
+            tl.fromTo(done, { opacity: 0.3 }, { opacity: 1, duration: 0.25, ease: "power3.out", stagger: 0.12 }, 0.12);
+          }
+
+          window.__timelines[cid] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "_note": "Default tokens of templates/default/kit.css. Copy to brand.json, change the values, then update the :root block in your project's kit.css to match.",
+  "colors": {
+    "hero": "#458DFF",
+    "label": "#2E5EAA",
+    "soft": "#7FB1FF",
+    "pale_row": "#E6F0FF",
+    "wash": "#F5F8FD",
+    "line": "#DBE4F2",
+    "border": "#D7E2F2",
+    "muted": "#7D90B0",
+    "body": "#4F6386",
+    "ink": "#0B1A33",
+    "dark_ground": "#102A57",
+    "dark_ground_deep": "#091731"
+  },
+  "fonts": {
+    "title": "your title font, bold 700 (falls back to Helvetica / Arial)",
+    "body": "your title font, light 300",
+    "mono": "JetBrains Mono"
+  },
+  "brand_bug_text": ""
+}

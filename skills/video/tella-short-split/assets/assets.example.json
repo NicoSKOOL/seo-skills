@@ -1,0 +1,6 @@
+{
+ "_readme": "Copy to assets.json. Upload mat_green.jpg (1080x1920) and cursor.png (90x130) to your Tella once with create_source (kind image) and paste the sourceIds here.",
+ "matSourceId": "",
+ "cursorSourceId": "",
+ "notes": "mat_green.jpg is the clip background (update_clip background type image). cursor.png is 90x130, placed at 40x58."
+}

@@ -1,0 +1,38 @@
+{
+  "_comment": "Copy to runs/<slug>/config.json and fill in. Claude writes this in step 1.",
+
+  "slug": "plumbing-austin",
+  "niche": "plumbing",
+  "location_name": "Austin,Texas,United States",
+  "country": "United States",
+  "coordinate": "30.2672,-97.7431,25",
+  "gmb_category": "plumber",
+
+  "_topic_terms": "Pipe-separated regex. A term must appear in a Reddit post TITLE or the big city subreddits flood you with off-topic threads.",
+  "topic_terms": "plumb|water heater|drain|clog|sewer|toilet|faucet|pipe|leak|disposal|water softener|water pressure|slab leak",
+
+  "_exclude_terms": "The adjacent trade you get confused with. Searching 'plumber' in Austin returns HVAC combos and half the reviews come back about air conditioning. Every trade has one.",
+  "exclude_terms": "air condition|hvac|furnace|heat pump|electric",
+
+  "_subreddit_seeds": "Starting guesses. The skill also discovers the real ones by searching unrestricted and counting which subreddits come back.",
+  "subreddit_seeds": ["Plumbing", "askaplumber", "HomeImprovement", "homeowners"],
+
+  "_reddit_queries": "Situations, not keywords. 15 to 20 works well.",
+  "reddit_queries": ["water heater", "clogged drain", "sewer line", "plumber quote", "no hot water"],
+
+  "_paa_seeds": "Full questions. Each one returns People Also Ask, related searches and the AI Overview structure.",
+  "paa_seeds": ["water heater not heating", "how much to replace a water heater", "drain keeps clogging"],
+
+  "_autocomplete_prefixes": "MUST be niche-anchored. 'how do i unclog' returns ear and nose suggestions. 'how do i unclog a drain' does not.",
+  "autocomplete_prefixes": ["why is my water heater", "how much does a plumber charge", "how do i unclog a drain"],
+
+  "_services": "The transactional layer. What someone would actually pay for. Usually 8 to 15. Services, not phrasings.",
+  "services": [
+    {"name": "Water heater repair & replacement", "keyword": "water heater repair austin"},
+    {"name": "Drain cleaning", "keyword": "drain cleaning austin"},
+    {"name": "Emergency plumber", "keyword": "emergency plumber austin"}
+  ],
+
+  "_attributes": "Optional. Niche-specific review attributes to score. Omit to use the generic set.",
+  "attributes": []
+}

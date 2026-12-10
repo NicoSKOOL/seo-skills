@@ -1,0 +1,93 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #s17-cw .cw-log {
+      gap: 12px;
+    }
+    #s17-cw .cw-sub {
+      margin-top: -2px;
+      height: 26px;
+    }
+    /* annotation tags: cyan outlined pills; the newest one is the lit element */
+    .s17-tag {
+      margin: -8px 0 -8px auto;
+      font-size: 44px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      padding: 9px 30px 11px;
+    }
+  </style>
+  <div id="root" data-composition-id="s17-read" data-width="1920" data-height="1080">
+    <div class="k-canvas">
+      <div class="cw" id="s17-cw" style="left: 150px; top: 70px; width: 1620px; height: 940px">
+        <div class="cw-head">
+          <span class="cw-dots"><i></i><i></i><i></i></span>
+          <img src="assets/logos/claude.png" alt="" />
+          <b>claude</b>
+        </div>
+        <div class="cw-body">
+          <div class="cw-log">
+            <div class="cw-row">
+              <img src="assets/logos/claude.png" alt="" />
+              <span>Welcome to Claude Code</span>
+            </div>
+            <div class="cw-row cw-user" id="s17-user" style="margin: 8px 0 6px">&gt; here is everything about my business</div>
+
+            <div class="cw-row s17-r"><span class="cw-dot">●</span><span>Read(revenue.csv)</span><span class="s17-tag k-pill">what the business earns</span></div>
+            <div class="cw-sub s17-s"><span>└</span><span class="k-skel" style="width: 300px"></span><span class="k-skel" style="width: 120px"></span></div>
+
+            <div class="cw-row s17-r"><span class="cw-dot">●</span><span>Read(traffic.csv)</span><span class="s17-tag k-pill">where the traffic came from</span></div>
+            <div class="cw-sub s17-s"><span>└</span><span class="k-skel" style="width: 220px"></span><span class="k-skel" style="width: 180px"></span></div>
+
+            <div class="cw-row s17-r"><span class="cw-dot">●</span><span>Read(conversions.csv)</span><span class="s17-tag k-pill">what actually converts</span></div>
+            <div class="cw-sub s17-s"><span>└</span><span class="k-skel" style="width: 260px"></span><span class="k-skel" style="width: 90px"></span></div>
+
+            <div class="cw-row s17-r"><span class="cw-dot">●</span><span>Read(projects.md)</span><span class="s17-tag k-pill">every single open project</span></div>
+            <div class="cw-sub s17-s"><span>└</span><span class="k-skel" style="width: 340px"></span><span class="k-skel" style="width: 150px"></span></div>
+          </div>
+          <div class="cw-spin" id="s17-spin">
+            <span class="g">✻</span><span>Reading…</span
+            ><span class="m">(<span class="s">0s</span> · ↑ <span class="k">0.2k</span> tokens)</span>
+          </div>
+          <div class="cw-in">
+            <span class="p">&gt;</span>
+            <span><span id="s17-type"></span><span class="cw-cur"></span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s17-read"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => Array.from(root.querySelectorAll(s));
+      const START = 95.1;
+      const A = (t) => Math.max(0, t - START);
+      const tl = gsap.timeline({ paused: true });
+
+      // "I sat down with Claude and gave it everything"
+      KIT.type(tl, $("#s17-type"), "here is everything about my business", A(95.46), 1.45);
+      tl.set($("#s17-type"), { display: "none" }, A(97.2));
+      tl.fromTo($("#s17-user"), { opacity: 0 }, { opacity: 1, duration: 0.12 }, A(97.2));
+      KIT.spin(tl, $("#s17-spin"), A(97.2), 6.3, { s0: 0, srate: 1, k0: 0.4, krate: 1.9, keep: true });
+
+      // one tool row per phrase
+      const rows = $$(".s17-r");
+      const subs = $$(".s17-s");
+      const tags = $$(".s17-tag");
+      [98.13, 99.44, 100.75, 102.1].forEach((t, i) => {
+        tl.fromTo(rows[i], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: KIT.EASE }, A(t));
+        tl.fromTo(subs[i], { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, A(t) + 0.3);
+        // one glow at a time: the newest tag lights, the one before settles
+        tl.fromTo(tags[i], { "--lit": 0 }, { "--lit": 1, duration: 0.3, ease: "power3.out" }, A(t));
+        if (i) tl.to(tags[i - 1], { "--lit": 0, duration: 0.3, ease: "power2.out" }, A(t));
+      });
+
+      window.__timelines["s17-read"] = tl;
+    })();
+  </script>
+</template>

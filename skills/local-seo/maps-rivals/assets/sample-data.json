@@ -1,0 +1,542 @@
+{
+  "meta": {
+    "mode": "service",
+    "service": "plumber",
+    "place": "Melbourne, Victoria, Australia",
+    "search_point": {
+      "label": "Melbourne CBD",
+      "lat": -37.8136,
+      "lng": 144.9631
+    },
+    "run_date": "2026-11-02",
+    "user_reported_position": 9,
+    "est_cost_usd": 1.2,
+    "sample": true,
+    "previous": null,
+    "notes": []
+  },
+  "businesses": [
+    {
+      "id": "r1",
+      "role": "rival",
+      "position": 1,
+      "matched": true,
+      "name": "Plumbing Co. North",
+      "area": "Carlton",
+      "lat": -37.8001,
+      "lng": 144.9671,
+      "distance_km": 1.5,
+      "website": "https://example.com/north",
+      "maps_url": "",
+      "rating": 4.9,
+      "reviews": 412
+    },
+    {
+      "id": "r2",
+      "role": "rival",
+      "position": 2,
+      "matched": true,
+      "name": "Southbank Plumbers",
+      "area": "Southbank",
+      "lat": -37.8226,
+      "lng": 144.9596,
+      "distance_km": 1.0,
+      "website": "https://example.com/southbank",
+      "maps_url": "",
+      "rating": 4.8,
+      "reviews": 268
+    },
+    {
+      "id": "r3",
+      "role": "rival",
+      "position": 3,
+      "matched": true,
+      "name": "Rapid Drain VIC",
+      "area": "Richmond",
+      "lat": -37.8183,
+      "lng": 144.9984,
+      "distance_km": 3.1,
+      "website": "https://example.com/rapid",
+      "maps_url": "",
+      "rating": 4.7,
+      "reviews": 190
+    },
+    {
+      "id": "you",
+      "role": "you",
+      "position": null,
+      "matched": true,
+      "name": "Brunswick Plumbing",
+      "area": "Brunswick",
+      "lat": -37.767,
+      "lng": 144.96,
+      "distance_km": 5.2,
+      "website": "https://example.com/brunswick",
+      "maps_url": "",
+      "rating": 4.8,
+      "reviews": 64
+    }
+  ],
+  "signals": [
+    {
+      "key": "main_category",
+      "group": "profile",
+      "label": "Main category matches the service",
+      "kind": "bool",
+      "effort": "now",
+      "priority": 1,
+      "values": {
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "you": false
+      },
+      "display": {
+        "r1": "Plumber",
+        "r2": "Plumber",
+        "r3": "Plumber",
+        "you": "Plumbing supply store"
+      },
+      "how_to_check": "Open each Google Business Profile and read the category under the name.",
+      "action": {
+        "title": "Change your main category to Plumber",
+        "detail": "All three use it. Yours is \"Plumbing supply store\".",
+        "minutes": 10
+      }
+    },
+    {
+      "key": "extra_categories",
+      "group": "profile",
+      "label": "Extra categories listed",
+      "kind": "number",
+      "effort": "now",
+      "priority": 5,
+      "values": {
+        "r1": 3,
+        "r2": 0,
+        "r3": 2,
+        "you": 1
+      },
+      "how_to_check": "Profile, Edit profile, Business category."
+    },
+    {
+      "key": "rating",
+      "group": "profile",
+      "label": "Star rating",
+      "kind": "number",
+      "effort": "time",
+      "priority": 6,
+      "values": {
+        "r1": 4.9,
+        "r2": 4.8,
+        "r3": 4.7,
+        "you": 4.8
+      },
+      "how_to_check": "Shown on each profile."
+    },
+    {
+      "key": "reviews_total",
+      "group": "profile",
+      "label": "Total reviews",
+      "kind": "number",
+      "effort": "time",
+      "priority": 1,
+      "values": {
+        "r1": 412,
+        "r2": 268,
+        "r3": 190,
+        "you": 64
+      },
+      "how_to_check": "Shown next to the rating on each profile.",
+      "action": {
+        "title": "Ask every customer for a review that names the job",
+        "detail": "Their lowest is 190 reviews. You have 64. Never offer anything in return.",
+        "minutes": null
+      }
+    },
+    {
+      "key": "review_topic_service",
+      "group": "profile",
+      "label": "Reviews that mention the main service",
+      "kind": "number",
+      "effort": "time",
+      "priority": 2,
+      "values": {
+        "r1": 24,
+        "r2": 11,
+        "r3": 9,
+        "you": 0
+      },
+      "how_to_check": "On the profile, open Reviews and look at the topic chips above them.",
+      "action": {
+        "title": "Get reviews that mention \"blocked drains\"",
+        "detail": "Ask customers to say what job you did. All three have reviews naming it.",
+        "minutes": null
+      }
+    },
+    {
+      "key": "photos",
+      "group": "profile",
+      "label": "Photos on the profile",
+      "kind": "number",
+      "effort": "now",
+      "priority": 4,
+      "values": {
+        "r1": 148,
+        "r2": 62,
+        "r3": 95,
+        "you": 70
+      },
+      "how_to_check": "Profile, Photos tab."
+    },
+    {
+      "key": "claimed",
+      "group": "profile",
+      "label": "Profile is claimed",
+      "kind": "bool",
+      "effort": "now",
+      "priority": 1,
+      "values": {
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "you": true
+      }
+    },
+    {
+      "key": "keyword_in_name",
+      "group": "profile",
+      "label": "Search words stuffed into the business name",
+      "kind": "bool",
+      "effort": "skip",
+      "priority": 9,
+      "values": {
+        "r1": true,
+        "r2": false,
+        "r3": true,
+        "you": false
+      },
+      "action": {
+        "title": "Keywords in the business name",
+        "detail": "Two of three do it. It breaks Google's guidelines and can get a profile suspended."
+      }
+    },
+    {
+      "key": "distance_km",
+      "group": "profile",
+      "label": "Distance from the search point",
+      "kind": "number",
+      "direction": "lower",
+      "unit": " km",
+      "effort": "cant",
+      "priority": 9,
+      "values": {
+        "r1": 1.5,
+        "r2": 1.0,
+        "r3": 3.1,
+        "you": 5.2
+      },
+      "action": {
+        "title": "Distance from the searcher",
+        "detail": "A real difference, but not one you can close. Skip it."
+      }
+    },
+    {
+      "key": "title_service_place",
+      "group": "site",
+      "label": "Homepage title has service and place",
+      "kind": "bool",
+      "effort": "now",
+      "priority": 2,
+      "values": {
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "you": false
+      },
+      "display": {
+        "you": "Home | Brunswick Plumbing"
+      },
+      "action": {
+        "title": "Rewrite the homepage title",
+        "detail": "\"Plumber Melbourne | Brunswick Plumbing\", the pattern all three follow.",
+        "minutes": 10
+      }
+    },
+    {
+      "key": "h1_service",
+      "group": "site",
+      "label": "Main heading names the service",
+      "kind": "bool",
+      "effort": "now",
+      "priority": 4,
+      "values": {
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "you": true
+      }
+    },
+    {
+      "key": "local_schema",
+      "group": "site",
+      "label": "LocalBusiness or Plumber schema",
+      "kind": "bool",
+      "effort": "now",
+      "priority": 3,
+      "values": {
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "you": false
+      },
+      "action": {
+        "title": "Add Plumber schema to the homepage",
+        "detail": "All three have it. Claude can write it from your profile details.",
+        "minutes": 30
+      }
+    },
+    {
+      "key": "nap_match",
+      "group": "site",
+      "label": "Name, address and phone match the profile",
+      "kind": "bool",
+      "effort": "now",
+      "priority": 3,
+      "values": {
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "you": true
+      }
+    },
+    {
+      "key": "service_pages",
+      "group": "site",
+      "label": "A page for each service",
+      "kind": "bool",
+      "effort": "now",
+      "priority": 5,
+      "values": {
+        "r1": true,
+        "r2": true,
+        "r3": false,
+        "you": false
+      }
+    },
+    {
+      "key": "click_to_call",
+      "group": "site",
+      "label": "Tap-to-call on mobile",
+      "kind": "bool",
+      "effort": "now",
+      "priority": 5,
+      "values": {
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "you": true
+      }
+    },
+    {
+      "key": "mobile_speed",
+      "group": "site",
+      "label": "Mobile speed score",
+      "kind": "number",
+      "effort": "now",
+      "priority": 6,
+      "values": {
+        "r1": 71,
+        "r2": 63,
+        "r3": 58,
+        "you": 82
+      },
+      "how_to_check": "PageSpeed Insights, mobile."
+    },
+    {
+      "key": "referring_domains",
+      "group": "offsite",
+      "label": "Websites linking to them",
+      "kind": "number",
+      "effort": "time",
+      "priority": 3,
+      "values": {
+        "r1": 86,
+        "r2": 54,
+        "r3": 41,
+        "you": 12
+      },
+      "action": {
+        "title": "Earn 10 local links",
+        "detail": "Suppliers, sponsorships, local news. Their lowest is 41 linking sites.",
+        "minutes": null
+      }
+    },
+    {
+      "key": "dir_1",
+      "group": "offsite",
+      "label": "Listed on Hipages",
+      "kind": "bool",
+      "effort": "now",
+      "priority": 4,
+      "values": {
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "you": false
+      },
+      "action": {
+        "title": "List on Hipages",
+        "detail": "All three are on it. Use the same name, address and phone as your profile.",
+        "minutes": 30
+      }
+    },
+    {
+      "key": "dir_2",
+      "group": "offsite",
+      "label": "Listed on True Local",
+      "kind": "bool",
+      "effort": "now",
+      "priority": 5,
+      "values": {
+        "r1": true,
+        "r2": false,
+        "r3": true,
+        "you": false
+      }
+    },
+    {
+      "key": "dir_3",
+      "group": "offsite",
+      "label": "Listed on Yellow Pages",
+      "kind": "bool",
+      "effort": "now",
+      "priority": 6,
+      "values": {
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "you": true
+      }
+    },
+    {
+      "key": "organic_rank",
+      "group": "offsite",
+      "label": "Organic rank for the search",
+      "kind": "number",
+      "direction": "lower",
+      "effort": "time",
+      "priority": 7,
+      "values": {
+        "r1": 3,
+        "r2": 7,
+        "r3": 12,
+        "you": 9
+      }
+    },
+    {
+      "key": "brand_volume",
+      "group": "offsite",
+      "label": "Monthly searches for the business name",
+      "kind": "number",
+      "effort": "time",
+      "priority": 8,
+      "values": {
+        "r1": 320,
+        "r2": 90,
+        "r3": 40,
+        "you": 50
+      }
+    },
+    {
+      "key": "youtube",
+      "group": "social",
+      "label": "YouTube channel",
+      "kind": "bool",
+      "effort": "time",
+      "priority": 8,
+      "values": {
+        "r1": true,
+        "r2": false,
+        "r3": true,
+        "you": false
+      },
+      "display": {
+        "r1": "2.1K subs",
+        "r3": "340 subs"
+      }
+    },
+    {
+      "key": "instagram_linked",
+      "group": "social",
+      "label": "Instagram linked from the site",
+      "kind": "bool",
+      "effort": "now",
+      "priority": 8,
+      "values": {
+        "r1": true,
+        "r2": true,
+        "r3": true,
+        "you": true
+      }
+    },
+    {
+      "key": "chatgpt_recommends",
+      "group": "social",
+      "label": "ChatGPT recommends them",
+      "kind": "bool",
+      "effort": "time",
+      "priority": 4,
+      "values": {
+        "r1": true,
+        "r2": false,
+        "r3": true,
+        "you": false
+      }
+    }
+  ],
+  "suburbs": [
+    {
+      "name": "Brunswick",
+      "lat": -37.767,
+      "lng": 144.962,
+      "in_pack": true,
+      "previous": null
+    },
+    {
+      "name": "Coburg",
+      "lat": -37.744,
+      "lng": 144.966,
+      "in_pack": false,
+      "previous": null
+    },
+    {
+      "name": "Carlton",
+      "lat": -37.8,
+      "lng": 144.967,
+      "in_pack": false,
+      "previous": null
+    },
+    {
+      "name": "Fitzroy",
+      "lat": -37.798,
+      "lng": 144.978,
+      "in_pack": false,
+      "previous": null
+    },
+    {
+      "name": "Northcote",
+      "lat": -37.77,
+      "lng": 144.999,
+      "in_pack": true,
+      "previous": null
+    },
+    {
+      "name": "Parkville",
+      "lat": -37.787,
+      "lng": 144.951,
+      "in_pack": false,
+      "previous": null
+    }
+  ]
+}

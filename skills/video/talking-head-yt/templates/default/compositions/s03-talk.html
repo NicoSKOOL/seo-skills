@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s03-eb { position: absolute; left: 96px; top: 110px; display: flex; align-items: center; gap: 20px; }
+    #s03-eb img { height: 44px; }
+    #s03-card { left: 96px; top: 220px; width: 1100px; height: 666px; padding: 26px; }
+    #s03-card img { width: 1048px; height: 590px; border-radius: 18px; object-fit: cover; display: block; }
+    #s03-play { position: absolute; left: 560px; top: 465px; width: 120px; height: 120px; border-radius: 50%; background: var(--blue); box-shadow: var(--glow); display: flex; align-items: center; justify-content: center; }
+    #s03-side { position: absolute; left: 1270px; top: 250px; width: 560px; }
+    #s03-title { font-size: 72px; }
+    #s03-who { margin-top: 30px; }
+    #s03-views { margin-top: 56px; display: inline-flex; align-items: center; gap: 18px; padding: 22px 34px; border-radius: 20px; background: var(--blue); color: #fff; box-shadow: var(--glow); font-weight: 700; font-size: 58px; }
+    #s03-views small { font-size: 36px; font-weight: 300; }
+  </style>
+  <div id="root" data-composition-id="s03-talk" data-width="1920" data-height="1080">
+    <div class="k-scene">
+      <div class="k-light-bg"></div>
+      <div id="s03-eb"><img src="assets/logos/anthropic.png" alt="Anthropic" /><span class="k-eyebrow">New from Anthropic</span></div>
+      <div class="k-card" id="s03-card"><img src="assets/talk-thumb.jpg" alt="Rethinking Claude Code Best Practices" /></div>
+      <div id="s03-play"><svg width="56" height="56" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#fff" /></svg></div>
+      <div id="s03-side">
+        <div class="k-title" id="s03-title"><span class="w">Rethinking</span> <span class="w">Claude</span> <span class="w">Code</span> <span class="w">best</span> <span class="w">practices<span class="dot">.</span></span></div>
+        <div class="k-body" id="s03-who">Lydia Hallie, Claude Code team</div>
+        <div id="s03-views"><span id="s03-n">0</span><small>views</small></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s03-talk"]');
+      const $ = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+      KIT.rise(tl, $("#s03-eb"), 0, { d: 0.8 });
+      KIT.rise(tl, [$("#s03-card"), $("#s03-play")], 0.1, { d: 0.9 });
+      KIT.words(tl, root, "#s03-title", [0.45, 0.6, 0.75, 0.9, 1.05]);
+      KIT.rise(tl, $("#s03-who"), 1.3, { d: 0.8 });
+      KIT.rise(tl, $("#s03-views"), 1.7, { d: 0.8 });
+      KIT.count(tl, $("#s03-n"), 0, 1185732, 1.75, 1.6);
+      KIT.drift(tl, [$("#s03-card"), $("#s03-play")], 1.0, 3.8, 11);
+      window.__timelines["s03-talk"] = tl;
+    })();
+  </script>
+</template>

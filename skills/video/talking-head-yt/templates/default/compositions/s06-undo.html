@@ -1,0 +1,79 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s06-eb { position: absolute; left: 96px; top: 96px; }
+    #s06-title { position: absolute; left: 96px; top: 150px; }
+    .s06-col { top: 330px; height: 650px; padding: 44px; }
+    #s06-dev { left: 96px; width: 740px; }
+    #s06-seo { left: 900px; width: 924px; }
+    .s06-head { display: flex; align-items: center; gap: 20px; }
+    .s06-head img { width: 64px; height: 64px; object-fit: contain; }
+    .s06-code { margin-top: 44px; display: flex; flex-direction: column; gap: 22px; }
+    #s06-revert { margin-top: 52px; height: 124px; font-size: 54px; }
+    #s06-revert .k-tile, .s06-r .k-tile { width: 84px; height: 84px; border-radius: 16px; }
+    #s06-revert .k-tile img { width: 52px; }
+    #s06-ok { position: absolute; right: 44px; bottom: 44px; }
+    .s06-rows { margin-top: 40px; display: flex; flex-direction: column; gap: 22px; }
+    .s06-r { height: 124px; font-size: 48px; }
+    .s06-r .k-tile img { width: 54px; height: 54px; object-fit: contain; }
+    .s06-r .nu { margin-left: auto; width: 64px; height: 64px; }
+    #s06-no { position: absolute; right: 44px; top: 40px; }
+  </style>
+  <div id="root" data-composition-id="s06-undo" data-width="1920" data-height="1080">
+    <div class="k-scene">
+      <div class="k-light-bg"></div>
+      <div class="k-eyebrow" id="s06-eb">The SEO problem</div>
+      <div class="k-title" id="s06-title"><span class="w">Who</span> <span class="w">can</span> <span class="w">take</span> <span class="w">it</span> <span class="w">back<span class="dot">?</span></span></div>
+
+      <div class="k-card s06-col" id="s06-dev">
+        <div class="s06-head"><img src="assets/logos/github.svg" alt="GitHub" /><span class="k-pill">Developer</span></div>
+        <div class="s06-code">
+          <div class="k-bar" style="width: 88%"></div>
+          <div class="k-bar" style="width: 64%; margin-left: 48px"></div>
+          <div class="k-bar" style="width: 72%; margin-left: 48px"></div>
+          <div class="k-bar" style="width: 40%"></div>
+        </div>
+        <div class="k-row" id="s06-revert"><span class="k-tile"><svg width="48" height="48" class="k-ic" viewBox="0 0 24 24"><path d="M9 7L4.5 11.5 9 16" /><path d="M5 11.5h9a5.5 5.5 0 0 1 0 11h-2" /></svg></span>git revert</div>
+        <div class="k-pill solid" id="s06-ok">Undone</div>
+      </div>
+
+      <div class="k-card s06-col" id="s06-seo">
+        <div class="s06-head"><span class="k-pill">SEO</span></div>
+        <div class="k-pill solid" id="s06-no">No undo</div>
+        <div class="s06-rows">
+          <div class="k-row s06-r" id="s06-r1"><span class="k-tile"><img src="assets/logos/gmail.svg" alt="Gmail" /></span>Outreach email sent<svg class="nu k-ic" viewBox="0 0 24 24"><path d="M9 7L4.5 11.5 9 16" /><path d="M5 11.5h9a5 5 0 0 1 0 10" /><path d="M3 3l18 18" /></svg></div>
+          <div class="k-row s06-r" id="s06-r2"><span class="k-tile"><img src="assets/logos/google_maps.png" alt="Google Maps" /></span>Business Profile edited<svg class="nu k-ic" viewBox="0 0 24 24"><path d="M9 7L4.5 11.5 9 16" /><path d="M5 11.5h9a5 5 0 0 1 0 10" /><path d="M3 3l18 18" /></svg></div>
+          <div class="k-row s06-r" id="s06-r3"><span class="k-tile"><img src="assets/logos/wordpress.png" alt="WordPress" /></span>Live page published<svg class="nu k-ic" viewBox="0 0 24 24"><path d="M9 7L4.5 11.5 9 16" /><path d="M5 11.5h9a5 5 0 0 1 0 10" /><path d="M3 3l18 18" /></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s06-undo"]');
+      const $ = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+      KIT.rise(tl, $("#s06-eb"), 0, { d: 0.8 });
+      KIT.words(tl, root, "#s06-title", [0.1, 0.22, 0.34, 0.46, 0.58]);
+      // developer side: "a developer can undo almost anything"
+      KIT.rise(tl, $("#s06-dev"), 0.8, { d: 0.9 });
+      KIT.rise(tl, $("#s06-revert"), 1.5, { d: 0.8 });
+      tl.to($("#s06-revert"), { backgroundColor: "#458DFF", color: "#ffffff", boxShadow: "0 14px 34px rgba(46,94,170,.35)", duration: 0.3, ease: "power2.out" }, 2.0);
+      KIT.rise(tl, $("#s06-ok"), 2.4, { d: 0.7, y: 30 });
+      // SEO side: "you can't un-send an outreach email or un-edit a Business Profile"
+      tl.to($("#s06-dev"), { opacity: 0.35, duration: 0.35 }, 4.9);
+      KIT.rise(tl, $("#s06-seo"), 4.9, { d: 0.9 });
+      const rows = ["#s06-r1", "#s06-r2", "#s06-r3"].map($);
+      KIT.rise(tl, rows, 5.2, { stagger: 1.2, d: 0.8 });
+      rows.forEach((r, i) => {
+        tl.to(r, { backgroundColor: "#458DFF", color: "#ffffff", boxShadow: "0 14px 34px rgba(46,94,170,.35)", duration: 0.3 }, 5.5 + i * 1.2);
+        tl.to(r.querySelector(".nu"), { stroke: "#ffffff", duration: 0.3 }, 5.5 + i * 1.2);
+        if (i < 2) tl.to(r, { backgroundColor: "#E6F0FF", color: "#2E5EAA", boxShadow: "0 0 0 rgba(0,0,0,0)", duration: 0.3 }, 6.7 + i * 1.2);
+        if (i < 2) tl.to(r.querySelector(".nu"), { stroke: "#458DFF", duration: 0.3 }, 6.7 + i * 1.2);
+      });
+      tl.fromTo($("#s06-no"), { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 8.4);
+      KIT.drift(tl, [$("#s06-ok")], 3.2, 9.5, 21);
+      window.__timelines["s06-undo"] = tl;
+    })();
+  </script>
+</template>

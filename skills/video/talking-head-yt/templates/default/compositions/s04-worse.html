@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s04-eb { position: absolute; left: 96px; top: 96px; }
+    #s04-title { position: absolute; left: 96px; top: 150px; width: 1728px; }
+    #s04-rules { position: absolute; left: 96px; top: 400px; width: 720px; display: flex; flex-direction: column; gap: 22px; }
+    #s04-rules .k-row { width: 720px; height: 160px; font-size: 64px; letter-spacing: 0.04em; }
+    #s04-rules .k-row .k-tile { width: 96px; height: 96px; }
+    #s04-chart { left: 880px; top: 400px; width: 944px; height: 560px; }
+    #s04-chart svg { position: absolute; left: 0; top: 0; }
+    #s04-lab { position: absolute; left: 48px; top: 40px; }
+    #s04-worse { position: absolute; left: 560px; top: 340px; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="s04-worse" data-width="1920" data-height="1080">
+    <div class="k-scene">
+      <div class="k-light-bg"></div>
+      <div class="k-eyebrow" id="s04-eb">What we were told</div>
+      <div class="k-title" id="s04-title"><span class="w">Old</span> <span class="w">rules.</span> <span class="w">Worse</span> <span class="w">results<span class="dot">.</span></span></div>
+      <div id="s04-rules">
+        <div class="k-row" id="s04-r1"><span class="k-tile"><svg width="52" height="52" class="k-ic" viewBox="0 0 24 24"><path d="M12 4v10" /><path d="M12 18.5v.5" /></svg></span>IMPORTANT</div>
+        <div class="k-row" id="s04-r2"><span class="k-tile"><svg width="52" height="52" class="k-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M6.5 17.5l11-11" /></svg></span>NEVER</div>
+        <div class="k-row" id="s04-r3"><span class="k-tile"><svg width="52" height="52" class="k-ic" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8" /><path d="M4 4v4.5h4.5" /></svg></span>ALWAYS</div>
+      </div>
+      <div class="k-card" id="s04-chart">
+        <div class="k-eyebrow" id="s04-lab">Your results</div>
+        <svg width="944" height="560" viewBox="0 0 944 560">
+          <path d="M60 500H884" stroke="#DBE4F2" stroke-width="3" fill="none" />
+          <path id="s04-line" d="M70 170 C 230 150, 330 190, 450 260 S 690 420, 860 440" stroke="#458DFF" stroke-width="10" stroke-linecap="round" fill="none" />
+          <circle id="s04-dot" cx="860" cy="440" r="18" fill="#458DFF" />
+        </svg>
+        <div class="k-pill" id="s04-worse">Worse today</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s04-worse"]');
+      const $ = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+      KIT.rise(tl, $("#s04-eb"), 0, { d: 0.8 });
+      KIT.words(tl, root, "#s04-title", [0.1, 0.3, 2.0, 2.2]);
+      KIT.rise(tl, [$("#s04-r1"), $("#s04-r2"), $("#s04-r3")], 0.6, { stagger: 0.3 });
+      KIT.rise(tl, $("#s04-chart"), 1.4, { d: 0.9 });
+      const line = $("#s04-line");
+      const len = 900;
+      tl.fromTo(line, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" }, 2.0);
+      tl.fromTo($("#s04-dot"), { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" }, 3.5);
+      KIT.rise(tl, $("#s04-worse"), 3.6, { d: 0.8, y: 30 });
+      tl.to(root.querySelectorAll("#s04-rules .k-row"), { opacity: 0.35, duration: 0.3 }, 3.6);
+      KIT.drift(tl, [$("#s04-r1"), $("#s04-r2"), $("#s04-r3")], 1.9, 5.0, 4);
+      window.__timelines["s04-worse"] = tl;
+    })();
+  </script>
+</template>

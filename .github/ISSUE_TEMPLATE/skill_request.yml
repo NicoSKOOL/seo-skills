@@ -1,0 +1,28 @@
+name: Skill request
+description: Suggest a new skill or a big change to an existing one. Read SCOPE.md first.
+labels: [skill request]
+body:
+  - type: textarea
+    id: job
+    attributes:
+      label: The SEO job
+      description: What do you do by hand today, and how often? Who is it for (in-house, agency, local business)?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: The output you want
+      description: What should the skill hand back? A report, a fix list, a draft, a file?
+    validations:
+      required: true
+  - type: input
+    id: silo
+    attributes:
+      label: Silo
+      description: local-seo, keyword-research, copywriting, technical-seo, geo-aeo, on-page-seo, link-building, analytics-reporting or video.
+  - type: textarea
+    id: existing
+    attributes:
+      label: Existing skills you tried
+      description: Which skills in this repo come close, and where they fall short.

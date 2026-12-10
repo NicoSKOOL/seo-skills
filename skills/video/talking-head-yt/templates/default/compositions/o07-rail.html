@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #o07-ring { position: absolute; left: 96px; top: 259px; width: 999px; height: 562px; border-radius: 28px; border: 4px solid #458DFF; box-shadow: 0 24px 60px rgba(46, 94, 170, 0.22); }
+    #o07-eb { position: absolute; left: 1160px; top: 150px; }
+    #o07-list { position: absolute; left: 1160px; top: 220px; width: 664px; display: flex; flex-direction: column; gap: 18px; }
+    #o07-list .k-row { height: 118px; font-size: 52px; }
+    #o07-list .k-tile { width: 76px; height: 76px; border-radius: 16px; font-size: 40px; color: var(--blue); }
+    #o07-list .k-row.win .k-tile { color: var(--blue); }
+  </style>
+  <div id="root" data-composition-id="o07-rail" data-width="1920" data-height="1080">
+    <div class="k-overlay">
+      <div id="o07-ring"></div>
+      <div class="k-eyebrow" id="o07-eb">5 changes</div>
+      <div id="o07-list">
+        <div class="k-row" id="o07-r1"><span class="k-tile">1</span>Steering</div>
+        <div class="k-row" id="o07-r2"><span class="k-tile">2</span>Approvals</div>
+        <div class="k-row" id="o07-r3"><span class="k-tile">3</span>Denying</div>
+        <div class="k-row" id="o07-r4"><span class="k-tile">4</span>Verifying</div>
+        <div class="k-row" id="o07-r5"><span class="k-tile">5</span>Sessions</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="o07-rail"]');
+      const $ = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo($("#o07-ring"), { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.55);
+      KIT.rise(tl, $("#o07-eb"), 0.4, { d: 0.8 });
+      const rows = ["#o07-r1", "#o07-r2", "#o07-r3", "#o07-r4", "#o07-r5"].map($);
+      KIT.rise(tl, rows, 0.5, { stagger: 0.15, to: 0.45 });
+      rows.forEach((r, i) => {
+        const t = 1.6 + i * 0.6;
+        tl.to(r, { opacity: 1, backgroundColor: "#458DFF", color: "#ffffff", boxShadow: "0 14px 34px rgba(46,94,170,.35)", duration: 0.3, ease: "power2.out" }, t);
+        if (i < 4) tl.to(r, { backgroundColor: "#E6F0FF", color: "#2E5EAA", boxShadow: "0 0 0 rgba(0,0,0,0)", duration: 0.3 }, t + 0.6);
+      });
+      KIT.out(tl, [$("#o07-ring"), $("#o07-eb"), $("#o07-list")], 4.68);
+      window.__timelines["o07-rail"] = tl;
+    })();
+  </script>
+</template>

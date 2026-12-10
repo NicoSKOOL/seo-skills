@@ -1,0 +1,32 @@
+{
+  "_note": "Copy to brand.json and change the values. Example blue kit. The skill uses these wherever SKILL.md names a colour or font.",
+  "default_look": "grey",
+  "colors": {
+    "accent": "#458DFF",
+    "label": "#2E5EAA",
+    "soft": "#7FB1FF",
+    "pale_row": "#E6F0FF",
+    "wash": "#F5F8FD",
+    "line": "#DBE4F2",
+    "ink": "#0B1A33",
+    "ground_light": "#F5F8FD",
+    "ground_dark": "#102A57",
+    "ground_dark_deep": "#091731",
+    "cta_pill": "#458DFF",
+    "cta_text": "#FFFFFF",
+    "hot_accent": "#F26A0F"
+  },
+  "fonts": {
+    "title": "Inter 700",
+    "body": "Inter 400",
+    "handwritten": "Caveat 700"
+  },
+  "captions": {
+    "text": "#FFFFFF",
+    "outline": "#000000",
+    "font": "Inter 700",
+    "size": 52,
+    "y": 0.70
+  },
+  "glass_window_title": "you.exe"
+}

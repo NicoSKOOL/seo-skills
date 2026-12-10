@@ -1,0 +1,434 @@
+<!--
+  ============================================================================
+  RECON REPORT TEMPLATE  (client-facing "Local Search Health Check")
+  This file is a WORKED EXAMPLE (Acme Support Services). To reuse it:
+   1. Keep the entire <style> block VERBATIM. It is the locked design system.
+   2. Replace the example content only, driven by the client's recon JSON:
+        - Hero: business name, niche, location, date, the diagnosis sentence,
+          and the 4 vital chips (set class alert/warnv/okv by severity).
+        - "What's already working": only if the site is genuinely strong; if not,
+          replace with the biggest structural problem and lead the hero with that.
+        - Authority bar chart: one .barrow per competitor (clone/delete rows).
+          Client row keeps class "you". Widths = value / max(value) * 100%.
+        - Keyword section: page-distribution segments + table rows from
+          ranked_keywords.json (buckets + top keywords by volume). If the site
+          already ranks on page 1, flip the framing to celebrate it.
+        - Findings cards: reviews / mobile gauges / GBP ring, fill from data;
+          drop a card if its data is absent (e.g. no GBP at all = different card).
+   3. RESTRAINT RULE: show the PROBLEM, never the full fix plan. The fix is the
+      paid audit. The closing section says what the audit adds; no booking button.
+  Gauge math: dasharray=157 (semicircle). dashoffset = 157 - 157*(score/100).
+  Ring math:  dasharray=351.9 (r=56).    dashoffset = 351.9 - 351.9*(done/total).
+  ============================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Search Health Check, Acme Support Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E7EAE3; --surface:#FBFBF7; --ink:#16201F; --muted:#647069;
+    --teal:#16524C; --teal-deep:#0E3B36; --teal-soft:#3E7A72;
+    --good:#5C8A66; --warn:#C68A39; --bad:#B14E3A; --line:#D6D9CE;
+    --good-bg:#E4EEE3; --warn-bg:#F4E8D2; --bad-bg:#F2E0D8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+  /* ---------- HERO ---------- */
+  .hero{background:radial-gradient(120% 140% at 85% 0%,#1c625b 0%,var(--teal) 45%,var(--teal-deep) 100%);color:#eaf2f0;padding:54px 0 46px}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#8fc6bd}
+  .hero h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(40px,7vw,68px);line-height:1.02;letter-spacing:-.015em;margin:14px 0 6px}
+  .hero .who{font-size:16px;color:#a9cbc5;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .hero .who span{display:flex;align-items:center;gap:10px}
+  .hero .who span::after{content:"";width:4px;height:4px;border-radius:50%;background:#5e918a}
+  .hero .who span:last-child::after{display:none}
+  .diagnosis{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(20px,2.6vw,25px);line-height:1.45;color:#f3f8f6;margin:30px 0 8px;max-width:42ch}
+  .diagnosis b{font-weight:600;color:#fff;background:linear-gradient(transparent 62%,rgba(198,138,57,.45) 62%)}
+
+  .vitals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px}
+  .vital{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:13px;padding:16px 16px 14px}
+  .vital .lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9cc4bd;font-weight:600}
+  .vital .val{font-family:'Fraunces',serif;font-size:34px;font-weight:500;line-height:1;margin-top:10px;display:flex;align-items:baseline;gap:6px}
+  .vital .val small{font-family:'Inter';font-size:12px;font-weight:600;letter-spacing:.04em}
+  .vital.alert .val{color:#f0b59f}
+  .vital.warnv .val{color:#f0cd8f}
+  .vital.okv .val{color:#a9dcb1}
+  .vital .note{font-size:12px;color:#8fb3ac;margin-top:7px}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:50px 0 6px}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-soft);margin-bottom:8px}
+  .sec-title{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(26px,3.6vw,34px);letter-spacing:-.01em;line-height:1.1;margin-bottom:8px}
+  .sec-intro{color:var(--muted);max-width:60ch;margin-bottom:26px}
+
+  /* strengths */
+  .strength{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--good);border-radius:14px;padding:22px 26px;display:flex;gap:18px;align-items:flex-start}
+  .strength .ic{flex:none;width:38px;height:38px;border-radius:50%;background:var(--good-bg);color:var(--good);display:grid;place-items:center;font-weight:700;font-size:20px}
+  .strength h3{font-family:'Fraunces',serif;font-weight:600;font-size:21px;margin-bottom:3px}
+  .strength p{color:var(--muted);font-size:15px}
+
+  /* gap chart */
+  .chart-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:30px 30px 26px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+  .bars{display:flex;flex-direction:column;gap:15px;margin-top:6px}
+  .barrow{display:grid;grid-template-columns:130px 1fr 64px;align-items:center;gap:14px}
+  .barrow .name{font-size:13px;font-weight:600;color:var(--ink);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .barrow.you .name{color:var(--bad)}
+  .track{background:#ECEFE7;border-radius:7px;height:26px;overflow:hidden}
+  .fill{height:100%;border-radius:7px;min-width:4px;background:linear-gradient(90deg,var(--teal-soft),var(--teal));width:var(--w);animation:grow 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+  .barrow.you .fill{background:linear-gradient(90deg,#c96a52,var(--bad))}
+  .barrow .num{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .barrow.you .num{color:var(--bad)}
+  .axis-note{font-size:12.5px;color:var(--muted);margin-top:20px;padding-top:16px;border-top:1px dashed var(--line)}
+  .axis-note b{color:var(--ink)}
+  @keyframes grow{from{width:0}}
+
+  /* keyword position distribution */
+  .distro{display:flex;height:46px;border-radius:9px;overflow:hidden;margin:4px 0 8px;background:#ECEFE7}
+  .distro .seg{display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;font-weight:700;font-size:13px;min-width:2px}
+  .distro .seg small{font-size:10px;font-weight:600;letter-spacing:.04em;opacity:.92;text-transform:uppercase}
+  .seg.p1{background:var(--good)} .seg.p2{background:var(--warn)} .seg.p3{background:var(--bad)}
+  .distro-key{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:22px}
+  .distro-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+  .kwtable{width:100%;border-collapse:collapse;font-size:14.5px}
+  .kwtable th{text-align:left;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:0 0 11px}
+  .kwtable th.r,.kwtable td.r{text-align:right;font-variant-numeric:tabular-nums}
+  .kwtable td{padding:12px 0;border-top:1px solid var(--line);color:var(--ink)}
+  .kwtable td.kw{font-weight:600}
+  .pos{display:inline-block;font-weight:700;font-size:12.5px;font-variant-numeric:tabular-nums;padding:3px 10px;border-radius:20px;background:var(--bad-bg);color:var(--bad)}
+  .pos.near{background:var(--warn-bg);color:#a06a1f}
+  .kw-foot{font-size:12.5px;color:var(--muted);margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+  .kw-foot b{color:var(--ink)}
+
+  /* findings grid */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .card .ctag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:20px;margin-bottom:14px}
+  .ctag.bad{background:var(--bad-bg);color:var(--bad)}
+  .ctag.warn{background:var(--warn-bg);color:#a06a1f}
+  .card h3{font-family:'Fraunces',serif;font-weight:600;font-size:22px;line-height:1.15;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14.5px}
+  .card.span2{grid-column:1 / -1}
+
+  /* reviews zero */
+  .zero{display:flex;align-items:center;gap:22px;margin:6px 0 4px}
+  .zero .big{font-family:'Fraunces',serif;font-weight:600;font-size:84px;line-height:.8;color:var(--bad)}
+  .zero .stars{color:#c9c2b3;font-size:26px;letter-spacing:4px}
+  .zero .cap{font-size:13px;color:var(--muted)}
+
+  /* gauges */
+  .gauges{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 6px}
+  .gauge{flex:1;min-width:120px;text-align:center}
+  .gauge svg{width:100%;max-width:150px;height:auto;display:block;margin:0 auto}
+  .gauge .gv{font-family:'Fraunces',serif;font-size:30px;font-weight:600;margin-top:-30px}
+  .gauge .gl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:6px}
+  .arc-track{stroke:#E4E7DE}
+  .cls{margin-top:14px}
+  .cls .clshead{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .cls .clshead b{color:var(--bad);font-variant-numeric:tabular-nums}
+  .clstrack{position:relative;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--good) 0%,var(--good) 20%,var(--warn) 20%,var(--warn) 50%,var(--bad) 50%,var(--bad) 100%)}
+  .clstrack .needle{position:absolute;top:-4px;width:3px;height:18px;background:var(--ink);border-radius:2px;left:76%;box-shadow:0 0 0 2px var(--surface)}
+
+  /* gbp ring + checklist */
+  .gbp{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+  .ring{flex:none}
+  .ring .rv{font-family:'Fraunces',serif;font-size:26px;font-weight:600}
+  .ring .rl{font-size:11px;fill:var(--muted);font-weight:600}
+  .checklist{flex:1;min-width:220px;display:flex;flex-direction:column;gap:9px}
+  .ck{display:flex;align-items:center;gap:11px;font-size:14.5px}
+  .ck .mk{flex:none;width:21px;height:21px;border-radius:6px;display:grid;place-items:center;font-size:13px;font-weight:800}
+  .ck.yes .mk{background:var(--good-bg);color:var(--good)}
+  .ck.no .mk{background:var(--bad-bg);color:var(--bad)}
+  .ck.no{color:var(--ink)} .ck.yes{color:var(--muted)}
+
+  /* CTA */
+  .cta{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-deep) 100%);color:#eaf2f0;border-radius:20px;padding:42px 38px;margin:14px 0 0;position:relative;overflow:hidden}
+  .cta .kicker{color:#8fc6bd}
+  .cta h2{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,3.4vw,32px);line-height:1.12;margin:6px 0 12px;max-width:24ch}
+  .cta p{color:#bcd6d0;max-width:54ch;font-size:15.5px;margin-bottom:24px}
+  .blind{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+  .blind .b{font-size:12.5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:7px 13px;border-radius:20px;color:#cfe4df}
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--warn);color:#2a1c06;text-decoration:none;font-weight:700;font-size:15.5px;padding:15px 28px;border-radius:11px;transition:transform .15s ease}
+  .btn:hover{transform:translateX(3px)}
+  .foot{text-align:center;color:var(--muted);font-size:12.5px;padding:34px 0 48px;line-height:1.7}
+  .foot b{color:var(--teal)}
+
+  a:focus-visible,.btn:focus-visible{outline:3px solid var(--warn);outline-offset:3px}
+
+  @media (max-width:680px){
+    .vitals{grid-template-columns:1fr 1fr}
+    .grid{grid-template-columns:1fr}
+    .barrow{grid-template-columns:96px 1fr 50px;gap:10px}
+    .barrow .name{font-size:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .fill{animation:none}
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Local Search Health Check</div>
+    <h1>Acme Support Services</h1>
+    <div class="who">
+      <span>acmesupport.com.au</span>
+      <span>NDIS &amp; Disability Support</span>
+      <span>Melbourne, VIC</span>
+      <span>16 June 2026</span>
+    </div>
+
+    <p class="diagnosis">Your website is healthy. What's holding you back is
+      <b>trust signals Google can see</b>: reviews and other sites linking to you.
+      That's a far easier fix than rebuilding.</p>
+
+    <div class="vitals">
+      <div class="vital alert">
+        <div class="lbl">Google reviews</div>
+        <div class="val">0</div>
+        <div class="note">Profile claimed, none showing</div>
+      </div>
+      <div class="vital alert">
+        <div class="lbl">Sites linking to you</div>
+        <div class="val">14</div>
+        <div class="note">Competitors: up to 966</div>
+      </div>
+      <div class="vital warnv">
+        <div class="lbl">Mobile speed</div>
+        <div class="val">61<small>/100</small></div>
+        <div class="note">Desktop is excellent</div>
+      </div>
+      <div class="vital okv">
+        <div class="lbl">Website build</div>
+        <div class="val">Strong</div>
+        <div class="note">17 suburb pages, good structure</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- STRENGTHS -->
+  <section aria-labelledby="s-strength">
+    <div class="kicker">Start here</div>
+    <h2 class="sec-title" id="s-strength">First, what's already working</h2>
+    <p class="sec-intro">Most businesses we look at never get this far. You've done the
+      expensive, time-consuming part properly.</p>
+    <div class="strength">
+      <div class="ic" aria-hidden="true">&#10003;</div>
+      <div>
+        <h3>A genuinely well-built website</h3>
+        <p>17 dedicated suburb pages, each with unique content. The right local-business
+          structured data. Solid page depth. And it loads fast on desktop (95/100). The
+          findings below aren't about fixing your site, they're about getting Google to
+          trust what you've already built.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE GAP (signature) -->
+  <section aria-labelledby="s-gap">
+    <div class="kicker">The core issue</div>
+    <h2 class="sec-title" id="s-gap">Almost nobody links to you yet</h2>
+    <p class="sec-intro">Search engines treat a link from another website like a vote of
+      confidence. It's the single biggest reason a strong site still struggles to rank.
+      Here's how your "votes" compare to other providers in your space.</p>
+
+    <div class="chart-card">
+      <div class="bars" role="img" aria-label="Referring domains: Acme Support Services 14, hihvic 36, helpathandsupport 110, sunrise2sunrise 171, mcm 727, bhn 966">
+        <div class="barrow you">
+          <div class="name">Acme Support Services</div>
+          <div class="track"><div class="fill" style="--w:1.4%"></div></div>
+          <div class="num">14</div>
+        </div>
+        <div class="barrow">
+          <div class="name">hihvic.com.au</div>
+          <div class="track"><div class="fill" style="--w:3.7%"></div></div>
+          <div class="num">36</div>
+        </div>
+        <div class="barrow">
+          <div class="name">helpathand…</div>
+          <div class="track"><div class="fill" style="--w:11.4%"></div></div>
+          <div class="num">110</div>
+        </div>
+        <div class="barrow">
+          <div class="name">sunrise2sunrise</div>
+          <div class="track"><div class="fill" style="--w:17.7%"></div></div>
+          <div class="num">171</div>
+        </div>
+        <div class="barrow">
+          <div class="name">mcm.org.au</div>
+          <div class="track"><div class="fill" style="--w:75.3%"></div></div>
+          <div class="num">727</div>
+        </div>
+        <div class="barrow">
+          <div class="name">bhn.org.au</div>
+          <div class="track"><div class="fill" style="--w:100%"></div></div>
+          <div class="num">966</div>
+        </div>
+      </div>
+      <p class="axis-note">Number of separate websites linking to each provider. The same
+        pattern shows up in search visibility: you currently rank for <b>37 keywords</b>,
+        while these competitors rank for <b>200 to 1,700</b>. The pages exist, the
+        authority to lift them doesn't, yet.</p>
+    </div>
+  </section>
+
+  <!-- KEYWORDS (DataForSEO) -->
+  <section aria-labelledby="s-kw">
+    <div class="kicker">The proof</div>
+    <h2 class="sec-title" id="s-kw">You rank for the right searches, on the wrong page</h2>
+    <p class="sec-intro">Here's the encouraging part. You already show up for genuinely valuable
+      local searches, the exact things your clients type. The problem is <em>where</em> you
+      show up. Of the 37 searches you currently rank for, not one reaches the first page.</p>
+
+    <div class="chart-card">
+      <div class="distro" role="img" aria-label="Search rankings by page: page 1 zero keywords, page 2 two keywords, page 3 or lower thirty-five keywords">
+        <div class="seg p1" style="width:2%"></div>
+        <div class="seg p2" style="width:8%">2</div>
+        <div class="seg p3" style="width:90%">35<small>keywords</small></div>
+      </div>
+      <div class="distro-key">
+        <span><i style="background:var(--good)"></i>Page 1 (top 10): <b>&nbsp;0</b></span>
+        <span><i style="background:var(--warn)"></i>Page 2: <b>&nbsp;2</b></span>
+        <span><i style="background:var(--bad)"></i>Page 3 or lower: <b>&nbsp;35</b></span>
+      </div>
+
+      <table class="kwtable">
+        <thead>
+          <tr><th>Search term</th><th class="r">Monthly searches</th><th class="r">Your position</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="kw">ndis coordination of supports</td><td class="r">4,400</td><td class="r"><span class="pos">#80</span></td></tr>
+          <tr><td class="kw">acme support melbourne</td><td class="r">480</td><td class="r"><span class="pos near">#19</span></td></tr>
+          <tr><td class="kw">support coordination melbourne</td><td class="r">320</td><td class="r"><span class="pos">#72</span></td></tr>
+          <tr><td class="kw">wellbeing garden</td><td class="r">320</td><td class="r"><span class="pos">#54</span></td></tr>
+          <tr><td class="kw">ndis support coordinator melbourne</td><td class="r">210</td><td class="r"><span class="pos">#22</span></td></tr>
+          <tr><td class="kw">help with hoarding</td><td class="r">90</td><td class="r"><span class="pos">#51</span></td></tr>
+        </tbody>
+      </table>
+      <p class="kw-foot">Pulled from third-party rank data, no access to your accounts needed.
+        These pages are written, indexed, and on-topic. They sit on page 3 because of the
+        <b>links and reviews gap above</b>, not because anything is wrong with them. Lift the
+        authority and this is the inventory that moves.</p>
+    </div>
+  </section>
+
+  <!-- FINDINGS -->
+  <section aria-labelledby="s-find">
+    <div class="kicker">Three more things we spotted</div>
+    <h2 class="sec-title" id="s-find">From the outside, without logging in</h2>
+    <p class="sec-intro">Everything here was visible from public data alone. The full audit
+      goes deeper, this is the surface.</p>
+
+    <div class="grid">
+
+      <!-- reviews -->
+      <div class="card">
+        <span class="ctag bad">Highest impact</span>
+        <h3>No Google reviews are showing</h3>
+        <div class="zero">
+          <div class="big">0</div>
+          <div>
+            <div class="stars" aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</div>
+            <div class="cap">Profile is claimed.<br>65 photos uploaded.</div>
+          </div>
+        </div>
+        <p>In Google's local "map pack," reviews are one of the strongest ranking signals,
+          and the first thing a family checks before they call. Having none is the biggest
+          single gap on this list.</p>
+      </div>
+
+      <!-- mobile -->
+      <div class="card">
+        <span class="ctag warn">Worth fixing</span>
+        <h3>Slow and jumpy on phones</h3>
+        <div class="gauges">
+          <div class="gauge">
+            <svg viewBox="0 0 120 70" aria-hidden="true">
+              <path class="arc-track" d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke-width="11" stroke-linecap="round"/>
+              <path d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="var(--warn)" stroke-width="11" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="61"/>
+            </svg>
+            <div class="gv" style="color:var(--warn)">61</div>
+            <div class="gl">Mobile</div>
+          </div>
+          <div class="gauge">
+            <svg viewBox="0 0 120 70" aria-hidden="true">
+              <path class="arc-track" d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke-width="11" stroke-linecap="round"/>
+              <path d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="var(--good)" stroke-width="11" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="8"/>
+            </svg>
+            <div class="gv" style="color:var(--good)">95</div>
+            <div class="gl">Desktop</div>
+          </div>
+        </div>
+        <div class="cls">
+          <div class="clshead"><span>Layout shift on load</span><b>Poor</b></div>
+          <div class="clstrack"><div class="needle"></div></div>
+        </div>
+        <p>Most of your visitors are on a phone, and your home page is where they land. The
+          content also shifts around as the page loads, which feels broken.</p>
+      </div>
+
+      <!-- gbp completeness -->
+      <div class="card span2">
+        <span class="ctag warn">Quick wins</span>
+        <h3>Your Google profile is only part-finished</h3>
+        <div class="gbp">
+          <svg class="ring" width="132" height="132" viewBox="0 0 132 132" aria-label="Profile 2 of 6 essentials complete">
+            <circle cx="66" cy="66" r="56" fill="none" stroke="#E4E7DE" stroke-width="13"/>
+            <circle cx="66" cy="66" r="56" fill="none" stroke="var(--warn)" stroke-width="13" stroke-linecap="round"
+              stroke-dasharray="351.9" stroke-dashoffset="234.6" transform="rotate(-90 66 66)"/>
+            <text x="66" y="62" text-anchor="middle" class="rv">2/6</text>
+            <text x="66" y="82" text-anchor="middle" class="rl">complete</text>
+          </svg>
+          <div class="checklist">
+            <div class="ck yes"><span class="mk" aria-hidden="true">&#10003;</span>Profile claimed</div>
+            <div class="ck yes"><span class="mk" aria-hidden="true">&#10003;</span>Photos added (65)</div>
+            <div class="ck no"><span class="mk" aria-hidden="true">&times;</span>Opening hours not set</div>
+            <div class="ck no"><span class="mk" aria-hidden="true">&times;</span>No "book online" link</div>
+            <div class="ck no"><span class="mk" aria-hidden="true">&times;</span>No reviews invited</div>
+            <div class="ck no"><span class="mk" aria-hidden="true">&times;</span>"Mental health" listed on Google, but no matching page on your site</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-labelledby="s-cta">
+    <div class="cta">
+      <div class="kicker">This is the outside-in view</div>
+      <h2 id="s-cta">The full audit looks inside, where the real numbers live</h2>
+      <p>Everything above came from public data. The full audit connects your Search Console
+        and Analytics, turning these outside estimates into your real numbers: actual clicks,
+        the long-tail searches third-party tools can't see, and where your enquiries truly come from.</p>
+      <div class="blind">
+        <span class="b">Real clicks &amp; CTR per search</span>
+        <span class="b">Long-tail queries tools miss</span>
+        <span class="b">Pages Google is ignoring</span>
+        <span class="b">Where enquiries come from</span>
+        <span class="b">Lead &amp; call tracking</span>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">
+    Prepared from public data only, no account access was used for this snapshot.<br>
+    Built to the same standard as the service it describes: <b>accessible, clear, person-first.</b>
+  </p>
+
+</main>
+</body>
+</html>

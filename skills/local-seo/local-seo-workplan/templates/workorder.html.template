@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!--
+  INTERNAL WEEKLY WORK ORDER TEMPLATE
+  Fill {{TOKENS}} from clients/<name>/workplan/week-<date>.md (built from the report snapshot).
+  Repeatable sections marked BEGIN/END, duplicate the inner block once per item.
+  TASK_PRIO_CLASS: p1 (red, do-first) | p2 (gold) | p3 (moss).
+  Keep the task list capped at ~5-7. This is internal ops, never sent to the client.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Order · {{CLIENT_NAME}} · w/e {{WEEK_ENDING}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1c16; --bg-2:#13241c; --panel:#16291f; --panel-2:#1b3327;
+    --cream:#eef2e9; --moss:#8fb89a; --dim:#6f8a76; --line:rgba(143,184,154,.16);
+    --gold:#e0b15f; --rust:#e0795a; --green:#5fd089; --amber:#e0b15f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Schibsted Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--cream);line-height:1.5;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(900px 500px at 90% -10%,rgba(224,177,95,.08),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(95,208,137,.07),transparent 55%)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 26px}
+  .mono{font-family:"JetBrains Mono",monospace}
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none}}
+  header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--bg-2),transparent)}
+  header .wrap{padding:40px 26px 30px}
+  .tagrow{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  .tagrow .live{color:var(--green)}
+  .tagrow .live::before{content:"●";margin-right:6px;font-size:.7em;vertical-align:middle}
+  h1{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(2rem,5vw,3rem);margin:18px 0 4px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--gold)}
+  .meta{color:var(--moss);font-size:.95rem}
+  .baseline{margin-top:16px;font-size:.82rem;color:var(--dim);border:1px solid var(--line);display:inline-block;padding:.4rem .8rem;border-radius:8px}
+  main{padding:38px 0 20px}
+  .sech{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--moss);margin:0 0 16px;display:flex;align-items:center;gap:12px}
+  .sech::after{content:"";flex:1;height:1px;background:var(--line)}
+  .task{display:grid;grid-template-columns:42px 1fr;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:14px;position:relative;overflow:hidden}
+  .task::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--prio,var(--moss))}
+  .task .rank{font-family:"Fraunces",serif;font-style:italic;font-size:1.6rem;color:var(--prio,var(--moss));line-height:1}
+  .task h3{font-size:1.12rem;font-weight:600;letter-spacing:-.01em}
+  .why{color:var(--moss);font-size:.92rem;margin:7px 0 14px}
+  .why b{color:var(--cream)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:.72rem;letter-spacing:.03em;padding:.34rem .65rem;border-radius:999px;border:1px solid var(--line);color:var(--moss)}
+  .chip.skill{background:rgba(95,208,137,.1);border-color:rgba(95,208,137,.3);color:var(--green)}
+  .chip.eff{background:rgba(224,177,95,.08)}
+  .chip.metric{font-family:"JetBrains Mono",monospace;background:var(--panel-2)}
+  .p1{--prio:var(--rust)} .p2{--prio:var(--gold)} .p3{--prio:var(--moss)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  @media(max-width:680px){.grid2{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .panel h4{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--moss);margin-bottom:12px}
+  .panel ul{list-style:none}
+  .panel li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:.9rem;color:var(--cream)}
+  .panel li:last-child{border-bottom:none}
+  .panel li span{color:var(--dim);font-size:.82rem}
+  .notes{margin-top:26px;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:20px 22px;font-size:.85rem;color:var(--moss)}
+  .notes b{color:var(--gold)}
+  .win{color:var(--green)}
+  footer{padding:30px 0 60px;color:var(--dim);font-size:.78rem}
+  footer .wrap{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap reveal">
+    <div class="tagrow"><span class="live">Internal work order</span><span>{{AGENCY_NAME}} · ops</span></div>
+    <h1>What to <em>work on</em> this week</h1>
+    <div class="meta mono">{{CLIENT_NAME}} · week ending {{WEEK_ENDING}}</div>
+    <div class="baseline">{{BASELINE_NOTE}}</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="sech reveal">Do this week · capped to what one person can ship</div>
+
+  <!-- BEGIN task (repeat per action; PRIO_CLASS = p1|p2|p3; add a "Priority 1" chip only on the top item) -->
+  <div class="task {{TASK_PRIO_CLASS}} reveal">
+    <div class="rank">{{TASK_RANK}}</div>
+    <div>
+      <h3>{{TASK_TITLE}}</h3>
+      <p class="why"><b>Signal:</b> {{TASK_WHY}}</p>
+      <div class="chips"><span class="chip metric">{{TASK_METRIC}}</span><span class="chip skill">{{TASK_SKILL}}</span><span class="chip eff">Effort: {{TASK_EFFORT}}</span>{{TASK_EXTRA_CHIP}}</div>
+    </div>
+  </div>
+  <!-- END task -->
+
+  <div class="grid2">
+    <div class="panel reveal">
+      <h4>Recurring · every week</h4>
+      <ul>
+        <!-- BEGIN recurring_item -->
+        <li>{{RECURRING_ITEM}} <span>,  {{RECURRING_NOTE}}</span></li>
+        <!-- END recurring_item -->
+      </ul>
+    </div>
+    <div class="panel reveal">
+      <h4>Next up · deferred</h4>
+      <ul>
+        <!-- BEGIN nextup_item -->
+        <li>{{NEXTUP_ITEM}} <span>,  {{NEXTUP_NOTE}}</span></li>
+        <!-- END nextup_item -->
+      </ul>
+    </div>
+  </div>
+
+  <div class="notes reveal">
+    <b>Data notes:</b> {{DATA_NOTES}}<br>
+    <span class="win">▲ Win to surface to client:</span> {{WIN_NOTE}}
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Generated by <b>local-seo-workplan</b> from <span class="mono">{{SNAPSHOT_FILE}}</span></div>
+    <div>{{AGENCY_NAME}} · internal</div>
+  </div>
+</footer>
+
+</body>
+</html>

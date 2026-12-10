@@ -1,0 +1,16 @@
+{
+  "_note": "Copy to brand.json next to each project's build.py. Any colour you change here replaces the default in every file build.py writes. Omit a key to keep the default.",
+  "window_title": "you.exe",
+  "colors": {
+    "primary": "#458DFF",
+    "primary_light": "#78B0FF",
+    "primary_dark": "#3A7FF0",
+    "title_bar_from": "#1E3F9E",
+    "ink": "#0B1B3A",
+    "canvas": "#EDF3FE",
+    "accent": "#F26A0F",
+    "accent_light": "#FF8F44",
+    "accent_mid": "#F0650C",
+    "accent_dark": "#DE5600"
+  }
+}

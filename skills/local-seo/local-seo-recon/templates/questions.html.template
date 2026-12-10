@@ -1,0 +1,211 @@
+<!--
+  ============================================================================
+  DISCOVERY QUESTIONS TEMPLATE  (the onboarding-call agenda)
+  Worked example = Acme Support Services. To reuse it:
+   1. Keep the <style> block VERBATIM (same design system as the recon report).
+   2. Part 1 "What we found, and what we need to ask" = GAP-DRIVEN questions.
+      One .q card per recon finding that needs a "why". Set the .trigger chip to
+      the finding ("Because: 0 reviews showing"). Card class: gap (red, serious)
+      or warn (amber, quick win). NEVER ask anything the recon already answered.
+   3. Part 2 "About your business" = the INVISIBLE-TO-PUBLIC questions
+      (economics, lead flow, goals, assets). These are mostly fixed across clients;
+      keep them unless a recon finding makes one redundant.
+   4. Part 3 = the access checklist (GSC / GA4 / GBP). Fixed.
+  Pairing: this agenda is generated from the SAME recon JSON as recon.html, so
+  every Part-1 question traces to a finding in that report.
+  ============================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discovery Session, Acme Support Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E7EAE3; --surface:#FBFBF7; --ink:#16201F; --muted:#647069;
+    --teal:#16524C; --teal-deep:#0E3B36; --teal-soft:#3E7A72;
+    --good:#5C8A66; --warn:#C68A39; --bad:#B14E3A; --line:#D6D9CE;
+    --good-bg:#E4EEE3; --warn-bg:#F4E8D2; --bad-bg:#F2E0D8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+
+  .hero{background:radial-gradient(120% 140% at 85% 0%,#1c625b 0%,var(--teal) 45%,var(--teal-deep) 100%);color:#eaf2f0;padding:54px 0 46px}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#8fc6bd}
+  .hero h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(40px,7vw,64px);line-height:1.02;letter-spacing:-.015em;margin:14px 0 6px}
+  .hero .who{font-size:16px;color:#a9cbc5;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .hero .who span::after{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:#5e918a;margin-left:10px;vertical-align:middle}
+  .hero .who span:last-child::after{display:none}
+  .lead{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);line-height:1.45;color:#f3f8f6;margin:28px 0 0;max-width:46ch}
+  .lead b{font-weight:600;color:#fff;background:linear-gradient(transparent 62%,rgba(198,138,57,.45) 62%)}
+  .legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:26px;font-size:13px;color:#bcd6d0}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:middle}
+
+  section{padding:48px 0 4px}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-soft);margin-bottom:8px}
+  .sec-title{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(25px,3.4vw,32px);letter-spacing:-.01em;line-height:1.12;margin-bottom:8px}
+  .sec-intro{color:var(--muted);max-width:62ch;margin-bottom:26px}
+
+  .q{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:24px 26px;margin-bottom:16px;border-left:5px solid var(--teal-soft)}
+  .q.gap{border-left-color:var(--bad)}
+  .q.warn{border-left-color:var(--warn)}
+  .trigger{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:4px 11px;border-radius:20px;margin-bottom:13px;background:var(--bad-bg);color:var(--bad)}
+  .trigger.warn{background:var(--warn-bg);color:#a06a1f}
+  .trigger.neutral{background:#e6ece6;color:var(--teal)}
+  .q h3{font-family:'Fraunces',serif;font-weight:600;font-size:20px;line-height:1.2;margin-bottom:12px}
+  .q ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .q li{position:relative;padding-left:26px;color:var(--ink);font-size:15.5px}
+  .q li::before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--teal-soft)}
+  .q.gap li::before{background:var(--bad)} .q.warn li::before{background:var(--warn)}
+  .q .note{margin-top:13px;font-size:13px;color:var(--muted);font-style:italic}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid2 .q{margin-bottom:0}
+
+  .access{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:26px}
+  .access h3{font-family:'Fraunces',serif;font-weight:600;font-size:20px;margin-bottom:4px}
+  .access p{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+  .ck{display:flex;align-items:flex-start;gap:12px;font-size:15px;padding:11px 0;border-top:1px solid var(--line)}
+  .ck:first-of-type{border-top:none}
+  .ck .mk{flex:none;width:22px;height:22px;border-radius:7px;background:#e6ece6;color:var(--teal);display:grid;place-items:center;font-weight:800;font-size:12px;margin-top:1px}
+  .ck b{font-weight:600} .ck span.d{color:var(--muted);font-size:13.5px;display:block}
+
+  .foot{text-align:center;color:var(--muted);font-size:12.5px;padding:36px 0 48px;line-height:1.7}
+  .foot b{color:var(--teal)}
+
+  @media (max-width:680px){ .grid2{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Onboarding · Discovery Session</div>
+    <h1>Acme Support Services</h1>
+    <div class="who"><span>NDIS &amp; Disability Support</span><span>Melbourne, VIC</span><span>Call agenda</span></div>
+    <p class="lead">We've already done the homework on everything public. This conversation
+      is only for the things <b>only you can answer</b>: the why behind what we found, and
+      the numbers no tool can see.</p>
+    <div class="legend">
+      <span><i style="background:var(--bad)"></i>Raised by the recon</span>
+      <span><i style="background:var(--warn)"></i>Quick win to confirm</span>
+      <span><i style="background:var(--teal-soft)"></i>About your business</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-labelledby="s-a">
+    <div class="kicker">Part 1</div>
+    <h2 class="sec-title" id="s-a">What we found, and what we need to ask</h2>
+    <p class="sec-intro">Each of these comes from the snapshot we ran on your public presence.
+      We're not asking what we already know, we're asking the why.</p>
+
+    <div class="q gap">
+      <span class="trigger">Because: 0 reviews showing</span>
+      <h3>Reviews</h3>
+      <ul>
+        <li>Are you asking clients for Google reviews today? If so, how?</li>
+        <li>Is there an NDIS or privacy reason participants don't review publicly? (This changes our whole approach.)</li>
+        <li>Would your happiest clients, families, or support coordinators be open to leaving one?</li>
+      </ul>
+    </div>
+
+    <div class="q gap">
+      <span class="trigger">Because: ranking on page 3, not page 1</span>
+      <h3>Which services matter most</h3>
+      <ul>
+        <li>Which 2-3 services actually make you the most money? (We lift those first, not just the biggest keyword.)</li>
+        <li>Are there services you'd rather NOT get more enquiries for right now, for capacity reasons?</li>
+      </ul>
+      <p class="note">You rank for the right terms (support coordination, hoarding help, NDIS coordination), all stuck on page 3+.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="q warn">
+        <span class="trigger warn">Because: category with no page</span>
+        <h3>Mental health support</h3>
+        <ul>
+          <li>It's listed on your Google profile but has no page on your site, active service or legacy?</li>
+          <li>If active: who's the buyer and what's a good enquiry?</li>
+        </ul>
+      </div>
+      <div class="q warn">
+        <span class="trigger warn">Because: 14 links, no booking link</span>
+        <h3>Links &amp; bookings</h3>
+        <ul>
+          <li>Any NDIS directories, local networks, or partner orgs you belong to? (Easy first links.)</li>
+          <li>Do enquiries come by phone, online, or both? What's the preferred path?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-b">
+    <div class="kicker">Part 2</div>
+    <h2 class="sec-title" id="s-b">About your business</h2>
+    <p class="sec-intro">No tool can see these, and we need them to price the work and put effort
+      where it pays off.</p>
+
+    <div class="grid2">
+      <div class="q">
+        <span class="trigger neutral">Economics</span>
+        <h3>What a client is worth</h3>
+        <ul>
+          <li>Roughly what's a new client worth (monthly value × how long they stay)?</li>
+          <li>How many new clients could you take on right now?</li>
+        </ul>
+      </div>
+      <div class="q">
+        <span class="trigger neutral">Lead flow</span>
+        <h3>How clients find you today</h3>
+        <ul>
+          <li>Mostly referrals, coordinators, Google, word of mouth?</li>
+          <li>Do you track where enquiries come from, or do they just arrive?</li>
+        </ul>
+      </div>
+      <div class="q">
+        <span class="trigger neutral">Direction</span>
+        <h3>Goals &amp; constraints</h3>
+        <ul>
+          <li>6-12 months out, what does success look like?</li>
+          <li>Any compliance, brand, or tone rules we must follow posting on your behalf?</li>
+          <li>Anything off-limits, claims you can't make, topics to avoid?</li>
+        </ul>
+      </div>
+      <div class="q">
+        <span class="trigger neutral">Logistics</span>
+        <h3>Assets &amp; people</h3>
+        <ul>
+          <li>Logo, brand colours, photos we can use for Google posts?</li>
+          <li>Who's our point of contact, and who approves review replies?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-c">
+    <div class="kicker">Part 3</div>
+    <h2 class="sec-title" id="s-c">Access we'll set up after the call</h2>
+    <p class="sec-intro">Quick, read-only in most cases. We'll send a click-by-click guide so it takes a few minutes.</p>
+    <div class="access">
+      <div class="ck"><span class="mk">1</span><div><b>Google Search Console</b><span class="d">Turns our rank estimates into your real click data.</span></div></div>
+      <div class="ck"><span class="mk">2</span><div><b>Google Analytics 4</b><span class="d">So we can see, and fix, how leads are tracked.</span></div></div>
+      <div class="ck"><span class="mk">3</span><div><b>Google Business Profile manager</b><span class="d">So we can post, reply to reviews, and set your hours.</span></div></div>
+    </div>
+  </section>
+
+  <p class="foot">
+    Prepared from a public-data snapshot, no account access was used to build this agenda.<br>
+    <b>We ask only what we can't already find.</b>
+  </p>
+
+</main>
+</body>
+</html>

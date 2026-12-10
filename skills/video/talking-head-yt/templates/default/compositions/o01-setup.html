@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="o01-setup" data-width="1920" data-height="1080">
+    <div class="k-overlay">
+      <div class="chip-row">
+        <div class="chip" id="o01-c0"><span class="tile"><img src="assets/logos/claude_code.png" alt="Claude Code" /></span>Claude Code for SEO</div>
+        <div class="chip solid" id="o01-c1"><span class="tile"><svg class="k-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg></span>A few months ago</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="o01-setup"]');
+      const $ = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+      KIT.chips(tl, [{ el: $("#o01-c0"), w: 640, at: 0.6 }, { el: $("#o01-c1"), w: 560, at: 1.7 }], 2.65);
+      window.__timelines["o01-setup"] = tl;
+    })();
+  </script>
+</template>

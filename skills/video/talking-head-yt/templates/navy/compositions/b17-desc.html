@@ -1,0 +1,210 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #b17-card {
+      left: 96px;
+      top: 84px;
+      width: 760px;
+      height: 704px;
+      border-radius: 26px;
+    }
+    #b17-card .h {
+      position: absolute;
+      left: 44px;
+      top: 40px;
+      font-size: 48px;
+      letter-spacing: -0.02em;
+    }
+    #b17-card .k-skel {
+      position: absolute;
+      left: 44px;
+      height: 22px;
+      border-radius: 11px;
+    }
+    #b17-link {
+      position: absolute;
+      left: 44px;
+      top: 296px;
+      width: 672px;
+      height: 156px;
+      border-radius: 20px;
+      background: #121c3a;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding: 0 30px;
+      font-size: 72px;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+    #b17-link i {
+      width: 96px;
+      height: 96px;
+    }
+    #b17-link svg {
+      stroke-width: 2.4;
+    }
+    #b17-more {
+      position: absolute;
+      left: 44px;
+      top: 616px;
+      font-size: 44px;
+    }
+    #b17-eye {
+      left: 912px;
+      top: 92px;
+    }
+    #b17-title {
+      left: 912px;
+      top: 132px;
+      font-size: 100px;
+      white-space: nowrap;
+    }
+    .b17-row {
+      position: absolute;
+      left: 912px;
+      width: 912px;
+      height: 118px;
+      border-radius: 18px;
+      background: #0d1530;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 0 24px;
+      font-size: 46px;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+    .b17-row .kb-tick {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      background: #17244a;
+    }
+    #b17-works {
+      left: 96px;
+      top: 828px;
+      width: 1728px;
+      height: 156px;
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 36px;
+      font-size: 46px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    #b17-works img {
+      width: 88px;
+      height: 88px;
+    }
+    .b17-ai {
+      flex: none;
+      width: 88px;
+      height: 88px;
+      border-radius: 14px;
+      background: #17244a;
+      border: 1.5px solid rgba(140, 170, 230, 0.26);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      color: #a8bbdd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .b17-ai svg {
+      width: 50px;
+      height: 50px;
+    }
+    #b17-div {
+      flex: none;
+      width: 1px;
+      height: 88px;
+      background: rgba(140, 170, 230, 0.26);
+      margin: 0 12px;
+    }
+  </style>
+  <div id="root" data-composition-id="b17-desc" data-width="1920" data-height="1080">
+    <div class="k-canvas">
+      <!-- a video description box -->
+      <div id="b17-card" class="k-abs k-card">
+        <div class="h k-ui k-grey">Description</div>
+        <span class="k-skel" style="top: 138px; width: 620px"></span>
+        <span class="k-skel" style="top: 186px; width: 500px"></span>
+        <span class="k-skel" style="top: 234px; width: 560px"></span>
+        <div id="b17-link" class="k-ui k-lit">
+          <i id="b17-li" class="k-tile"><svg class="k-ic" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg></i>
+          <span><span id="b17-free">Free</span> prompt</span>
+        </div>
+        <span class="k-skel" style="top: 498px; width: 580px"></span>
+        <span class="k-skel" style="top: 546px; width: 420px"></span>
+        <div id="b17-more" class="k-ui k-grey">...more</div>
+      </div>
+
+      <!-- what the prompt does -->
+      <div id="b17-eye" class="k-abs k-eyebrow">What it does</div>
+      <div id="b17-title" class="k-abs k-title">Paste it <span class="k-grad">once</span></div>
+      <div class="b17-row k-ui k-lit" style="top: 262px"><span class="kb-tick k-tile green"><svg class="k-ic" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg></span>It interviews you</div>
+      <div class="b17-row k-ui k-lit" style="top: 398px"><span class="kb-tick k-tile green"><svg class="k-ic" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg></span>A goal and three priorities</div>
+      <div class="b17-row k-ui k-lit" style="top: 534px"><span class="kb-tick k-tile green"><svg class="k-ic" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg></span>Builds the board</div>
+      <div class="b17-row k-ui k-lit" style="top: 670px"><span class="kb-tick k-tile green"><svg class="k-ic" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg></span>Writes its own rule to refuse you</div>
+
+      <!-- "it works in Claude, but ... any AI that has permanent instructions" -->
+      <div id="b17-works" class="k-abs k-card k-ui">
+        <span id="b17-wc" style="display: flex; align-items: center; gap: 18px"><span class="k-grey">Works in</span><img src="assets/logos/claude.png" alt="" />Claude</span>
+        <span id="b17-div"></span>
+        <span id="b17-wa" style="display: flex; align-items: center; gap: 18px">
+          <span class="b17-ai"><svg class="k-ic" viewBox="0 0 24 24"><path d="M12 3l2.200 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z" /></svg></span>
+          <span class="b17-ai"><svg class="k-ic" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3" /><path d="M12 8V4M9.500 13v1.500M14.500 13v1.500" /></svg></span>
+          <span>any AI with permanent instructions</span>
+        </span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="b17-desc"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => Array.from(root.querySelectorAll(s));
+      const START = 365.16;
+      const A = (t) => Math.max(0, t - START);
+      const tl = gsap.timeline({ paused: true });
+
+      const rows = $$(".b17-row");
+      tl.fromTo([$("#b17-eye"), $("#b17-title")].concat(rows), { opacity: 0.35 }, { opacity: 0.35, duration: 0.01 }, 0);
+      tl.fromTo([$("#b17-wc"), $("#b17-wa"), $("#b17-div")], { opacity: 0.55 }, { opacity: 0.55, duration: 0.01 }, 0);
+      tl.fromTo($("#b17-works"), { opacity: 0.6 }, { opacity: 0.6, duration: 0.01 }, 0);
+
+      // "the prompts will be in the video description below, and of course for free"
+      tl.fromTo($("#b17-card"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: KIT.EASE }, 0.05);
+      tl.to($("#b17-link"), { "--edge": 1, "--lit": 1, backgroundColor: "#10285a", duration: 0.28, ease: "power3.out" }, A(366.48));
+      tl.to($("#b17-li"), { "--on": 1, duration: 0.28, ease: "power3.out" }, A(366.48));
+      tl.to($("#b17-free"), { color: "#34d6f7", duration: 0.2 }, A(367.66));
+      tl.to($("#b17-link"), { scale: 1.03, duration: 0.12, ease: "power2.out" }, A(367.66));
+      tl.to($("#b17-link"), { scale: 1, duration: 0.3, ease: "power2.out" }, A(367.78));
+
+      // "paste it once": then one tick per thing it does
+      tl.to([$("#b17-eye"), $("#b17-title")], { opacity: 1, duration: 0.25, ease: "power3.out" }, A(368.2));
+      // one glow at a time: the link keeps its cyan hairline, the glow moves on to the rows
+      tl.to($("#b17-link"), { "--lit": 0, duration: 0.3, ease: "power2.out" }, A(369.77));
+      [369.77, 371.15, 372.71, 374.04].forEach((t, i) => {
+        tl.to(rows[i], { opacity: 1, "--edge": 1, "--lit": 1, duration: 0.25, ease: "power3.out" }, A(t));
+        if (i) tl.to(rows[i - 1], { "--edge": 0, "--lit": 0, duration: 0.3, ease: "power2.out" }, A(t));
+        tl.to(rows[i].querySelector(".kb-tick"), { "--on": 1, color: "#042414", duration: 0.25, ease: "power3.out" }, A(t));
+        tl.fromTo(rows[i].querySelector(".kb-tick"), { scale: 0.8 }, { scale: 1, duration: 0.25, ease: "power3.out" }, A(t));
+      });
+
+      // "it works in Claude, but ... any AI that has some sort of permanent instructions"
+      tl.to(rows[3], { "--edge": 0, "--lit": 0, duration: 0.3, ease: "power2.out" }, A(375.96));
+      tl.to($("#b17-works"), { opacity: 1, duration: 0.25 }, A(375.96));
+      tl.to($("#b17-wc"), { opacity: 1, duration: 0.25, ease: "power3.out" }, A(376.21));
+      tl.to([$("#b17-div"), $("#b17-wa")], { opacity: 1, duration: 0.3, ease: "power3.out" }, A(378.0));
+      tl.to($$(".b17-ai"), { borderColor: "#34d6f7", color: "#f2f7ff", duration: 0.25, stagger: 0.12 }, A(378.0));
+
+      window.__timelines["b17-desc"] = tl;
+    })();
+  </script>
+</template>

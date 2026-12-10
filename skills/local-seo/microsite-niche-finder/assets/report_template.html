@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niche Finder Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --page:#E9ECE6; --sheet:#FFFFFF; --ink:#18243A; --muted:#556272; --rule:#DCE1DA; --soft:#EEF1EC;
+    --survey:#2F5D8A; --meter-off:#E4E8E2; --quad:#E3F1E8;
+    --weak:#16764A; --weak-bg:#E3F1E8; --medium:#D9A21B; --medium-ink:#7A5600; --medium-bg:#FBF1D6; --wall:#A61E3A; --wall-bg:#F7E1E5;
+    --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif; --body:"Source Sans 3",ui-sans-serif,system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --page:#0F141C; --sheet:#171E29; --ink:#E7ECF2; --muted:#9AA6B4; --rule:#2A3443; --soft:#212B38;
+    --survey:#7FA8D6; --meter-off:#2A3443; --quad:#173126;
+    --weak:#5FCB93; --weak-bg:#173126; --medium:#E6B53E; --medium-ink:#E6B53E; --medium-bg:#3A2E12; --wall:#F07A8E; --wall-bg:#3A1A22;
+  }}
+  :root[data-theme="dark"]{
+    --page:#0F141C; --sheet:#171E29; --ink:#E7ECF2; --muted:#9AA6B4; --rule:#2A3443; --soft:#212B38;
+    --survey:#7FA8D6; --meter-off:#2A3443; --quad:#173126;
+    --weak:#5FCB93; --weak-bg:#173126; --medium:#E6B53E; --medium-ink:#E6B53E; --medium-bg:#3A2E12; --wall:#F07A8E; --wall-bg:#3A1A22;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 16px 48px}
+  .sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+  h1,h2,h3{font-family:var(--display);margin:0}
+  .muted{color:var(--muted)}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible,.dot:focus-visible{outline:3px solid var(--survey);outline-offset:2px;border-radius:4px}
+
+  .head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:24px 32px;border-bottom:1px solid var(--rule)}
+  .head h1{font-weight:800;font-size:30px;line-height:1.15}
+  .head p{margin:4px 0 0}
+  .badge{display:flex;align-items:baseline;gap:10px;padding:10px 18px;border-radius:12px}
+  .badge b{font-family:var(--display);font-size:34px;font-weight:800;line-height:1}
+  .badge span{font-weight:600}
+  .v-go{background:var(--weak-bg);color:var(--weak)} .v-maybe{background:var(--medium-bg);color:var(--medium-ink)} .v-no{background:var(--wall-bg);color:var(--wall)}
+  .reason{padding:16px 32px;border-bottom:1px solid var(--rule);font-size:18px;font-weight:600;max-width:80ch}
+
+  .grid{display:grid;grid-template-columns:1.2fr 1fr}
+  .plot{padding:24px 28px;border-right:1px solid var(--rule);position:relative}
+  .side{padding:24px 28px}
+  .sec-h{font-size:19px;font-weight:600;margin-bottom:2px}
+  .lede{color:var(--muted);margin:0 0 12px;font-size:15px}
+  svg.chart{width:100%;height:auto;display:block}
+  .dot{cursor:pointer}
+  .dot circle{stroke:var(--sheet);stroke-width:2}
+  .dot.on circle{stroke:var(--ink);stroke-width:3}
+  .dot text{font:600 14px var(--body);fill:var(--ink)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--sheet);font-size:14px;padding:6px 10px;border-radius:6px;opacity:0;max-width:260px}
+
+  .status{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:3px 10px 3px 8px;border-radius:999px;white-space:nowrap}
+  .status svg{width:14px;height:14px}
+  .s-Weak{background:var(--weak-bg);color:var(--weak)} .s-Medium{background:var(--medium-bg);color:var(--medium-ink)} .s-Wall{background:var(--wall-bg);color:var(--wall)}
+  .town-h{display:flex;gap:10px;align-items:center;font-size:20px;font-weight:600;margin-bottom:4px}
+  .mini-h{font-size:15px;font-weight:700;margin:20px 0 6px}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th{text-align:left;font-weight:600;color:var(--muted);padding:0 8px 6px 0;border-bottom:1px solid var(--rule)}
+  td{padding:7px 8px 7px 0;border-bottom:1px dashed var(--rule);vertical-align:top}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  .biz{font-weight:700;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+  .biz.best{color:var(--weak)}
+  .sub{display:block;font-size:13px;color:var(--muted)}
+  .tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:5px;background:var(--soft);color:var(--muted);white-space:nowrap}
+  .serp{list-style:none;margin:0;padding:0}
+  .serp li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;padding:6px 0;border-bottom:1px dashed var(--rule);font-size:15px}
+  .serp li>span:first-child{color:var(--muted)}
+  .checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .ck{font-size:13px;padding:2px 8px;border-radius:5px}
+  .ck.pass{background:var(--weak-bg);color:var(--weak)} .ck.fail{background:var(--wall-bg);color:var(--wall)} .ck.nd{background:var(--soft);color:var(--muted)}
+  .warn{margin:0;padding:12px 32px;background:var(--medium-bg);color:var(--medium-ink);font-weight:600;border-bottom:1px solid var(--rule)}
+  .flags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+
+  .band{border-top:1px solid var(--rule);padding:24px 32px 28px}
+  .kwgrid{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:start}
+  .kwstat b{display:block;font-family:var(--display);font-size:44px;line-height:1;color:var(--survey)}
+  .kwstat>span{display:block;font-weight:600;margin-top:6px}
+  .why{margin:2px 0 0;font-size:15px;color:var(--muted);max-width:46ch}
+  .barcell{width:28%}
+  .vbar{display:block;height:8px;border-radius:0 4px 4px 0;background:var(--survey)}
+  tr.main td{font-weight:700}
+
+  .ev{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+  .ev li{padding:14px 0;border-bottom:1px dashed var(--rule)}
+  .ev-top{display:grid;grid-template-columns:1fr auto 34px;gap:12px;align-items:center}
+  .ev-top b:last-child{text-align:right}
+  .meter{display:flex;gap:3px}
+  .meter i{display:block;width:22px;height:8px;border-radius:2px;background:var(--meter-off)}
+  .meter i.on{background:var(--survey)}
+  .ev-num{margin:4px 0 0;font-size:15px}
+  .ev-num b{font-family:var(--display);font-size:20px;color:var(--survey);margin-right:3px}
+  .total{display:flex;flex-direction:column;justify-content:center;border-radius:10px;padding:14px 18px!important;border:0!important;margin-top:10px}
+  .total b{font-family:var(--display);font-size:26px}
+
+  .foot{padding:16px 32px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+  .foot ul{margin:6px 0 0;padding-left:18px}
+
+  @media (max-width:760px){
+    .head,.reason,.band,.foot{padding-left:18px;padding-right:18px}
+    .head h1{font-size:24px}
+    .grid{grid-template-columns:1fr}.plot{border-right:0;border-bottom:1px solid var(--rule);padding:20px 18px}.side{padding:20px 18px}
+    .kwgrid{grid-template-columns:1fr;gap:18px}.barcell{display:none}
+    .ev{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<!--
+  HOW TO FILL THIS TEMPLATE
+  Replace ONLY the JSON inside <script id="report-data">. Do not edit the HTML, CSS or the render script.
+  Every number must come from a tool call. Unknown values: use null and the page shows "no data".
+-->
+<script id="report-data" type="application/json">
+{
+  "niche": "Gutter cleaning",
+  "region": "Staffordshire",
+  "path": "operator",
+  "date": "21 Oct 2026",
+  "currency": "£",
+  "verdict": "Go",
+  "total": 26,
+  "reason": "Leads are cheap to win and two towns have no real local competitor, but the season is short.",
+  "keywords_total": 4420,
+  "keywords_note": "Town names often show small volumes in keyword tools. That is normal: people in each town still search the main terms and Google shows them local results.",
+  "keywords": [
+    {"keyword": "gutter cleaning", "volume": 1900, "cpc": 2.40, "main": true},
+    {"keyword": "gutter cleaning near me", "volume": 1300, "cpc": 3.10},
+    {"keyword": "gutter cleaning tamworth", "volume": null, "cpc": null}
+  ],
+  "scores": [
+    {"name": "Lead value", "score": 4, "number": "£3.10", "label": "a click for “gutter cleaning near me”", "why": "Advertisers pay that per visit, so a real enquiry is worth £15 to £30 to a buyer."}
+  ],
+  "towns": [
+    {
+      "name": "Tamworth", "rating": "Weak", "competition": 8, "buyers_count": 6,
+      "summary": "Directories and national network pages fill page one.",
+      "flags": ["AI overview", "No ads"],
+      "map_pack_leader": {"name": "Sample Gutters Ltd", "reviews": 10},
+      "serp": [
+        {"pos": 1, "name": "national-network.example", "url": "https://national-network.example/", "type": "Network page"}
+      ],
+      "competitor_sites": [
+        {"name": "local-cleaner.example", "url": "https://local-cleaner.example/gutter-cleaning-tamworth.html", "grade": "Weak",
+         "checks": {"Title": true, "H1": true, "600+ words": false, "Alt text": false, "Schema": true, "Updated": false},
+         "note": "323 words, no image alt text, last updated May 2025"}
+      ],
+      "buyers": [
+        {"name": "Example Gutters", "url": "https://example.com", "domain": "example.com", "rating": 4.8, "reviews": 21, "ads": false, "website": "Weak", "best": true}
+      ]
+    }
+  ],
+  "warnings": [],
+  "data_notes": ["Search volumes: DataForSEO Google Ads, Staffordshire, last 12 months.", "Results pages: Google mobile, checked on 21 Oct 2026."]
+}
+</script>
+
+<div class="wrap">
+  <article class="sheet" id="app"></article>
+</div>
+
+<script>
+(function(){
+  const D = JSON.parse(document.getElementById('report-data').textContent);
+  const C = D.currency || '';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const nd = '<span class="muted">no data</span>';
+  const num = n => n == null ? nd : Number(n).toLocaleString('en');
+  const money = n => n == null ? nd : C + Number(n).toFixed(2);
+  const icons = {
+    Weak: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>',
+    Medium: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v6M8 12v1" stroke="currentColor" stroke-width="2.2"/></svg>',
+    Wall: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2"/></svg>'
+  };
+  const status = r => `<span class="status s-${esc(r)}">${icons[r] || ''}${esc(r)}</span>`;
+  const meter = n => `<div class="meter" role="img" aria-label="${n} of 5">${[1,2,3,4,5].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>`;
+  const vClass = {Go: 'v-go', Maybe: 'v-maybe', No: 'v-no'}[D.verdict] || 'v-maybe';
+  const pathText = D.path === 'rent' ? 'you rent the sites out' : 'you do the work yourself';
+  const colorVar = {Weak: 'var(--weak)', Medium: 'var(--medium)', Wall: 'var(--wall)'};
+
+  // chart geometry: x = competition 0..10 (10 = weakest), y = buyers
+  const W = 560, H = 360, L = 50, R = 520, T = 44, B = 316;
+  const maxBuyers = Math.max(4, ...D.towns.map(t => t.buyers_count || 0));
+  const X = c => L + (Math.min(10, Math.max(0, c)) / 10) * (R - L);
+  const Y = b => B - ((b || 0) / maxBuyers) * (B - T);
+  const midY = Y(maxBuyers / 2);
+  // place labels: try above, below, right, left; skip spots that overlap a placed label or the corner tag
+  const placed = [{x1: X(7) + 4, x2: X(7) + 124, y1: midY - 26, y2: midY - 4}];
+  const hit = b => placed.some(p => b.x1 < p.x2 && b.x2 > p.x1 && b.y1 < p.y2 && b.y2 > p.y1);
+  const dots = D.towns.map((t, i) => {
+    const x = X(t.competition), y = Y(t.buyers_count), w = Math.max(40, t.name.length * 7.6);
+    const opts = [[x - w / 2, y - 30], [x - w / 2, y + 14], [x + 14, y - 8], [x - 14 - w, y - 8], [x - w / 2, y - 50], [x - w / 2, y + 34]];
+    let [lx, ly] = opts.find(([a, b]) => a >= 0 && a + w <= W && b >= 0 && !hit({x1: a, x2: a + w, y1: b, y2: b + 18})) || opts[0];
+    placed.push({x1: lx, x2: lx + w, y1: ly, y2: ly + 18});
+    return `<g class="dot${i === 0 ? ' on' : ''}" tabindex="0" role="button" data-i="${i}" aria-label="${esc(t.name)}: ${esc(t.rating)}, ${t.buyers_count ?? 'no'} buyers">
+      <circle cx="${x}" cy="${y}" r="9" fill="${colorVar[t.rating]}"/>
+      <text x="${lx}" y="${ly + 14}">${esc(t.name)}</text></g>`;
+  }).join('');
+
+  const kwMax = Math.max(1, ...D.keywords.map(k => k.volume || 0));
+  const kwRows = D.keywords.map(k => `<tr class="${k.main ? 'main' : ''}"><td>${esc(k.keyword)}${k.main ? ' <span class="tag">Main</span>' : ''}</td><td class="num">${k.volume == null ? '<span class="muted">under 10</span>' : num(k.volume)}</td><td class="barcell" aria-hidden="true"><span class="vbar" style="width:${Math.max(2, Math.round((k.volume || 0) / kwMax * 100))}%"></span></td><td class="num">${money(k.cpc)}</td></tr>`).join('');
+
+  const ev = D.scores.map(s => `<li><div class="ev-top"><b>${esc(s.name)}</b>${meter(s.score)}<b>${s.score}/5</b></div><p class="ev-num"><b>${esc(s.number ?? 'no data')}</b>${esc(s.label)}</p><p class="why">${esc(s.why)}</p></li>`).join('')
+    + `<li class="total ${vClass}"><span><b>${D.total} of 35</b></span><span>${esc({Go: 'Go: worth building.', Maybe: 'Maybe: worth it only if you fix the weak scores first.', No: 'No: pick another niche or region.'}[D.verdict] || D.verdict)} Go needs 24 or more and at least one weak town.</span></li>`;
+
+  function townPanel(t){
+    const serp = (t.serp || []).map(r => `<li><span>${r.pos}</span><span>${r.url ? `<a class="biz" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>` : esc(r.name)}</span><span class="tag">${esc(r.type)}</span></li>`).join('');
+    const sites = (t.competitor_sites || []).map(s => `<tr><td><a class="biz" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a><span class="sub">${esc(s.note || '')}</span><div class="checks">${Object.entries(s.checks || {}).map(([k, v]) => (v == null ? `<span class="ck nd">? ${esc(k)}</span>` : `<span class="ck ${v ? 'pass' : 'fail'}">${v ? '✓' : '✗'} ${esc(k)}</span>`)).join('')}</div></td><td class="num">${status(s.grade === 'Weak' ? 'Weak' : s.grade === 'Strong' ? 'Wall' : 'Medium').replace(/>(Weak|Medium|Wall)</, '>' + esc(s.grade) + '<')}</td></tr>`).join('');
+    const buyers = (t.buyers || []).map(b => `<tr><td>${b.url ? `<a class="biz${b.best ? ' best' : ''}" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.name)}</a>` : `<span class="biz${b.best ? ' best' : ''}">${esc(b.name)}</span>`}<span class="sub">${b.domain ? esc(b.domain) + (b.website && b.website !== 'None' ? ', ' + esc(b.website).toLowerCase() + ' site' : '') : 'No website, Google profile only'}</span></td><td>${b.rating ?? '-'} (${b.reviews ?? 0})</td><td>${b.ads ? 'Yes' : 'No'}</td></tr>`).join('');
+    const best = (t.buyers || []).find(b => b.best);
+    const leader = t.map_pack_leader ? `Map pack leader: ${esc(t.map_pack_leader.name)}, ${t.map_pack_leader.reviews} reviews.` : 'No map pack on this results page.';
+    return `<div class="town-h">${esc(t.name)} ${status(t.rating)}</div>
+      <p class="lede" style="margin:0">${esc(t.summary)} ${leader}</p>
+      <div class="flags">${(t.flags || []).map(f => `<span class="tag">${esc(f)}</span>`).join('')}</div>
+      <p class="mini-h">Page one today</p><ol class="serp">${serp || '<li>' + nd + '</li>'}</ol>
+      ${sites ? `<p class="mini-h">How good are the local sites?</p><table><thead><tr><th>Site and on-page checks</th><th class="num">Grade</th></tr></thead><tbody>${sites}</tbody></table>` : ''}
+      <p class="mini-h">Who could buy the leads</p>
+      ${best ? `<p class="lede">Best buyer: ${esc(best.name)}, ${best.rating} stars from ${best.reviews} reviews${best.domain ? '' : ', no website'}${best.ads ? '' : ', no ads'}. Click a name to open their site.</p>` : ''}
+      ${buyers ? `<table><thead><tr><th>Business</th><th>Rating</th><th>Ads</th></tr></thead><tbody>${buyers}</tbody></table>` : `<p class="lede">${nd}</p>`}`;
+  }
+
+  document.title = `${D.niche} in ${D.region}: niche report`;
+  document.getElementById('app').innerHTML = `
+    <header class="head"><div><h1>${esc(D.niche)} in ${esc(D.region)}</h1><p class="muted">${D.towns.length} towns checked, ${pathText}, ${esc(D.date)}</p></div>
+      <div class="badge ${vClass}"><b>${esc(D.verdict)}</b><span>${D.total} of 35</span></div></header>
+    <p class="reason">${esc(D.reason)}</p>
+    ${(D.warnings || []).map(w => `<p class="warn">${esc(w)}</p>`).join('')}
+    <div class="grid">
+      <section class="plot" id="plot"><h2 class="sec-h">Where to build</h2>
+        <p class="lede">Top right is the sweet spot: easy page one and plenty of businesses to buy the leads. Click a town.</p>
+        <svg class="chart" viewBox="0 0 ${W} ${H + 20}" role="img" aria-label="Towns by competition and number of buyers">
+          <rect x="${X(7)}" y="${T - 20}" width="${R - X(7) + 20}" height="${midY - T + 20}" rx="8" fill="var(--quad)"/>
+          <text x="${X(7) + 8}" y="${midY - 10}" font-size="14" font-weight="700" fill="var(--weak)">Best openings</text>
+          <g stroke="var(--rule)"><line x1="${L}" y1="${T}" x2="${L}" y2="${B}"/><line x1="${L}" y1="${B}" x2="${R}" y2="${B}"/>
+          <line x1="${L}" y1="${midY}" x2="${R}" y2="${midY}" stroke-dasharray="3 4"/><line x1="${X(7)}" y1="${T}" x2="${X(7)}" y2="${B}" stroke-dasharray="3 4"/></g>
+          <text x="${R}" y="${B + 26}" text-anchor="end" font-size="14" fill="var(--muted)">Weaker competition</text>
+          <text x="${L}" y="${B + 26}" font-size="14" fill="var(--muted)">Stronger</text>
+          <text x="16" y="${T + 6}" font-size="14" fill="var(--muted)" transform="rotate(-90 16 ${T + 6})" text-anchor="end">More buyers</text>
+          ${dots}
+        </svg>
+        <div class="legend"><span><i style="background:var(--weak)"></i>Weak</span><span><i style="background:var(--medium)"></i>Medium</span><span><i style="background:var(--wall)"></i>Wall</span></div>
+        <div class="tip" id="tip"></div>
+      </section>
+      <section class="side" id="side" aria-live="polite">${D.towns.length ? townPanel(D.towns[0]) : ''}</section>
+    </div>
+    <section class="band"><h2 class="sec-h">Search demand</h2>
+      <p class="lede">Monthly Google searches in ${esc(D.region)} for the main service and the related jobs you could add pages for.</p>
+      <div class="kwgrid"><div class="kwstat"><b>${num(D.keywords_total)}</b><span>searches a month across these ${D.keywords.length} keywords</span><p class="why" style="margin-top:12px">${esc(D.keywords_note)}</p></div>
+      <table><thead><tr><th>Keyword</th><th class="num">Searches a month</th><th aria-hidden="true"></th><th class="num">Cost per click</th></tr></thead><tbody>${kwRows}</tbody></table></div>
+    </section>
+    <section class="band"><h2 class="sec-h">Niche scores</h2><p class="lede">Out of 5. The big number is what each score came from.</p><ul class="ev">${ev}</ul></section>
+    <footer class="foot">Where the numbers come from<ul>${(D.data_notes || []).map(n => `<li>${esc(n)}</li>`).join('')}</ul></footer>`;
+
+  const side = document.getElementById('side'), plot = document.getElementById('plot'), tip = document.getElementById('tip');
+  plot.querySelectorAll('.dot').forEach(d => {
+    const t = D.towns[+d.dataset.i];
+    const pick = () => { plot.querySelectorAll('.dot').forEach(o => o.classList.remove('on')); d.classList.add('on'); side.innerHTML = townPanel(t); };
+    const show = () => { const r = d.getBoundingClientRect(), p = plot.getBoundingClientRect(); tip.textContent = `${t.name}: ${t.rating}, ${t.buyers_count ?? 'no'} buyers checked. ${t.summary}`; tip.style.left = Math.max(0, r.left - p.left - 40) + 'px'; tip.style.top = (r.top - p.top - 44) + 'px'; tip.style.opacity = 1; };
+    const hide = () => tip.style.opacity = 0;
+    d.addEventListener('click', pick);
+    d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    d.addEventListener('mouseenter', show); d.addEventListener('mouseleave', hide); d.addEventListener('focus', show); d.addEventListener('blur', hide);
+  });
+})();
+</script>
+</body>
+</html>

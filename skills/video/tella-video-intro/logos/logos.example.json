@@ -1,0 +1,7 @@
+{
+ "_readme": "Copy to logos.json. Put <name>.png or .svg files in masters/, list the names in order (append only), run scripts/build_logo_sheet.py, upload sheet.png to Tella and paste its sourceId below.",
+ "tellaSourceId": "",
+ "order": [
+  "example_tool"
+ ]
+}

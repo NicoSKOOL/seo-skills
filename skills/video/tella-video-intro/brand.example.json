@@ -1,0 +1,11 @@
+{
+ "_readme": "Copy to brand.json in this skill folder (or point $INTRO_BRAND at it) and set your own colours and Tella Motion font ids. These values are the example style: light grey background, heavy Archivo headlines, one coral accent.",
+ "bg": "#E8E8E8",
+ "ink": "#2B2B2B",
+ "grey": "#7A7A7A",
+ "dark": "#2B2B2B",
+ "accent": "#DE7356",
+ "accent_light": "#EFC6BA",
+ "font_head": "archivo",
+ "font_body": "inter"
+}

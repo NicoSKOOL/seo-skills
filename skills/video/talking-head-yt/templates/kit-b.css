@@ -1,0 +1,127 @@
+/* Part B additions to the house kit (228.5 s onward). Same palette as kit.css. */
+
+/* idea card: typed request turned into a card (b04, b05) */
+.kb-idea {
+  position: absolute;
+  width: 380px;
+  height: 110px;
+  border-radius: 16px;
+  background: #1c1c1c;
+  border: 2px solid #de7356;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 20px;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 42px;
+  letter-spacing: -0.02em;
+  color: #fafafa;
+  white-space: nowrap;
+}
+.kb-idea i {
+  flex: none;
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  background: #de7356;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.kb-idea svg {
+  width: 40px;
+  height: 40px;
+  stroke-width: 2.4;
+}
+
+/* highlighter wipe behind a run of text */
+.kb-hl {
+  position: relative;
+  display: inline-block;
+}
+.kb-hl > i {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 6px;
+  background: #de7356;
+}
+.kb-hl > span {
+  position: relative;
+}
+
+/* round green tick */
+.kb-tick {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #2fa36b;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.kb-tick svg {
+  width: 38px;
+  height: 38px;
+  stroke-width: 3;
+}
+
+/* four-list board (Now, Next, Done, Parked): same column look as compositions/board.html */
+.kb-col {
+  position: absolute;
+  border-radius: 22px;
+  background: #141414;
+  border: 1px solid #242424;
+}
+.kb-colh {
+  position: absolute;
+  top: 26px;
+  left: 30px;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 42px;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.kb-colh i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #555;
+}
+.kb-card {
+  position: absolute;
+  width: 380px;
+  height: 110px;
+  border-radius: 16px;
+  background: #1c1c1c;
+  border: 2px solid #2c2c2c;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 20px;
+}
+.kb-card > i {
+  flex: none;
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  background: #2c2c2c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.kb-card > i svg {
+  width: 40px;
+  height: 40px;
+  stroke-width: 3;
+}

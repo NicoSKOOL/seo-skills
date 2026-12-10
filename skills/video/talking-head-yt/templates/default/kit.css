@@ -1,0 +1,202 @@
+/* Default kit: light vignette, blue #458DFF hero, light + bold title font,
+   white tiles with soft blue shadows. Change the tokens below (and brand.example.json)
+   to your own brand. Fonts: put your own licensed font files in fonts/ as
+   title-light.ttf and title-bold.ttf, or remove the @font-face rules and the
+   stack falls back to Helvetica / Arial. No font files ship with this skill. */
+@font-face {
+  font-family: "HN";
+  src: url("fonts/title-light.ttf") format("truetype");
+  font-weight: 300;
+}
+@font-face {
+  font-family: "HN";
+  src: url("fonts/title-bold.ttf") format("truetype");
+  font-weight: 700;
+}
+:root {
+  --blue: #458dff;
+  --dblue: #2e5eaa;
+  --lblue: #7fb1ff;
+  --pale: #e6f0ff;
+  --wash: #f5f8fd;
+  --line: #dbe4f2;
+  --border: #d7e2f2;
+  --mid: #93a8c9;
+  --muted: #7d90b0;
+  --slate: #4f6386;
+  --ink: #0b1a33;
+  --card-sh: 0 24px 60px rgba(46, 94, 170, 0.16), 0 2px 6px rgba(46, 94, 170, 0.08);
+  --tile-sh: 0 16px 36px rgba(46, 94, 170, 0.14), 0 2px 5px rgba(46, 94, 170, 0.08);
+  --bevel: inset 0 2px 0 #fff, inset 0 -6px 12px rgba(46, 94, 170, 0.1);
+  --glow: 0 14px 34px rgba(46, 94, 170, 0.35);
+}
+.k-light-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse farthest-corner at 50% 50%, #ffffff 0%, #ffffff 40%, #fafcff 50%, #f3f7ff 63%, #eaf1ff 70%, #e0ecff 80%, #d6e7ff 90%, #cde1ff 100%);
+}
+.k-dark-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 80% at 50% 40%, #2a62b8 0%, #1b4588 22%, #102a57 48%, #091731 72%, #04080f 100%);
+}
+.k-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: "HN", Helvetica, sans-serif;
+  color: #000;
+}
+.k-eyebrow {
+  font-family: "HN";
+  font-weight: 700;
+  font-size: 38px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dblue);
+}
+.k-title {
+  font-family: "HN";
+  font-weight: 700;
+  font-size: 104px;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #000;
+}
+.k-title .dot {
+  color: var(--blue);
+}
+.k-title .w {
+  display: inline-block;
+}
+.k-body {
+  font-family: "HN";
+  font-weight: 300;
+  font-size: 44px;
+  color: var(--slate);
+}
+.k-card {
+  position: absolute;
+  background: #fff;
+  border-radius: 30px;
+  box-shadow: var(--card-sh);
+}
+.k-tile {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: var(--tile-sh), var(--bevel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.k-ic {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.k-row {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  height: 112px;
+  padding: 0 34px;
+  border-radius: 20px;
+  background: var(--pale);
+  color: var(--dblue);
+  font-family: "HN";
+  font-weight: 700;
+  font-size: 50px;
+}
+.k-row.win {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: var(--glow);
+}
+.k-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 30px;
+  border-radius: 999px;
+  background: var(--pale);
+  color: var(--dblue);
+  font-family: "HN";
+  font-weight: 700;
+  font-size: 38px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.k-pill.solid {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: var(--glow);
+}
+.k-bar {
+  height: 22px;
+  border-radius: 11px;
+  background: var(--line);
+}
+
+/* chips over the face: white pill, blue tile, soft blue shadow */
+.k-overlay {
+  position: absolute;
+  inset: 0;
+  font-family: "HN";
+}
+.chip-row {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+}
+.chip {
+  position: absolute;
+  left: 0;
+  top: 896px;
+  height: 116px;
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 40px 0 16px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: var(--card-sh);
+  font-family: "HN";
+  font-weight: 700;
+  font-size: 52px;
+  color: #000;
+  white-space: nowrap;
+  opacity: 0;
+}
+.chip .tile {
+  width: 84px;
+  height: 84px;
+  border-radius: 999px;
+  background: var(--pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.chip .tile img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+.chip .tile svg {
+  width: 50px;
+  height: 50px;
+}
+.chip.solid {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: var(--glow);
+}
+.chip.solid .tile {
+  background: rgba(255, 255, 255, 0.18);
+}
+.chip.solid .k-ic {
+  stroke: #fff;
+}

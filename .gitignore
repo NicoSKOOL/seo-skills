@@ -1,0 +1,26 @@
+# Build output
+dist/
+*.zip
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+credentials.json
+
+# Dependencies and caches
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Run output from skills tested inside the repo
+outputs/
+**/runs/*
+!**/runs/_template/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

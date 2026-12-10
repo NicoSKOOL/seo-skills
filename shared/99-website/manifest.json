@@ -1,0 +1,18 @@
+{
+  "description": "Runtime files for the 99 Website pack. scripts/sync-shared.mjs copies each listed script (plus the local modules it imports) and template folder into the skill folder, so every skill works when installed on its own. Edit the originals here, then run: node scripts/sync-shared.mjs",
+  "silo": "technical-seo",
+  "skills": {
+    "99-website": { "scripts": ["next-step.mjs"], "templates": [] },
+    "astro-build": { "scripts": ["check-content.mjs", "doctor.mjs", "site-data.mjs"], "templates": [] },
+    "auto-fix": { "scripts": ["compare-audits.mjs", "lighthouse-gate.mjs"], "templates": [] },
+    "business-intake": { "scripts": ["confirm-count.mjs", "crawl.mjs", "site-data.mjs", "site-init.mjs"], "templates": ["site"] },
+    "deploy-and-connect": { "scripts": ["check-live.mjs", "site-data.mjs"], "templates": [] },
+    "gbp-sync": { "scripts": ["gbp-parity.mjs"], "templates": [] },
+    "keyword-sitemap": { "scripts": ["validate-redirects.mjs", "validate-sitemap.mjs"], "templates": [] },
+    "seo-foundation": { "scripts": ["check-links.mjs", "validate-jsonld.mjs", "verify-seo.mjs"], "templates": [] },
+    "setup-check": { "scripts": ["doctor.mjs"], "templates": [] },
+    "site-audit": { "scripts": ["audit-report.mjs", "lighthouse-gate.mjs"], "templates": [] },
+    "site-design": { "scripts": ["doctor.mjs", "fal-image.mjs", "optimize-images.mjs", "scaffold-site.mjs", "site-data.mjs"], "templates": ["astro-starter"] },
+    "site-images": { "scripts": ["fal-image.mjs", "optimize-images.mjs"], "templates": [] }
+  }
+}

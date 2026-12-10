@@ -1,0 +1,35 @@
+name: Bug report
+description: A skill did the wrong thing in a real session.
+labels: [bug]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: The folder name, for example rea-seo.
+    validations:
+      required: true
+  - type: dropdown
+    id: host
+    attributes:
+      label: Host
+      options: [Claude Code, Codex, claude.ai, ChatGPT, Other]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Host version, skills CLI version (npx skills --version), and the repo tag or commit you installed.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The prompt you gave, what the skill did, and what you expected instead. Paste the relevant part of the transcript. Remove client names, keys and personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: tools
+    attributes:
+      label: Data tools connected
+      description: For example DataWise SEO, DataForSEO, Windsor.ai, Search Console export. Say if a required tool was missing.

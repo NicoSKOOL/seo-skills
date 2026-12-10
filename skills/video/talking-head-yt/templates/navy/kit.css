@@ -1,0 +1,392 @@
+/* House style kit: shared by every scene in compositions/.
+   Palette: canvas #060a18, card #0d1530, hairline #1d2c56, coral #34d6f7,
+   green #14c476 (allowed / positive only), red #ff5c7a (problems only). */
+
+.k-canvas {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, #101c40 0%, #060a18 72%);
+  overflow: hidden;
+  font-family: "Montserrat", sans-serif;
+  color: #f2f7ff;
+}
+.k-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: "Montserrat", sans-serif;
+  color: #f2f7ff;
+}
+.k-abs {
+  position: absolute;
+}
+.k-card {
+  background: #0d1530;
+  border: 1px solid #1d2c56;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.k-title {
+  font-family: "Montserrat",sans-serif;font-weight:900 !important;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #f2f7ff;
+}
+.k-ui {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  color: #f2f7ff;
+}
+.k-grey {
+  color: #a8bbdd;
+}
+.k-coral {
+  color: #34d6f7;
+}
+.k-green {
+  color: #14c476;
+}
+.k-red {
+  color: #ff5c7a;
+}
+.k-note {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 400;
+  color: #f2f7ff;
+  font-size: 52px;
+  line-height: 1.1;
+}
+.k-skel {
+  display: block;
+  height: 18px;
+  border-radius: 9px;
+  background: #243665;
+}
+.k-ic {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Claude window ---------- */
+.cw {
+  position: absolute;
+  background: #0a1126;
+  border: 1px solid #1d2c56;
+  border-radius: 16px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 40px;
+  line-height: 1.3;
+  color: #f2f7ff;
+}
+.cw-head {
+  height: 84px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 32px;
+  border-bottom: 1px solid #1d2c56;
+  background: #0d1530;
+}
+.cw-dots {
+  display: flex;
+  gap: 12px;
+  margin-right: 14px;
+}
+.cw-dots i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2c4076;
+}
+.cw-head img {
+  width: 46px;
+  height: 46px;
+}
+.cw-head b {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 34px;
+}
+.cw-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 48px 40px;
+  min-height: 0;
+}
+.cw-log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+}
+.cw-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  white-space: nowrap;
+}
+.cw-row img {
+  width: 44px;
+  height: 44px;
+}
+.cw-sub {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-left: 44px;
+  color: #6b7ba0;
+  margin-top: -8px;
+}
+.cw-dot {
+  color: #34d6f7;
+}
+.cw-user {
+  color: #a8bbdd;
+}
+.cw-spin {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 60px;
+  margin-bottom: 20px;
+  color: #34d6f7;
+  white-space: nowrap;
+}
+.cw-spin .g {
+  display: inline-block;
+  width: 36px;
+  text-align: center;
+}
+.cw-spin .m {
+  color: #6b7ba0;
+  font-size: 32px;
+}
+.cw-in {
+  flex: none;
+  border: 1px solid #2c4076;
+  border-radius: 12px;
+  padding: 22px 28px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.cw-in .p {
+  color: #a8bbdd;
+}
+.cw-cur {
+  display: inline-block;
+  width: 0.58em;
+  height: 1.05em;
+  background: #f2f7ff;
+  vertical-align: -0.18em;
+  margin-left: 4px;
+}
+
+/* ---------- Chips over the face ---------- */
+.chip-row {
+  position: absolute;
+  left: 0;
+  top: 902px;
+  width: 1920px;
+  height: 108px;
+}
+.chip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 108px;
+  border-radius: 54px;
+  background: rgba(22, 22, 22, 0.96);
+  border: 1px solid #333;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 44px 0 15px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 50px;
+  letter-spacing: -0.015em;
+  color: #f2f7ff;
+  white-space: nowrap;
+}
+.chip .tile {
+  flex: none;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#39a0ff 0%,#2e6cff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.chip .tile svg {
+  width: 44px;
+  height: 44px;
+  stroke-width: 2.6;
+}
+.chip.red .tile {
+  background: #ff5c7a;
+}
+.chip.green .tile {
+  background: #14c476;
+}
+
+/* ---------- Generic tiles ---------- */
+.ptile {
+  position: absolute;
+  background: #0d1530;
+  border: 1px solid #1d2c56;
+  border-radius: 16px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ptile .fold {
+  width: 62px;
+  height: 62px;
+  border-radius: 14px;
+  background: #152243;
+  color: #a8bbdd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ptile .fold svg {
+  width: 34px;
+  height: 34px;
+}
+.mini {
+  position: absolute;
+  background: #0d1530;
+  border: 1px solid #1d2c56;
+  border-radius: 16px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.mini .bar {
+  height: 40px;
+  background: #212121;
+  border-bottom: 1px solid #1d2c56;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+}
+.mini .bar i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #2c4076;
+}
+.mini .bd {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 41px;
+  bottom: 0;
+}
+.blk {
+  position: absolute;
+  border-radius: 8px;
+  background: #1f2f5a;
+}
+.blk.c {
+  background: linear-gradient(135deg,#39a0ff 0%,#2e6cff 100%);
+}
+
+/* ---------- Navy theme (premium pass) ----------
+   Example brand tokens. One glow per frame: only the lit element
+   gets --lit:1. Tiles switch from flat to gradient with --on:1. */
+:root{
+  --k-navy:#060a18;--k-surface:#0d1530;--k-surface2:#121c3a;
+  --k-cyan:#34d6f7;--k-azure:#2e7bff;--k-soft:#8bd1fa;--k-green:#1fe885;
+  --k-fg:#f2f7ff;--k-fg2:#a8bbdd;--k-fg3:#6b7ba0;
+  --k-line:rgba(140,170,230,.14);--k-line-strong:rgba(140,170,230,.26);--k-neon:rgba(52,214,247,.40);
+  --k-grad:linear-gradient(100deg,#34d6f7 0%,#2e7bff 100%);
+  --k-tile:linear-gradient(140deg,#34d6f7 -25%,#2e7bff 62%);
+  --k-tile-green:linear-gradient(140deg,#2bff93 -10%,#12c56b 85%);
+  --k-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 40px 100px -30px rgba(0,0,0,.8);
+}
+/* background: navy, grid that fades to the edges, one azure glow from the top, vignette.
+   (layers top to bottom: glow, edge fade that also hides the grid, grid, base) */
+.k-canvas,#root > #bg{background:
+  radial-gradient(ellipse 70% 56% at 50% -14%, rgba(46,123,255,.30), rgba(46,123,255,0) 70%),
+  radial-gradient(ellipse 78% 78% at 50% 44%, rgba(6,10,24,0) 28%, rgba(5,8,20,.80) 68%, #04060f 100%),
+  linear-gradient(rgba(130,170,240,.085) 1px, transparent 1px) 0 47px/96px 96px,
+  linear-gradient(90deg, rgba(130,170,240,.085) 1px, transparent 1px) 47px 0/96px 96px,
+  #060a18 !important;}
+
+/* type */
+.k-title{letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.k-ui{font-variant-numeric:tabular-nums;}
+.k-eyebrow{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:28px;line-height:1;letter-spacing:.16em;word-spacing:-.28em;text-transform:uppercase;color:var(--k-cyan);display:flex;align-items:center;gap:16px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.k-eyebrow::before{content:"";flex:none;width:36px;height:3px;border-radius:2px;background:var(--k-cyan);}
+.k-grad{background:var(--k-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
+
+/* cards: surface, hairline, faint top highlight, deep soft shadow */
+.k-card,.cw{background:var(--k-surface);border:1px solid var(--k-line-strong) !important;box-shadow:var(--k-shadow) !important;}
+/* lit state: --edge = cyan hairline, --lit = the one glow in the frame (tween both with GSAP) */
+.k-lit{--edge:0;--lit:0;border:1.5px solid;border-color:color-mix(in srgb, rgba(52,214,247,.9) calc(var(--edge) * 100%), rgba(140,170,230,.24));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 70px -26px rgba(0,0,0,.75),0 0 40px rgba(52,214,247,calc(var(--lit) * .28));}
+
+/* numbered tiles and icon tiles: flat when dim, gradient when --on:1 */
+.k-tile{--on:0;flex:none;position:relative;isolation:isolate;width:68px;height:68px;border-radius:14px;background:#17244a;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-style:normal;font-family:"Montserrat",sans-serif;font-weight:900;font-size:36px;line-height:1;font-variant-numeric:tabular-nums;}
+.k-tile::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:var(--k-tile);box-shadow:inset 0 1px 0 rgba(255,255,255,.55);opacity:var(--on);}
+.k-tile.green::before{background:var(--k-tile-green);}
+.k-tile.on{--on:1;}
+.k-tile svg{width:56%;height:56%;stroke-width:2.4;}
+.k-skel{background:#22345f;}
+
+/* cyan outlined pill (annotation tags, small labels) */
+.k-pill{--lit:0;font-family:"Montserrat",sans-serif;font-weight:700;color:var(--k-fg);border-radius:999px;background:rgba(10,17,38,.9);
+  border:1.5px solid rgba(52,214,247,calc(.42 + var(--lit) * .5));box-shadow:0 0 40px rgba(52,214,247,calc(var(--lit) * .28));white-space:nowrap;}
+
+/* Claude window: a real app window on navy. Claude's orange stays for mark, bullets, spinner. */
+.cw{background:linear-gradient(180deg,#0e1734 0%,#0b1229 100%);border-radius:22px;font-size:44px;line-height:1.28;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.03),inset 0 1px 0 rgba(255,255,255,.09),0 50px 120px -30px rgba(0,0,0,.85) !important;}
+.cw-head{position:relative;height:80px;justify-content:center;gap:14px;background:linear-gradient(180deg,#172247 0%,#121c3c 100%);border-bottom:1px solid var(--k-line-strong);}
+.cw-dots{position:absolute;left:30px;top:50%;margin:-9px 0 0;gap:11px;}
+.cw-dots i{background:#33487f;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);}
+.cw-head img{width:40px;height:40px;}
+.cw-head b{font-size:32px;color:var(--k-fg2);letter-spacing:.01em;}
+.cw-body{padding:32px 48px 40px;}
+.cw-user{color:var(--k-fg2);}
+.cw-sub{color:#55668f;}
+.cw-in{border:1px solid var(--k-line-strong);border-radius:14px;background:rgba(6,10,24,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.03);}
+
+/* chips over the face: glass pill, cyan hairline, gradient icon tile, on a soft scrim */
+.chip-row{--scrim:0;}
+.chip-row::before{content:"";position:absolute;left:0;top:-124px;width:1920px;height:302px;opacity:var(--scrim);
+  background:linear-gradient(180deg,rgba(4,7,18,0) 0%,rgba(4,7,18,.42) 45%,rgba(4,7,18,.80) 100%);}
+.chip{height:108px;border-radius:54px;background:rgba(8,14,32,.84) !important;border:2px solid rgba(52,214,247,.62) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 22px 50px -14px rgba(0,0,0,.7) !important;gap:24px;padding:0 50px 0 17px;font-size:52px;letter-spacing:-.02em;}
+.chip .tile{width:74px;height:74px;border-radius:14px;background:var(--k-tile);box-shadow:inset 0 1px 0 rgba(255,255,255,.55);}
+.chip .tile svg{width:42px;height:42px;stroke-width:2.6;}
+.chip.green .tile{background:var(--k-tile-green);color:#042414;}
+.chip.red .tile{background:linear-gradient(140deg,#ff8aa0 -10%,#ff5c7a 70%);}
+
+/* logo bug: over face shots only (scenes cover it) */
+#brand-bug{position:absolute;left:64px;top:44px;display:flex;align-items:flex-end;gap:16px;z-index:2;height:74px;padding:14px 26px 14px 20px;border-radius:18px;
+  background:rgba(6,10,24,.78);border:1px solid var(--k-line-strong);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+  font-family:"Montserrat",sans-serif;font-weight:900;font-size:32px;letter-spacing:.03em;color:#fff;}
+#brand-bug .bars{display:flex;align-items:flex-end;gap:6px;height:46px;}
+#brand-bug .bars i{width:11px;border-radius:3px;display:block;}
+#brand-bug .bars i:nth-child(1){height:20px;background:#2e7bff}#brand-bug .bars i:nth-child(2){height:32px;background:#34d6f7}#brand-bug .bars i:nth-child(3){height:46px;background:#8bd1fa}
+#brand-bug span{line-height:1;padding-bottom:5px}

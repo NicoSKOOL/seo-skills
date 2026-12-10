@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="o16-context" data-width="1920" data-height="1080">
+    <div class="k-overlay">
+      <div class="chip-row">
+        <div class="chip green" id="o16-context-c00"><span class="tile"><svg class="k-ic" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg></span>Incredibly smart</div>
+        <div class="chip " id="o16-context-c01"><span class="tile"><svg class="k-ic" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z" /><path d="M3 13l9 5 9-5" /></svg></span>Only as good as its context</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="o16-context"]');
+      const $ = (s) => root.querySelector(s);
+      const $$ = (s) => Array.from(root.querySelectorAll(s));
+      const START = 88.15;
+      const A = (t) => Math.max(0, t - START);
+      const tl = gsap.timeline({ paused: true });
+      // chips over the face (reusable block: .chip in assets/kit.css + KIT.chips)
+      KIT.chips(tl, [{ el: $("#o16-context-c00"), at: A(89.4) }, { el: $("#o16-context-c01"), at: A(91.51) }], A(94.95));
+
+      window.__timelines["o16-context"] = tl;
+    })();
+  </script>
+</template>

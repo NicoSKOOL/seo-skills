@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s02-card { left: 200px; top: 190px; width: 1520px; height: 700px; padding: 0; overflow: hidden; }
+    #s02-head { height: 104px; display: flex; align-items: center; gap: 18px; padding: 0 40px; background: var(--wash); border-bottom: 2px solid var(--border); }
+    #s02-head i { width: 22px; height: 22px; border-radius: 50%; background: var(--line); display: block; }
+    #s02-head span { margin-left: 18px; font-weight: 700; font-size: 44px; color: var(--ink); }
+    #s02-lines { padding: 64px 64px; display: flex; flex-direction: column; gap: 52px; }
+    .s02-l { display: flex; align-items: center; gap: 28px; font-size: 64px; font-weight: 300; color: var(--slate); }
+    .s02-l b { font-weight: 700; color: var(--ink); }
+    .s02-n { width: 48px; text-align: right; font-size: 34px; color: var(--mid); }
+    #s02-stamp { position: absolute; left: 1180px; top: 760px; font-size: 64px; padding: 26px 48px; transform-origin: 50% 50%; }
+  </style>
+  <div id="root" data-composition-id="s02-outdated" data-width="1920" data-height="1080">
+    <div class="k-scene">
+      <div class="k-light-bg"></div>
+      <div class="k-card" id="s02-card">
+        <div id="s02-head"><i></i><i></i><i></i><span>CLAUDE.md</span></div>
+        <div id="s02-lines">
+          <div class="s02-l" id="s02-l1"><span class="s02-n">1</span><b>IMPORTANT:</b> always use one H1</div>
+          <div class="s02-l" id="s02-l2"><span class="s02-n">2</span><b>NEVER</b> skip the meta description</div>
+          <div class="s02-l" id="s02-l3"><span class="s02-n">3</span>You are an expert SEO.</div>
+          <div class="s02-l" id="s02-l4"><span class="s02-n">4</span><b>ALWAYS</b> check the schema!!</div>
+        </div>
+      </div>
+      <div class="k-pill solid" id="s02-stamp">Out of date</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s02-outdated"]');
+      const $ = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+      KIT.rise(tl, $("#s02-card"), 0, { d: 0.8 });
+      KIT.rise(tl, root.querySelectorAll(".s02-l"), 0.15, { stagger: 0.15, d: 0.7, y: 30 });
+      tl.fromTo($("#s02-stamp"), { opacity: 0, scale: 1.25, rotation: -6 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.35, ease: "power3.out" }, 1.2);
+      tl.to(root.querySelectorAll(".s02-l"), { opacity: 0.35, duration: 0.3 }, 1.5);
+      KIT.drift(tl, [$("#s02-card")], 0.9, 2.2, 3);
+      window.__timelines["s02-outdated"] = tl;
+    })();
+  </script>
+</template>
