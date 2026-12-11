@@ -30,7 +30,7 @@ Install one skill on its own with `npx skills add NicoSKOOL/seo-skills --skill <
 ## Requirements
 
 - Node 18+, Chrome and Lighthouse. A Cloudflare account for the deploy step.
-- Keyword data: the [DataWise SEO](https://datawiseseo.com) connector (recommended) or the [DataForSEO](https://app.dataforseo.com/?aff=182182) connector, or pasted keywords.
+- Keyword data: the [DataWise SEO](https://datawiseseo.com) connector (recommended) or the [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) connector, or pasted keywords.
 - A fal.ai key (`FAL_KEY`) for generated images. The legacy plugin declared the fal and DataWise MCP servers for you; with a skills install, add them once:
 
 ```sh

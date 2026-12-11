@@ -23,7 +23,7 @@ Add `-g` to install for your user instead of the current project. Update later w
 
 ## Requirements
 
-- **Needs:** the [DataForSEO](https://app.dataforseo.com/?aff=182182) connector (`https://mcp.dataforseo.com/mcp`, pay as you go, roughly $1 a run). The map pack, listing, page, Lighthouse and ChatGPT checks need DataForSEO; DataWise has no equivalent. Optional: the [DataWise SEO](https://datawiseseo.com) connector, used for the linking sites and brand search steps when it is connected.
+- **Needs:** the [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) connector (`https://mcp.dataforseo.com/mcp`, pay as you go, roughly $1 a run). The map pack, listing, page, Lighthouse and ChatGPT checks need DataForSEO; DataWise has no equivalent. Optional: the [DataWise SEO](https://datawiseseo.com) connector, used for the linking sites and brand search steps when it is connected.
 - Optional: web fetch, to check tap-to-call links, social links and schema on each website.
 - No API keys stored in the folder. `assets/sample-data.json` is a fictional example of the data format.
 

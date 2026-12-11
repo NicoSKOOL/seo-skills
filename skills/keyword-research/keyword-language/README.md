@@ -31,7 +31,7 @@ A dashboard like this, for any local service business:
 Everything except Reddit runs on DataForSEO: competitor discovery, Google reviews,
 People Also Ask, autocomplete, SERP data and both volume datasets.
 
-[Sign up](https://app.dataforseo.com/?aff=182182), then put your API credentials in your shell profile (variable names are also in
+[Sign up](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f), then put your API credentials in your shell profile (variable names are also in
 `.env.example`):
 
 ```bash
@@ -140,7 +140,7 @@ Learned by hitting them:
 
 ## Requirements (summary)
 
-- **Needs:** [DataForSEO](https://app.dataforseo.com/?aff=182182) API credentials (required, pay as you go, about 50 to 70 cents a run): `DATAFORSEO_USERNAME`, `DATAFORSEO_PASSWORD`. The scripts call the DataForSEO API directly. DataWise has no equivalent for the map listings, deep Google reviews, autocomplete or AI Overview data this skill needs.
+- **Needs:** [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) API credentials (required, pay as you go, about 50 to 70 cents a run): `DATAFORSEO_USERNAME`, `DATAFORSEO_PASSWORD`. The scripts call the DataForSEO API directly. DataWise has no equivalent for the map listings, deep Google reviews, autocomplete or AI Overview data this skill needs.
 - **Zernio** (optional, for Reddit search with comment counts): `ZERNIO_API_KEY`.
 - Python 3 standard library and `curl`. No extra packages.
 - Variable names are in `.env.example`. Never commit a filled-in `credentials.json` or `.env`.

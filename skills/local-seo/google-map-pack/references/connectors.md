@@ -21,7 +21,7 @@ The pack works in the Claude desktop app (Cowork or a chat inside a Project). It
 The rows marked "none" need DataForSEO: DataWise has no live search results, listing lookup, page crawl, Lighthouse or spam score. With only DataWise connected, Rivals Lite cannot find the top 3: say so in one line and give the DataForSEO link below. Sub skills 7 and 8 fall back to web fetch and web search. If the owner has a DataWise Local Pack project, `datawise_gbp_audit` adds their own pack positions and the rivals that outrank them.
 
 **If missing, tell the user:**
-> Connect DataWise SEO (https://datawiseseo.com): Customize, Connectors, Add custom connector, URL `https://mcp.datawiseseo.com/mcp`, then sign in. For the map pack searches, also connect DataForSEO: Add custom connector, URL `https://mcp.dataforseo.com/mcp`, then sign in. No account yet? https://app.dataforseo.com/?aff=182182 (pay as you go; a full run of this pack costs about $1 to $2).
+> Connect DataWise SEO (https://datawiseseo.com): Customize, Connectors, Add custom connector, URL `https://mcp.datawiseseo.com/mcp`, then sign in. For the map pack searches, also connect DataForSEO: Add custom connector, URL `https://mcp.dataforseo.com/mcp`, then sign in. No account yet? https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f (pay as you go; a full run of this pack costs about $1 to $2).
 
 **Cost:** the connector does not report cost per call. Before a sub skill makes more than 10 DataForSEO calls, say the estimate in one line ("About 15 searches, roughly $0.50") and continue unless the user objects.
 

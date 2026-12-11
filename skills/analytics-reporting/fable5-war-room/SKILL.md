@@ -62,7 +62,7 @@ Then tell Claude: *"The raw data is in the data/ folder, compress it."*
 
 ### Path B: Let Claude pull it
 - **Search Console + GA4:** connect them once through **[Windsor.ai](https://windsor.ai/?fpr=ai_ranking)** and tell Claude to pull GSC and GA4 for your domain. Windsor returns them normalized into `data/gsc/` and `data/ga4/`.
-- **Competitor data:** tell Claude: *"Using the competitors in config.json, pull their ranked keywords, the keyword gap vs my domain, and a backlink summary into data/dataforseo/."* Claude first checks which data connector is present. DataWise tools are named `datawise_*`; DataForSEO MCP tools are named like `dataforseo_labs_*` or `backlinks_*`. [DataWise SEO](https://datawiseseo.com) is the recommended one; [DataForSEO](https://app.dataforseo.com/?aff=182182) is the alternative. Use DataWise when both are there:
+- **Competitor data:** tell Claude: *"Using the competitors in config.json, pull their ranked keywords, the keyword gap vs my domain, and a backlink summary into data/dataforseo/."* Claude first checks which data connector is present. DataWise tools are named `datawise_*`; DataForSEO MCP tools are named like `dataforseo_labs_*` or `backlinks_*`. [DataWise SEO](https://datawiseseo.com) is the recommended one; [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) is the alternative. Use DataWise when both are there:
 
 | Step | DataWise | DataForSEO |
 | --- | --- | --- |

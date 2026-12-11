@@ -19,7 +19,7 @@ Plain Python does everything that needs no judgement, like the text search for t
 ## Before the first run
 
 1. **Python packages.** Run `python -c "import requests"`. If it fails, run `pip install -r <this skill>/requirements.txt`.
-2. **Keys.** It needs `OPENROUTER_API_KEY`, `DATAFORSEO_USERNAME` and `DATAFORSEO_PASSWORD`. It checks the environment, then `./jev-chatgpt/<domain>/.env`, then `~/.config/jev-seo/.env`, then `~/.config/jev-internal-links/.env`. If any key is missing, ask the user for it (openrouter.ai/keys, and the DataForSEO API login from https://app.dataforseo.com/?aff=182182) and save it to `~/.config/jev-seo/.env` with `chmod 600`. Never print a key.
+2. **Keys.** It needs `OPENROUTER_API_KEY`, `DATAFORSEO_USERNAME` and `DATAFORSEO_PASSWORD`. It checks the environment, then `./jev-chatgpt/<domain>/.env`, then `~/.config/jev-seo/.env`, then `~/.config/jev-internal-links/.env`. If any key is missing, ask the user for it (openrouter.ai/keys, and the DataForSEO API login from https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) and save it to `~/.config/jev-seo/.env` with `chmod 600`. Never print a key.
 3. **Brand and description.** Ask for the brand name as people write it, and one line on what the business is and who it serves. That line goes into every Jev question, so make it specific (for example "a property portal for the Aysén region of Chilean Patagonia", not "a real estate company").
 4. **Prompts.** If the user has no prompts file, write 20 to 40 realistic buyer questions with them and save them to `prompts.txt`:
    - Seed them from the site's top Search Console queries when those are available, rewritten as questions a person would type into ChatGPT.

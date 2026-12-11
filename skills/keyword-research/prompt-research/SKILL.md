@@ -15,7 +15,7 @@ Scripts are in this skill's `scripts/` folder. Python 3.10+, no extra packages. 
 
 1. **Data, one of two ways:**
    - **DataWise connector (recommended, easiest, no terminal):** if the `datawise_fan_out_queries` and `datawise_keyword_metrics` tools are available, use them (Step 1A). Works inside Claude or ChatGPT.
-   - **DataForSEO API (alternative):** credentials from https://app.dataforseo.com/?aff=182182 (API Access), set as `DATAFORSEO_USERNAME` and `DATAFORSEO_PASSWORD` (Step 1B). One full run costs a few cents.
+   - **DataForSEO API (alternative):** credentials from https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f (API Access), set as `DATAFORSEO_USERNAME` and `DATAFORSEO_PASSWORD` (Step 1B). One full run costs a few cents.
    If neither is available, tell the user how to connect DataWise or get DataForSEO credentials, and stop.
 2. **From the user:** the service page URL, the service in a few words ("water heater repair"), and the country (default United States). Ask only for what is missing.
 

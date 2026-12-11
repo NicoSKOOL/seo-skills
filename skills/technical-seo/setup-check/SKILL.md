@@ -33,7 +33,7 @@ One cheap call each, in this order. MCP tool names differ by install (for exampl
 - `dataforseo` if DataWise is not `ok` and DataForSEO is `ok`.
 - `manual` otherwise.
 
-If DataWise returned `not_member`, say exactly: "DataWise's MCP needs DataWise Pro or AI Ranking Skool membership (upgrade at https://datawiseseo.com/settings). Or use your own DataForSEO account: https://app.dataforseo.com/?aff=182182. Or continue with keywords you paste in (volumes stay blank)."
+If DataWise returned `not_member`, say exactly: "DataWise's MCP needs DataWise Pro or AI Ranking Skool membership (upgrade at https://datawiseseo.com/settings). Or use your own DataForSEO account: https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f. Or continue with keywords you paste in (volumes stay blank)."
 
 ## Step 4: Save `.99-website/setup.json`
 
@@ -59,7 +59,7 @@ A table with columns Check, Status (OK, MISSING, WARN), Needed for (now, build, 
 |---|---|
 | DataWise not connected (Claude Code) | `claude mcp add --transport http --scope user datawise https://mcp.datawiseseo.com/mcp`, restart `claude`, type `/mcp`, pick `datawise`, Authenticate, log in, Allow |
 | DataWise not connected (Claude desktop) | Settings > Connectors > Add custom connector, URL `https://mcp.datawiseseo.com/mcp`, Connect |
-| DataForSEO not connected | Sign up at https://app.dataforseo.com/?aff=182182, then `claude mcp add --transport http --scope user dataforseo https://mcp.dataforseo.com/mcp` and Authenticate in `/mcp` |
+| DataForSEO not connected | Sign up at https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f, then `claude mcp add --transport http --scope user dataforseo https://mcp.dataforseo.com/mcp` and Authenticate in `/mcp` |
 | fal not connected | Put `export FAL_KEY=...` in `~/.zshrc`, open a new terminal, then add the fal server once: `claude mcp add --transport http --scope user fal https://mcp.fal.ai/mcp --header "Authorization: Bearer ${FAL_KEY}"` and restart `claude`. (The legacy 99-website plugin declared this server for you; a skills install does not.) |
 | treg not connected | Only needed at the deploy step. Leave it for now |
 | Modern Web Guidance missing (`web_guidance`) | `claude plugin marketplace add GoogleChrome/modern-web-guidance` then `claude plugin install modern-web-guidance@googlechrome`, restart `claude`. Google's expert-checked HTML, CSS, accessibility and Core Web Vitals guides; site-design, astro-build, site-audit and auto-fix use it. Its CLI runs through `npx`, so allow `npx -y modern-web-guidance@latest *` with network access when Claude Code asks |

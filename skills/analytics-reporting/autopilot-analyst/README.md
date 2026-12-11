@@ -35,7 +35,7 @@ This skill is one of five that make up the SEO Autopilot. Install all five toget
 
 - autopilot-run-week (it calls this skill and files the data with `snapshot.py`).
 - Google Search Console through [Windsor.ai](https://windsor.ai/?fpr=ai_ranking) or a similar connector. Without one, save a Search Console export (Pages.csv and Queries.csv, or the zip) in the site's `data/incoming/` folder.
-- **Needs:** the [DataWise SEO](https://datawiseseo.com) connector (recommended) or the [DataForSEO](https://app.dataforseo.com/?aff=182182) connector, for rankings.
+- **Needs:** the [DataWise SEO](https://datawiseseo.com) connector (recommended) or the [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) connector, for rankings.
 - Optional: a cannibalization skill such as jev-cannibalization (with an OpenRouter key, env var `OPENROUTER_API_KEY`).
 
 ## Example prompt

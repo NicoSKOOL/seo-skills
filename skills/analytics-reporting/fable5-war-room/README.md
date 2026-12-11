@@ -27,7 +27,7 @@ After installing:
 
 ## Requirements
 
-- **Needs:** Google Search Console and GA4 data (CSV exports in `data/`, or the [Windsor.ai](https://windsor.ai/?fpr=ai_ranking) connector so Claude pulls them) and competitor data from the [DataWise SEO](https://datawiseseo.com) connector (recommended) or the [DataForSEO](https://app.dataforseo.com/?aff=182182) connector. Without a data connector, export the competitor CSVs yourself.
+- **Needs:** Google Search Console and GA4 data (CSV exports in `data/`, or the [Windsor.ai](https://windsor.ai/?fpr=ai_ranking) connector so Claude pulls them) and competitor data from the [DataWise SEO](https://datawiseseo.com) connector (recommended) or the [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) connector. Without a data connector, export the competitor CSVs yourself.
 - Access to Claude Fable 5 (or substitute your strongest model) for the single strategy session.
 - No API keys stored in the folder. Raw data and outputs stay in `data/` and `output/`; do not commit them.
 

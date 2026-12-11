@@ -11,7 +11,7 @@ So: GSC + GA4 = Google Cloud OAuth; GBP audit = DataForSEO (read); GBP automatio
 ---
 
 ## 1. DataForSEO
-1. Create an account at https://app.dataforseo.com/?aff=182182 and add credit.
+1. Create an account at https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f and add credit.
 2. Copy your API login + password from **API Access**.
 3. Put them in `.env` (`DATAFORSEO_USERNAME`, `DATAFORSEO_PASSWORD`).
 

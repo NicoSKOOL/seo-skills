@@ -29,7 +29,7 @@ def _creds():
             '  export DATAFORSEO_PASSWORD="your-password"\n\n'
             f"or create {path} with:\n"
             '  {"DATAFORSEO_USERNAME": "you@example.com", "DATAFORSEO_PASSWORD": "your-password"}\n\n'
-            "Sign up at https://app.dataforseo.com/?aff=182182 (pay as you go, a full run is ~$0.59).\n"
+            "Sign up at https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f (pay as you go, a full run is ~$0.59).\n"
             "Note: these scripts are the Claude Code path. If you are running this in the Claude\n"
             "desktop app with the DataForSEO connector, you do not need them: Claude follows the\n"
             "instructions in SKILL.md and calls the connector directly.")

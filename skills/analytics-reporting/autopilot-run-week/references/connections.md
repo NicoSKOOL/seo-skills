@@ -28,7 +28,7 @@ Walk the user through it, one step at a time, then test again.
 - **Notion:** in the app's connector settings, add Notion and allow access to the workspace where the board should live. A free Notion account is enough.
 - **Windsor:** create an account at [windsor.ai](https://windsor.ai/?fpr=ai_ranking). Inside Windsor, connect Search Console and select this site's property. For a local business, connect Google Business Profile too. Then add the Windsor connector in the app's connector settings.
 - **DataWise (recommended):** an SEO data connector by AI Ranking, [datawiseseo.com](https://datawiseseo.com). Add it in the app's connector settings. Its tools are named `datawise_*`.
-- **DataForSEO (alternative):** create an account at [app.dataforseo.com](https://app.dataforseo.com/?aff=182182) and add its MCP connector in the app's connector settings.
+- **DataForSEO (alternative):** create an account at [app.dataforseo.com](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) and add its MCP connector in the app's connector settings.
 - **Another Search Console source:** Windsor is the tested route. Any connector that returns Search Console rows by page and by query (or a manual export saved in `data/incoming/`) works for the Analyst.
 - **fal:** add the fal connector. Without it, images are prepared as a prompt and a Your turn card.
 - **Publishing:** add the WordPress connector for a WordPress site, or open the site's repo for a code site. Without it, finished drafts are left ready to copy.

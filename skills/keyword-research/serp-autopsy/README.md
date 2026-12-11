@@ -23,7 +23,7 @@ Add `-g` to install for your user instead of the current project. Update later w
 
 ## Requirements
 
-- **Needs:** [DataForSEO](https://app.dataforseo.com/?aff=182182) API credentials (pay as you go, about $0.60 per keyword). The scripts call the DataForSEO API directly (live SERP, backlinks, page parsing, Lighthouse, SERP history), which DataWise has no equivalent for. Set `DATAFORSEO_USERNAME` and `DATAFORSEO_PASSWORD` in your environment (see `.env.example`).
+- **Needs:** [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) API credentials (pay as you go, about $0.60 per keyword). The scripts call the DataForSEO API directly (live SERP, backlinks, page parsing, Lighthouse, SERP history), which DataWise has no equivalent for. Set `DATAFORSEO_USERNAME` and `DATAFORSEO_PASSWORD` in your environment (see `.env.example`).
 - Python 3.10+ with `pip install -r requirements.txt` (`requests`, `yt-dlp`). `yt-dlp` is used for video results.
 - Runs are written to `runs/<keyword-slug>/` inside the skill folder.
 

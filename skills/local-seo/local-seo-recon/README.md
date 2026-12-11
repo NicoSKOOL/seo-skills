@@ -62,7 +62,7 @@ pip install -r requirements.txt
 2. **Never ask what you already found.** The discovery questions only cover the gaps the recon couldn't see.
 
 ## Data
-- **Needs:** [DataForSEO](https://app.dataforseo.com/?aff=182182) API credentials (`DATAFORSEO_USERNAME`, `DATAFORSEO_PASSWORD`; pay as you go, cents per run). The bundled scripts call the DataForSEO API directly, so an MCP connector does not replace them.
+- **Needs:** [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) API credentials (`DATAFORSEO_USERNAME`, `DATAFORSEO_PASSWORD`; pay as you go, cents per run). The bundled scripts call the DataForSEO API directly, so an MCP connector does not replace them.
 
 ## License
 

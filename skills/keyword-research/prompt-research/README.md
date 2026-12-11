@@ -35,7 +35,7 @@ Add `-g` to install for your user instead of the current project. Update later w
 
 One data source:
 - **Needs:** the [DataWise SEO](https://datawiseseo.com) connector (recommended, no terminal needed): uses its `datawise_fan_out_queries` and `datawise_keyword_metrics` tools.
-- Or [DataForSEO](https://app.dataforseo.com/?aff=182182) API credentials (pay as you go): set the environment variables `DATAFORSEO_USERNAME` (or `DATAFORSEO_LOGIN`) and `DATAFORSEO_PASSWORD` (from app.dataforseo.com, API Access). The script calls the DataForSEO API directly and adds the monthly ChatGPT trend and the pages ChatGPT cites, which the DataWise path does not have. A full run costs a few cents. See `.env.example`.
+- Or [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) API credentials (pay as you go): set the environment variables `DATAFORSEO_USERNAME` (or `DATAFORSEO_LOGIN`) and `DATAFORSEO_PASSWORD` (from app.dataforseo.com, API Access). The script calls the DataForSEO API directly and adds the monthly ChatGPT trend and the pages ChatGPT cites, which the DataWise path does not have. A full run costs a few cents. See `.env.example`.
 
 Python 3.10+, standard library only.
 

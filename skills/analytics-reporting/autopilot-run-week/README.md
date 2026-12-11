@@ -36,7 +36,7 @@ This skill is one of five that make up the SEO Autopilot. Install all five toget
 - Python 3 (standard library only, no packages).
 - Notion connector (the approval board). The first run finds or creates a database named SEO Autopilot Board in your workspace. No IDs are hardcoded.
 - Google Search Console data, through [Windsor.ai](https://windsor.ai/?fpr=ai_ranking) or a similar connector, or a Search Console export saved in the site's `data/incoming/` folder.
-- **Needs:** the [DataWise SEO](https://datawiseseo.com) connector (recommended) or the [DataForSEO](https://app.dataforseo.com/?aff=182182) connector, for rankings and keyword data.
+- **Needs:** the [DataWise SEO](https://datawiseseo.com) connector (recommended) or the [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) connector, for rankings and keyword data.
 - Optional: Google Business Profile and Analytics through Windsor.ai, fal for featured images, a WordPress connector or the site's code repo for publishing after approval.
 - Skills: autopilot-setup, autopilot-analyst, autopilot-content, autopilot-links, cite-me.
 

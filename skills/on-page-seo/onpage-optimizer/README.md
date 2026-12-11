@@ -28,7 +28,7 @@ Add `-g` to install for your user instead of the current project. Update later w
 ## Data
 
 - **Free:** works on a draft or pasted page.
-- **Better:** the [DataForSEO](https://app.dataforseo.com/?aff=182182) connector for checking live URLs.
+- **Better:** the [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) connector for checking live URLs.
 
 ## Use
 

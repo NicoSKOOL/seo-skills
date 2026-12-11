@@ -45,7 +45,7 @@ python3 .claude/skills/autopilot-run-week/scripts/new_site.py ~/autopilot-sites 
 - Python 3, standard library only.
 - Notion connector (required): the approval board. No IDs are shipped; the first run asks for your board or creates one.
 - Search Console data (required): through [Windsor.ai](https://windsor.ai/?fpr=ai_ranking) or a similar connector, or exports saved in the site's `data/incoming/` folder.
-- **Needs:** the [DataWise SEO](https://datawiseseo.com) connector (recommended) or the [DataForSEO](https://app.dataforseo.com/?aff=182182) connector, for rankings, keyword research and competitors.
+- **Needs:** the [DataWise SEO](https://datawiseseo.com) connector (recommended) or the [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) connector, for rankings, keyword research and competitors.
 - Optional: Google Business Profile and Analytics through Windsor.ai, fal for featured images, a WordPress connector or the site's repo for publishing after approval, `revive-content` for refreshes.
 
 ## Tests

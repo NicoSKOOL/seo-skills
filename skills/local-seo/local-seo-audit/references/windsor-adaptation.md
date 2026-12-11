@@ -1,6 +1,6 @@
 # Running These Skills on the Windsor.ai Stack
 
-The `local-seo-audit` and `local-seo-report` skills bundle Python/Node scripts that call the Google Search Console and GA4 APIs directly. If your stack is **Claude Code + [DataForSEO](https://app.dataforseo.com/?aff=182182) + [Windsor.ai](https://windsor.ai/?fpr=ai_ranking) + [Zernio](https://zernio.link/nicolas-gorrono)** (the setup shown in the "Claude + SEO = $1,000 retainers" video), you do not need any Google API credentials or the bundled GSC/GA4 scripts.
+The `local-seo-audit` and `local-seo-report` skills bundle Python/Node scripts that call the Google Search Console and GA4 APIs directly. If your stack is **Claude Code + [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) + [Windsor.ai](https://windsor.ai/?fpr=ai_ranking) + [Zernio](https://zernio.link/nicolas-gorrono)** (the setup shown in the "Claude + SEO = $1,000 retainers" video), you do not need any Google API credentials or the bundled GSC/GA4 scripts.
 
 ## The one-line adaptation
 

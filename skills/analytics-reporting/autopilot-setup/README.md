@@ -34,7 +34,7 @@ This skill is one of five that make up the SEO Autopilot. Install all five toget
 ## Requirements
 
 - autopilot-run-week (it calls this skill and holds the site template and scripts).
-- **Needs:** the [DataWise SEO](https://datawiseseo.com) connector (recommended) or the [DataForSEO](https://app.dataforseo.com/?aff=182182) connector, for keyword ideas and volumes.
+- **Needs:** the [DataWise SEO](https://datawiseseo.com) connector (recommended) or the [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) connector, for keyword ideas and volumes.
 - Notion connector for approval cards.
 - Optional skills it uses when installed: a local SEO audit or SEO audit skill, a keyword sitemap skill, long-tail-content-plan.
 

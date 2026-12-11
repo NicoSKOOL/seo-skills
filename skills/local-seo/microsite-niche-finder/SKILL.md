@@ -16,7 +16,7 @@ Two kinds of weakness decide it, and the report shows both:
 ## Before you start: check the connectors
 
 Look at the tools you have. Do not spend a paid call to check.
-1. **DataForSEO (required):** tools named like `serp_organic_live_advanced` and `kw_data_google_ads_search_volume`. If missing, stop and say: "This needs the DataForSEO connector: Settings > Connectors > Add custom connector, URL `https://mcp.dataforseo.com/mcp`, then sign in. You need some credit on the account. No account yet? https://app.dataforseo.com/?aff=182182"
+1. **DataForSEO (required):** tools named like `serp_organic_live_advanced` and `kw_data_google_ads_search_volume`. If missing, stop and say: "This needs the DataForSEO connector: Settings > Connectors > Add custom connector, URL `https://mcp.dataforseo.com/mcp`, then sign in. You need some credit on the account. No account yet? https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f"
 2. **DataWise (optional):** `datawise_keyword_research`. Use it only to find keyword variants. Its volumes are **country-wide only**: with a region or city location code it returns 0 for everything. Never read those zeros as "no demand". Regional volumes always come from DataForSEO.
 
 | Step | DataWise | DataForSEO |

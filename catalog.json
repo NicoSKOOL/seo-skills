@@ -1758,7 +1758,7 @@
       "sitePageExists": true,
       "installCommand": "git clone https://github.com/NicoSKOOL/blog-revival-agent",
       "dataTools": [
-        "Gemini API"
+        "Anthropic API (Claude)"
       ],
       "url": "https://github.com/NicoSKOOL/blog-revival-agent",
       "legacyRepo": "https://github.com/NicoSKOOL/blog-revival-agent",

@@ -23,7 +23,7 @@ Add `-g` to install for your user instead of the current project. Update later w
 
 ## Requirements
 
-- **Needs:** the [DataForSEO](https://app.dataforseo.com/?aff=182182) connector (required, pay as you go, about 5 calls per town plus a few for keywords). The regional volumes, results pages and site audits need DataForSEO; DataWise has no equivalent.
+- **Needs:** the [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) connector (required, pay as you go, about 5 calls per town plus a few for keywords). The regional volumes, results pages and site audits need DataForSEO; DataWise has no equivalent.
 - Optional: the [DataWise SEO](https://datawiseseo.com) connector, used for the keyword variants when it is connected.
 - Web search (to look up town coordinates). No API keys stored in the folder.
 

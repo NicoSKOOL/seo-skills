@@ -10,7 +10,7 @@ A free Claude skill from the [AI Ranking community](https://skool.com/ai-ranking
 
 REA can take any app apart and show you how it was built. Point it at a #1 ranking page and it gets some of it right: the title, the heading outline, the links. But it can't see most of what Google reads: schema, meta description, speed, backlinks, the rest of the site, or whether AI answers mention you.
 
-REA SEO does that missing half with [DataForSEO](https://app.dataforseo.com/?aff=182182) data.
+REA SEO does that missing half with [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) data.
 
 ## What it does
 
@@ -51,7 +51,7 @@ Then install the Python packages from the skill folder: `pip install -r requirem
 ## Requirements
 
 - Claude Code (terminal or the desktop app's Code tab).
-- **Needs:** the [DataForSEO](https://app.dataforseo.com/?aff=182182) MCP connector, with a few dollars of credit. DataWise SEO has no equivalent for the live results page, Lighthouse and backlink calls this skill makes.
+- **Needs:** the [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) MCP connector, with a few dollars of credit. DataWise SEO has no equivalent for the live results page, Lighthouse and backlink calls this skill makes.
 - Python 3.9+.
 
 ## Use

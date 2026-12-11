@@ -28,7 +28,7 @@ Add `-g` to install for your user instead of the current project. Update later w
 ## Data
 
 - **Free:** nothing else needed.
-- **Better (optional):** the [DataForSEO](https://app.dataforseo.com/?aff=182182) connector fills in competitors and rankings for you.
+- **Better (optional):** the [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) connector fills in competitors and rankings for you.
 
 ## Use
 

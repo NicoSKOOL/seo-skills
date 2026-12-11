@@ -92,7 +92,7 @@ for (const s of skillDirs) {
     if (!t.includes(`npx skills add NicoSKOOL/seo-skills --skill ${s.name}`)) err(`${rel(readme)}: no install command for ${s.name}`);
     for (const f of FOOTER) if (!t.includes(f)) err(`${rel(readme)}: footer is missing "${f}"`);
     if (!/^## License\s*\n+MIT/m.test(t)) err(`${rel(readme)}: needs a "## License" section that says MIT`);
-    for (const u of t.match(/https?:\/\/app\.dataforseo\.com[^\s)>\]]*/g) || []) if (!u.includes("aff=182182")) err(`${rel(readme)}: DataForSEO link without the affiliate code (${u})`);
+    for (const u of t.match(/https?:\/\/app\.dataforseo\.com[^\s)>\]]*/g) || []) if (!u.includes("aff=781fd796-48e7-4b81-a3d0-b4489fef613f")) err(`${rel(readme)}: DataForSEO link without the affiliate code (${u})`);
     for (const u of t.match(/https?:\/\/(www\.)?windsor\.ai[^\s)>\]]*/g) || []) if (!u.includes("fpr=ai_ranking")) err(`${rel(readme)}: Windsor link without the affiliate code (${u})`);
   }
   const lic = path.join(s.dir, "LICENSE");

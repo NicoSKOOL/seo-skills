@@ -48,7 +48,7 @@ If you've used the other AI Ranking skills, it reads your `site-brief.md` and th
 ## Data
 
 - **Free:** Claude's web search. Works for any business, any country.
-- **Better (optional):** the [DataForSEO](https://app.dataforseo.com/?aff=182182) connector (`https://mcp.dataforseo.com/mcp`) adds the URLs ChatGPT itself cites. This is pay as you go, at a few cents per run.
+- **Better (optional):** the [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) connector (`https://mcp.dataforseo.com/mcp`) adds the URLs ChatGPT itself cites. This is pay as you go, at a few cents per run.
 - **Optional:** the Gmail connector, so outreach goes straight into your drafts.
 
 ## Good to know

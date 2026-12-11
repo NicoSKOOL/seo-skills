@@ -14,7 +14,7 @@ own blog post, or a video.
 This is what pulls the Google reviews, People Also Ask, autocomplete, fan-out queries,
 SERP data and the volume numbers.
 
-1. Create an account: **https://app.dataforseo.com/?aff=182182**
+1. Create an account: **https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f**
 2. In Claude, go to **Settings → Connectors → Add custom connector**
 3. Paste: `https://mcp.dataforseo.com/mcp`
 

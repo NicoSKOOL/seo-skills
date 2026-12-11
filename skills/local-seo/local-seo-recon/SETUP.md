@@ -9,7 +9,7 @@ pip install -r requirements.txt
 ```
 
 ## 2. DataForSEO credentials
-Sign in at https://app.dataforseo.com/?aff=182182, copy your API login + password, and set them as env vars:
+Sign in at https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f, copy your API login + password, and set them as env vars:
 ```bash
 export DATAFORSEO_USERNAME="you@example.com"
 export DATAFORSEO_PASSWORD="your-api-password"

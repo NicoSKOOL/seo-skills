@@ -67,7 +67,7 @@ Install a whole pack by repeating `--skill`, for example `npx skills add NicoSKO
 | [paragraph-capsule-check](./skills/copywriting/paragraph-capsule-check) | Finds paragraphs that don't stand on their own and rewrites them so AI search can lift and cite them. | None |
 | [seo-content-writer](./skills/copywriting/seo-content-writer) | Writes a post or page built to rank and be cited, from the keyword map and site brief. | None |
 | [site-brief-builder](./skills/copywriting/site-brief-builder) | Builds site-brief.md (voice, facts, offers) that the other writing skills read. | DataForSEO MCP (optional) |
-| [blog-revival-agent](https://github.com/NicoSKOOL/blog-revival-agent) (external) | Python app that rewrites crawled-but-not-indexed blog posts with the capsule technique. | Gemini API |
+| [blog-revival-agent](https://github.com/NicoSKOOL/blog-revival-agent) (external) | Python app that rewrites crawled-but-not-indexed blog posts with the capsule technique. | Anthropic API (Claude) |
 
 ### Technical SEO
 

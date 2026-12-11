@@ -29,7 +29,7 @@ npx skills add NicoSKOOL/seo-skills --skill 99-website --skill astro-build --ski
 
 ## Requirements
 
-- **Needs:** Node 18+. Checks the [DataWise SEO](https://datawiseseo.com) or [DataForSEO](https://app.dataforseo.com/?aff=182182) connector and fal.ai.
+- **Needs:** Node 18+. Checks the [DataWise SEO](https://datawiseseo.com) or [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) connector and fal.ai.
 
 ## Use
 

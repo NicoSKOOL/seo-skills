@@ -34,7 +34,7 @@ recon -> (client signs) -> audit -> citations
 
 ## Setup
 
-- **DataForSEO:** API login from [DataForSEO](https://app.dataforseo.com/?aff=182182) (pay as you go). The recon and audit scripts call its API directly. Copy `.env.example` to `.env` in the skill folder and fill it in.
+- **DataForSEO:** API login from [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) (pay as you go). The recon and audit scripts call its API directly. Copy `.env.example` to `.env` in the skill folder and fill it in.
 - **Search Console and GA4:** OAuth steps in `local-seo-audit/SETUP.md`, or [Windsor.ai](https://windsor.ai/?fpr=ai_ranking) (see below). The report can also read Search Console through the [DataWise SEO](https://datawiseseo.com) connector.
 - **Zernio:** connects the client's Google Business Profile for posts, reviews and profile data.
 - Python skills need Python 3.10+ (`pip install -r requirements.txt` where there is one). The report's profile pull needs Node 18+.

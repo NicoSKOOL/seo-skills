@@ -27,7 +27,7 @@ Add `-g` to install for your user instead of the current project. Update later w
 
 ## Data
 
-- **Needs:** the [DataForSEO](https://app.dataforseo.com/?aff=182182) connector (pay as you go, cents per run). Without it there are no real volumes, and the skill says so instead of guessing.
+- **Needs:** the [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) connector (pay as you go, cents per run). Without it there are no real volumes, and the skill says so instead of guessing.
 
 ## Use
 

@@ -61,7 +61,7 @@ Or run the steps manually, see SKILL.md for each command.
 - Chrome with the Claude in Chrome extension (for first-fold screenshots), optional
 
 ## Data
-- **Needs:** [DataForSEO](https://app.dataforseo.com/?aff=182182) API credentials (`DATAFORSEO_USERNAME`, `DATAFORSEO_PASSWORD`; pay as you go) for Lighthouse, ranked keywords, competitors, backlinks and the Business Profile read. The scripts call the DataForSEO API directly.
+- **Needs:** [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) API credentials (`DATAFORSEO_USERNAME`, `DATAFORSEO_PASSWORD`; pay as you go) for Lighthouse, ranked keywords, competitors, backlinks and the Business Profile read. The scripts call the DataForSEO API directly.
 - **Also needs:** Search Console and GA4 access, through Google Cloud OAuth (see SETUP.md) or the [Windsor.ai](https://windsor.ai/?fpr=ai_ranking) connector (see [references/windsor-adaptation.md](references/windsor-adaptation.md)).
 
 ## License

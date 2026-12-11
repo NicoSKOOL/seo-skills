@@ -44,7 +44,7 @@ After installing, from the skill folder:
 pip install -r requirements.txt
 ```
 
-You need [Claude Code](https://claude.com/claude-code), Python 3.10+, an [OpenRouter](https://openrouter.ai/keys) API key with a little credit, and a [DataForSEO](https://app.dataforseo.com/?aff=182182) account (pay as you go). Save your keys once:
+You need [Claude Code](https://claude.com/claude-code), Python 3.10+, an [OpenRouter](https://openrouter.ai/keys) API key with a little credit, and a [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) account (pay as you go). Save your keys once:
 
 ```bash
 mkdir -p ~/.config/jev-seo

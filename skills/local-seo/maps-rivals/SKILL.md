@@ -15,7 +15,7 @@ Check which data connectors are present. DataForSEO tools are named like `serp_o
 
 This skill needs DataForSEO: the map pack, listing lookups, page checks, Lighthouse, directory and YouTube searches and the ChatGPT answer have no DataWise equivalent. If the DataForSEO tools are missing, stop and tell the user:
 
-> Connect DataForSEO first: Settings, Connectors, Add custom connector, URL `https://mcp.dataforseo.com/mcp`, then sign in. No account yet? https://app.dataforseo.com/?aff=182182
+> Connect DataForSEO first: Settings, Connectors, Add custom connector, URL `https://mcp.dataforseo.com/mcp`, then sign in. No account yet? https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f
 
 When DataWise is also connected (recommended, https://datawiseseo.com), use it for the two steps it covers:
 

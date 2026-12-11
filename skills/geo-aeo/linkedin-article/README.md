@@ -41,7 +41,7 @@ Already know the search? Add: "The search is [keyword]."
 ## Data
 
 - **Free:** Claude's web search. You paste the AI Overview sources from an incognito search when it asks.
-- **Better (optional):** the [DataForSEO](https://app.dataforseo.com/?aff=182182) connector (`https://mcp.dataforseo.com/mcp`) adds real search volumes and the live AI Overview sources. Pay as you go, a few cents per run.
+- **Better (optional):** the [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) connector (`https://mcp.dataforseo.com/mcp`) adds real search volumes and the live AI Overview sources. Pay as you go, a few cents per run.
 
 ## Good to know
 

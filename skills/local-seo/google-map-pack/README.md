@@ -23,7 +23,7 @@ Add `-g` to install for your user instead of the current project. Update later w
 
 ## Requirements
 
-- **Needs:** the [DataWise SEO](https://datawiseseo.com) connector (recommended) or the [DataForSEO](https://app.dataforseo.com/?aff=182182) connector, for rankings, competitor profiles, site crawl and backlinks. The map pack searches, listing lookups, page crawl and speed checks need DataForSEO either way (DataWise has no equivalent), so Rivals Lite needs DataForSEO. A full run costs about $1 to $2 in DataForSEO credit.
+- **Needs:** the [DataWise SEO](https://datawiseseo.com) connector (recommended) or the [DataForSEO](https://app.dataforseo.com/?aff=781fd796-48e7-4b81-a3d0-b4489fef613f) connector, for rankings, competitor profiles, site crawl and backlinks. The map pack searches, listing lookups, page crawl and speed checks need DataForSEO either way (DataWise has no equivalent), so Rivals Lite needs DataForSEO. A full run costs about $1 to $2 in DataForSEO credit.
 - **[Windsor.ai](https://windsor.ai/?fpr=ai_ranking)** MCP connector with Google Business Profile (and optionally Instagram) for reading and updating the profile, posts, photos and review replies. Without it, those sub skills run in draft mode.
 - **Gmail** connector (optional) for bad review alerts and outreach drafts. It only creates drafts, never sends.
 - Web fetch and web search. No API keys stored in the folder; the Business Profile location id is saved per business in `business.md`.
