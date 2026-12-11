@@ -17,6 +17,7 @@ Claude itself matches the client to the right Google Business Profile (by readin
 publishes the allowed ones, and maintains a local state file for idempotency + reporting.
 
 ## Requirements
+One Google Business Profile connection: Windsor.ai (recommended), Zernio or Treg. See "Pick the connection" in SKILL.md. The Zernio setup:
 - **Zernio CLI**, installed and authenticated:
   ```bash
   npm install -g @zernio/cli
@@ -58,8 +59,8 @@ on and hard-enforced for sensitive niches (health, disability/NDIS, legal, finan
 never confirm someone was a client or reference personal details.
 
 ## Data
-- **Needs:** the Zernio CLI, with the client's Google Business Profile connected (it reads reviews and publishes replies).
-- **Optional:** the [DataWise SEO](https://datawiseseo.com) connector, to read the latest reviews and draft replies before the profile is connected in Zernio. Replies still only publish through Zernio.
+- **Needs:** one Google Business Profile connection: [Windsor.ai](https://windsor.ai/?fpr=ai_ranking) (recommended), [Zernio](https://zernio.link/nicolas-gorrono) or [Treg](https://treg.to/?ref=nico-z9898). It reads reviews and publishes replies.
+- **Optional:** the [DataWise SEO](https://datawiseseo.com) connector, to read the latest reviews and draft replies before the profile is connected in Zernio. Replies still only publish through the Business Profile connection.
 
 ## License
 

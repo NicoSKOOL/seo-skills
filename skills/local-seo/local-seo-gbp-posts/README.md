@@ -20,6 +20,7 @@ Google Business Profile (via `zernio accounts:list`), finds the next blog post n
 and publishes the post with a Learn more CTA.
 
 ## Requirements
+One Google Business Profile connection: Windsor.ai (recommended), Zernio or Treg. See "Pick the connection" in SKILL.md. The Zernio setup:
 - **Zernio CLI**, authenticated:
   ```bash
   npm install -g @zernio/cli
@@ -65,7 +66,7 @@ After installing:
 Ask Claude to run the GBP posting run for a client.
 
 ## Data
-- **Needs:** the Zernio CLI and Node SDK, with the client's Google Business Profile (and, for Instagram mode, Instagram) connected in Zernio.
+- **Needs:** one Google Business Profile connection: [Windsor.ai](https://windsor.ai/?fpr=ai_ranking) (recommended), [Zernio](https://zernio.link/nicolas-gorrono) or [Treg](https://treg.to/?ref=nico-z9898). The Instagram mode needs Zernio.
 
 ## License
 

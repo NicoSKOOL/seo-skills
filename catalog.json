@@ -83,7 +83,7 @@
       "sitePageExists": true,
       "installCommand": "npx skills add NicoSKOOL/seo-skills --skill local-seo-gbp-posts",
       "dataTools": [
-        "Zernio"
+        "Windsor.ai or Zernio or Treg"
       ],
       "pack": "local-seo-pack",
       "legacyRepo": null,
@@ -122,7 +122,7 @@
         "Search Console",
         "GA4",
         "Windsor.ai or DataWise SEO (optional)",
-        "Zernio"
+        "Windsor.ai or Zernio or Treg"
       ],
       "pack": "local-seo-pack",
       "legacyRepo": null,
@@ -140,7 +140,7 @@
       "sitePageExists": true,
       "installCommand": "npx skills add NicoSKOOL/seo-skills --skill local-seo-reviews",
       "dataTools": [
-        "Zernio",
+        "Windsor.ai or Zernio or Treg",
         "DataWise SEO (optional)"
       ],
       "pack": "local-seo-pack",
@@ -546,7 +546,7 @@
       "sitePageExists": false,
       "installCommand": "npx skills add NicoSKOOL/seo-skills --skill gbp-sync",
       "dataTools": [
-        "Windsor.ai or PostProxy"
+        "Windsor.ai or Zernio or Treg or PostProxy"
       ],
       "pack": "99-website-pack",
       "legacyRepo": "https://github.com/NicoSKOOL/99-website/tree/main/plugins/99-website/skills/gbp-sync",

@@ -1,12 +1,10 @@
 ---
 name: local-seo-gbp-posts
-description: 'Keep a client''s Google Business Profile active with regular Google Business posts, from two sources: (A) repurpose the website''s latest blog into a post with a "Learn more" button, and (B) reshare the client''s recent Instagram photos into the profile. Rewrites copy to under 1500 characters and runs through Zernio. The "posts" half of the GBP delivery system for a 1-person local SEO business.'
+description: 'Keep a client''s Google Business Profile active with regular Google Business posts, from two sources: (A) repurpose the website''s latest blog into a post with a "Learn more" button, and (B) reshare the client''s recent Instagram photos into the profile. Rewrites copy to under 1500 characters and runs through Windsor.ai (recommended), Zernio or Treg. The "posts" half of the GBP delivery system for a 1-person local SEO business.'
 version: 1.1.0
 requires:
-  - The Zernio CLI, installed and authenticated (npm install -g @zernio/cli; zernio auth:check returns success)
-  - The Zernio Node SDK for CTA buttons (npm install @zernio/node), the CLI alone cannot set a call-to-action button
-  - The client's Google Business Profile connected inside Zernio
-  - (Optional, for the Instagram → GBP mode) the client's Instagram connected inside Zernio
+  - One Google Business Profile connection for the client, any of these. Windsor.ai (recommended, the google_my_business connector), Zernio (CLI plus the Node SDK for the button, npm install -g @zernio/cli @zernio/node) or Treg (the profile connected as a Google connection)
+  - (Optional, for the Instagram → GBP mode) the client's Instagram and Business Profile both connected inside Zernio
   - A client.md knowledge base for the client (a short markdown file you write once per client)
 ---
 
@@ -44,6 +42,20 @@ A scheduled "GBP posting run" 2-3 mornings a week is the intended model. Each ru
 **one** post.
 
 ---
+
+## Pick the connection
+Check your tool list and use the first one present. The steps below show Zernio commands;
+with Windsor or Treg, do the same step with the tool in this table.
+
+| Step | Windsor.ai (recommended) | Zernio | Treg |
+|------|--------------------------|--------|------|
+| Find the client's location | `get_connectors`, the `google_my_business` account matching the business | `zernio accounts:list` | the team's Google Business connection, list its locations |
+| Image | pass the blog's public hero image URL as `photo_url` (JPG or PNG, 250x250 px and 10 KB at least) | `zernio media:upload` | the hero image URL in the post body |
+| Publish with a "Learn more" button | `execute_action` `create_local_post` with `summary`, `photo_url`, `cta_type: LEARN_MORE`, `cta_url` | the Node SDK script in Step 4 | the "create local post" endpoint, call to action `LEARN_MORE` |
+| Posts already published | `get_data` (`google_my_business`, the local post fields) | `zernio posts:list` | the "list local posts" endpoint |
+
+The Instagram → GBP mode (Mode B) needs Zernio, because it reads the client's own Instagram
+posts there. With Windsor or Treg, run Mode A only. **Treg:** the profile connected in Treg as one of the team's own Google connections. Over MCP use `catalog_search` then `call`; in a terminal `treg catalog search "<task>"` then `treg call`. Search by the task ("Google Business reviews", "reply to review", "local post", "business performance") and read the endpoint with `catalog_get` before calling it.
 
 ## Step 0, Identify the client's Google Business Profile account
 Don't assume an account ID, discover it.

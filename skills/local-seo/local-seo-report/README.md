@@ -59,7 +59,7 @@ GBP performance has thin history for the first week or two after connecting a li
 early reports will show "baseline, no prior week" for the profile metrics. This is expected.
 
 ## Data
-- **Needs:** Search Console and GA4 through the audit skill's OAuth scripts, or the [Windsor.ai](https://windsor.ai/?fpr=ai_ranking) connector for both (see [references/windsor-adaptation.md](references/windsor-adaptation.md)), or the [DataWise SEO](https://datawiseseo.com) connector for Search Console. Plus Zernio for the Business Profile.
+- **Needs:** Search Console and GA4 through the audit skill's OAuth scripts, or the [Windsor.ai](https://windsor.ai/?fpr=ai_ranking) connector for both (see [references/windsor-adaptation.md](references/windsor-adaptation.md)), or the [DataWise SEO](https://datawiseseo.com) connector for Search Console. Plus one Business Profile connection: [Windsor.ai](https://windsor.ai/?fpr=ai_ranking) (recommended), [Zernio](https://zernio.link/nicolas-gorrono) or [Treg](https://treg.to/?ref=nico-z9898).
 - **Optional:** if the client is a DataWise local project, the [DataWise SEO](https://datawiseseo.com) connector also adds local pack positions and the review trend.
 
 ## License

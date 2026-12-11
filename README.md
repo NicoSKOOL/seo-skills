@@ -38,10 +38,10 @@ Install a whole pack by repeating `--skill`, for example `npx skills add NicoSKO
 | [google-map-pack](./skills/local-seo/google-map-pack) | Coach for getting into the Google Maps top 3: profile, reviews, posts, photos and the local website. | DataWise SEO, DataForSEO (alternative) |
 | [local-seo-audit](./skills/local-seo/local-seo-audit) | Local SEO website audit: indexing, location-page uniqueness, NAP and schema, speed and first-fold conversion, as a fix list. | DataForSEO API, Search Console, GA4, Windsor.ai (optional) |
 | [local-seo-citations](./skills/local-seo/local-seo-citations) | Free and paid directories a business should be on, for its exact niche and area, ready to submit. | Web search |
-| [local-seo-gbp-posts](./skills/local-seo/local-seo-gbp-posts) | Keeps a Google Business Profile active with posts from the latest blog post or recent Instagram photos. | Zernio |
+| [local-seo-gbp-posts](./skills/local-seo/local-seo-gbp-posts) | Keeps a Google Business Profile active with posts from the latest blog post or recent Instagram photos. | Windsor.ai or Zernio or Treg |
 | [local-seo-recon](./skills/local-seo/local-seo-recon) | Public-data first look at a local business: a client-facing health check, an internal brief and discovery questions. | DataForSEO API |
-| [local-seo-report](./skills/local-seo/local-seo-report) | Weekly report joining Search Console, GA4 and the Business Profile, with week-over-week changes. | Search Console, GA4, Windsor.ai or DataWise SEO (optional), Zernio |
-| [local-seo-reviews](./skills/local-seo/local-seo-reviews) | Drafts on-brand review replies; positive and neutral go out, negative wait for approval. | Zernio, DataWise SEO (optional) |
+| [local-seo-report](./skills/local-seo/local-seo-report) | Weekly report joining Search Console, GA4 and the Business Profile, with week-over-week changes. | Search Console, GA4, Windsor.ai or DataWise SEO (optional), Windsor.ai or Zernio or Treg |
+| [local-seo-reviews](./skills/local-seo/local-seo-reviews) | Drafts on-brand review replies; positive and neutral go out, negative wait for approval. | Windsor.ai or Zernio or Treg, DataWise SEO (optional) |
 | [local-seo-workplan](./skills/local-seo/local-seo-workplan) | Turns the weekly report and audit into this week's short to-do list, and which skill does each item. | None (reads the report) |
 | [maps-rivals](./skills/local-seo/maps-rivals) | Reverse engineers the map pack top 3 into a competitor dashboard with the gaps to close. | DataForSEO MCP |
 | [microsite-niche-finder](./skills/local-seo/microsite-niche-finder) | Scores a local niche for microsites or rank-and-rent, finds weak towns and the businesses that would buy leads. | DataForSEO MCP, DataWise SEO (optional) |
@@ -79,7 +79,7 @@ Install a whole pack by repeating `--skill`, for example `npx skills add NicoSKO
 | [auto-fix](./skills/technical-seo/auto-fix) | 99 Website step 9: fixes the audit list, re-audits, keeps a fix only if nothing got worse. | Lighthouse |
 | [business-intake](./skills/technical-seo/business-intake) | 99 Website step 2: learns the business by interview, or by crawling the old site and asking only about gaps. | None |
 | [deploy-and-connect](./skills/technical-seo/deploy-and-connect) | 99 Website step 10: deploys to Cloudflare Pages and checks every live URL. | Cloudflare |
-| [gbp-sync](./skills/technical-seo/gbp-sync) | 99 Website step 11: makes the Google Business Profile and the website describe the same business. | Windsor.ai or PostProxy |
+| [gbp-sync](./skills/technical-seo/gbp-sync) | 99 Website step 11: makes the Google Business Profile and the website describe the same business. | Windsor.ai or Zernio or Treg or PostProxy |
 | [keyword-sitemap](./skills/technical-seo/keyword-sitemap) | 99 Website step 3: turns real keyword data into the site's page plan. | DataWise SEO, DataForSEO (alternative) |
 | [page-schema](./skills/technical-seo/page-schema) | Works out which schema one page needs and writes the JSON-LD, ready to paste. | None |
 | [page-schema-check](./skills/technical-seo/page-schema-check) | Checks the schema on one page: pass or needs fixes, with the fixes in order. | None |

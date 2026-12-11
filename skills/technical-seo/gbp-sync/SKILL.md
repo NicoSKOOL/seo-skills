@@ -10,8 +10,10 @@ Scripts live in `<base>/scripts/` (copied into this skill folder). Reading is au
 ## Step 1: Read the profile
 Use whichever connection `setup-check` found. MCP tool names may carry a prefix; match on the ending.
 - PostProxy: `profiles_list` (platform `google_business`), `profiles_placements` (pick the location by name), then `google_business_location_get`.
-- Windsor.ai: the `google_my_business` connector (`get_data`), then `list_actions` for what it can edit.
-- Neither: ask the owner to paste name, phone, website, categories, services, service area and description.
+- Windsor.ai (recommended): the `google_my_business` connector (`get_data`), then `list_actions` for what it can edit (`update_location`, `update_service_items`, `update_categories`, `update_service_area`).
+- Zernio: the `googlebusiness` account from `accounts_list`, then its Business Profile location tools (search `search_tools` for "google business location").
+- Treg: the team's Google Business connection; `catalog_search` for "business listing", then `call`.
+- None of these: ask the owner to paste name, phone, website, categories, services, service area and description.
 No profile at all (demo businesses always): skip to Step 4.
 
 Save `sites/<slug>/audits/gbp-snapshot.json`: `{ name, phone, website, primaryCategory, categories: [], services: [], serviceArea: [], description, source }` (services = the `serviceItems` display names; serviceArea = the `placeName` values). Never copy the address into the snapshot.
@@ -28,7 +30,7 @@ Save `sites/<slug>/audits/gbp-snapshot.json`: `{ name, phone, website, primaryCa
 Write `audits/gbp-starter-sheet.md`: business name exactly as on the site, primary category matching the main service, 2 to 4 secondary categories only for services with a page, the services list using the exact page names (each with its page URL), service area towns from `areas.md` (20 max), a description under 750 characters from `client.md`, website = the live home page, hours, and phone identical to the site. Ready to paste during profile setup.
 
 ## Step 5: Checkpoint 5 (profile changes)
-Show `gbp-parity.md` as a numbered list of changes. For each one the owner says yes to, and only then: send it (PostProxy `google_business_location_update` or `google_business_service_list_update` after re-reading the location, because updates are field-masked; or Windsor `execute_action`). Re-read the profile afterwards and re-run Step 2.
+Show `gbp-parity.md` as a numbered list of changes. For each one the owner says yes to, and only then: send it (PostProxy `google_business_location_update` or `google_business_service_list_update` after re-reading the location, because updates are field-masked; or Windsor `execute_action`; or the Zernio or Treg location update). Re-read the profile afterwards and re-run Step 2.
 Never change the address (it can trigger re-verification). Never change anything on a profile the owner has not approved in this session.
 Append `| <date> | Checkpoint 5: GBP | <who> | <n> changes approved, <n> sent |` to `logs/approval-log.md` and update project-state row `gbp-sync`.
 

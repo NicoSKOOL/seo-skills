@@ -1,12 +1,11 @@
 ---
 name: local-seo-report
-description: Produce a weekly local-SEO report for a client by joining Google Search Console, Google Analytics 4, and Google Business Profile (Zernio) data into week-over-week deltas. Outputs a structured snapshot JSON (consumed by the local-seo-workplan skill) and a polished client-facing HTML report. This is the measurement layer of the 1-person local SEO business, it tells you what changed; the workplan skill turns that into what to do.
+description: Produce a weekly local-SEO report for a client by joining Google Search Console, Google Analytics 4, and Google Business Profile data (Windsor.ai, Zernio or Treg) into week-over-week deltas. Outputs a structured snapshot JSON (consumed by the local-seo-workplan skill) and a polished client-facing HTML report. This is the measurement layer of the 1-person local SEO business, it tells you what changed; the workplan skill turns that into what to do.
 version: 1.0.0
 requires:
   - The local-seo-audit skill present alongside this one (its gsc/ga4 scripts are reused for the data pulls)
   - GSC + GA4 OAuth already set up (same credentials the audit skill uses)
-  - The Zernio CLI authenticated, plus the Zernio Node SDK (npm install @zernio/node) for GBP performance
-  - The client's Google Business Profile connected in Zernio
+  - One Google Business Profile connection for the client: Windsor.ai (recommended, the google_my_business connector), Zernio (CLI plus the Node SDK, npm install @zernio/node) or Treg
   - A client.md for the client (a short markdown file you write once per client: domain, GSC and GA4 property)
   - Optional, the DataWise SEO connector (recommended) or the Windsor.ai connector for the Search Console read (see Step 0b)
 ---
@@ -42,20 +41,22 @@ none matches, note "GBP not connected" and continue with GSC/GA4 only.
 The default path reads GSC and GA4 with the audit skill's OAuth scripts and the profile with
 Zernio. A connector can stand in for some reads. Check your tool list:
 - **DataWise SEO connector (recommended):** tools named `datawise_*`.
-- **Windsor.ai connector:** `get_data` with the `searchconsole` and `googleanalytics4`
-  connectors. See `references/windsor-adaptation.md` in this skill folder.
+- **Windsor.ai connector:** `get_data` with the `searchconsole`, `googleanalytics4` and
+  `google_my_business` connectors. See `references/windsor-adaptation.md` in this skill folder.
+- **Treg:** Search Console, GA4 and Business Profile endpoints through the team's own Google
+  connections (`catalog_search` then `call`).
 
 Use a connector only where the table below names a tool. Every other read stays on the
 default path.
 
-| Step | Default | DataWise tool | Windsor.ai |
-|------|---------|---------------|------------|
-| 2: GSC totals, queries, striking distance | `gsc_audit.py`, `keywords.py` | `datawise_search_console` | `get_data` (`searchconsole`) |
-| 2: Indexation (URL Inspection) | `gsc_audit.py --inspect` | none, keep the script | none, keep the script |
-| 3: GA4 | `ga4_audit.py` | none | `get_data` (`googleanalytics4`) |
-| 4: GBP performance + search keywords | `gbp_pull.mjs` (Zernio) | none | none |
-| 4: Unanswered reviews, posts published | Zernio CLI | none | none |
-| 4 (extra): local pack positions, new reviews vs last period | none | `datawise_gbp_audit`, `datawise_rank_tracking` | none |
+| Step | Default | DataWise tool | Windsor.ai | Treg |
+|------|---------|---------------|------------|------|
+| 2: GSC totals, queries, striking distance | `gsc_audit.py`, `keywords.py` | `datawise_search_console` | `get_data` (`searchconsole`) | Search Console "search analytics" endpoint |
+| 2: Indexation (URL Inspection) | `gsc_audit.py --inspect` | none, keep the script | none, keep the script | "inspect URL" endpoint |
+| 3: GA4 | `ga4_audit.py` | none | `get_data` (`googleanalytics4`) | GA4 "run report" endpoint |
+| 4: GBP performance + search keywords | `gbp_pull.mjs` (Zernio) | none | `get_data` (`google_my_business`, performance and search keyword fields; `get_fields` lists them) | Business Profile "daily metrics" and "search keywords" endpoints |
+| 4: Unanswered reviews, posts published | Zernio CLI | none | `get_data` (`google_my_business`, review and local post fields) | "list reviews" and "list local posts" endpoints |
+| 4 (extra): local pack positions, new reviews vs last period | none | `datawise_gbp_audit`, `datawise_rank_tracking` | none | none |
 
 With DataWise for Step 2: run `datawise_search_console` with `action: list_properties` to find
 the client's property, then `action: overview` with `range_days: 7` for this week's totals, and
@@ -124,7 +125,7 @@ zernio analytics:posts --platform googlebusiness --from <today-7> --to <today> -
 `datawise_rank_tracking` with `action: list_projects` to get its `project_id`, then
 `datawise_gbp_audit` with `period: 7`. It adds local pack keywords and positions (improved and
 declined) and new reviews this week versus last. Add them to the snapshot as `gbp.localPack`.
-Unanswered reviews and posts still come from Zernio.
+Unanswered reviews and posts still come from the Business Profile connection (Windsor, Zernio or Treg).
 
 ---
 

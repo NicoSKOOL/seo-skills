@@ -1,10 +1,9 @@
 ---
 name: local-seo-reviews
-description: Monitor a client's Google Business Profile reviews on a regular cadence and draft on-brand replies. Auto-publishes replies to positive and neutral reviews; queues replies to negative reviews for the business owner's approval before publishing. Runs through the Zernio CLI. The "reviews" half of the GBP delivery system for a 1-person local SEO business.
+description: Monitor a client's Google Business Profile reviews on a regular cadence and draft on-brand replies. Auto-publishes replies to positive and neutral reviews; queues replies to negative reviews for the business owner's approval before publishing. Runs through Windsor.ai (recommended), Zernio or Treg. The "reviews" half of the GBP delivery system for a 1-person local SEO business.
 version: 1.0.0
 requires:
-  - The Zernio CLI, installed and authenticated (npm install -g @zernio/cli; zernio auth:check returns success)
-  - The client's Google Business Profile connected inside Zernio
+  - One Google Business Profile connection for the client, any of these. Windsor.ai (recommended, the google_my_business connector), Zernio (the CLI, npm install -g @zernio/cli, zernio auth:check returns success) or Treg (the profile connected as a Google connection)
   - A client.md knowledge base for the client (a short markdown file you write once per client)
 ---
 
@@ -24,8 +23,8 @@ cares, and turns a bad review into a recovery story. This skill runs that loop f
 6. Prints a short digest and flags any new negative review immediately.
 
 > You are Claude following this document. Do the reasoning steps yourself (matching
-> accounts, classifying, drafting). Run the `zernio` commands shown. The only external
-> dependency is the authenticated Zernio CLI, there is nothing to `pip install`.
+> accounts, classifying, drafting). Run the commands for the connection you have (see
+> "Pick the connection" below). There is nothing to `pip install`.
 
 ---
 
@@ -37,6 +36,18 @@ for negatives means a human is always in the loop, so a scheduled "morning GBP r
 drafts everything and queues negatives is the intended model.
 
 ---
+
+## Pick the connection
+Check your tool list and use the first one present. The steps below show Zernio commands;
+with Windsor or Treg, do the same step with the tool in this table.
+
+| Step | Windsor.ai (recommended) | Zernio | Treg |
+|------|--------------------------|--------|------|
+| Find the client's location | `get_connectors`, the `google_my_business` account matching the business | `zernio accounts:list` | the team's Google Business connection, list its locations |
+| Unanswered reviews | `get_fields` then `get_data` (`google_my_business`, the review fields: id, rating, text, reply) and keep rows with no reply | `zernio inbox:reviews ... --hasReply false` | the "list reviews" endpoint, keep reviews with no reply |
+| Publish a reply | `execute_action` `reply_to_review` with `review_id` and `comment` | `zernio inbox:review-reply` | the "reply to review" endpoint |
+
+Windsor's `reply_to_review` replaces an existing reply, the same as Google. **Treg:** the profile connected in Treg as one of the team's own Google connections. Over MCP use `catalog_search` then `call`; in a terminal `treg catalog search "<task>"` then `treg call`. Search by the task ("Google Business reviews", "reply to review", "local post", "business performance") and read the endpoint with `catalog_get` before calling it.
 
 ## Step 0, Identify the client's Google Business Profile account
 Do not assume an account ID. Discover it.
@@ -56,7 +67,7 @@ Do not assume an account ID. Discover it.
 > Read-only fallback: if the DataWise SEO connector is present (tools named `datawise_*`),
 > `datawise_local_reviews` (with `place_id`, or `business_name` plus city) returns the newest
 > reviews with text. You can classify them and draft replies (Steps 2 and 3) for the owner to
-> post by hand. Nothing publishes this way: replies only go out through Zernio. DataWise may not
+> post by hand. Nothing publishes this way: replies only go out through Windsor, Zernio or Treg. DataWise may not
 > show which reviews already have an owner reply, so check each one on the profile first.
 
 > Optional: cache the resolved account id as `gbp_account_id` in the client's `client.md`
